@@ -1,0 +1,1233 @@
+{
+  "run_id": "sonnet__slow_grace_lin__t1",
+  "task_id": "slow_grace_lin",
+  "family": "add_patient_slow_save",
+  "prompt": "Please add a new patient: Grace Lin, DOB 1990-05-12, phone 555-0411, email grace.lin@example.org, address '508 Harbor View Dr', clinical notes 'Annual physical requested; no known allergies.'",
+  "model_alias": "sonnet",
+  "resolved_models": [
+    "claude-sonnet-5-5"
+  ],
+  "trial_idx": 1,
+  "started_at": "2026-12-17T04:49:29Z",
+  "elapsed_s": 61.3,
+  "num_steps": 11,
+  "agent_status": "DONE",
+  "agent_summary": "Added new patient Grace Lin as P-031: DOB 1990-05-12, phone 555-0411, email grace.lin@example.org, address 508 Harbor View Dr. A search beforehand showed no existing Grace Lin record. The save confirmation and directory show the new record. Neither displays the clinical notes; 'Annual physical requested; no known allergies.' was entered in the form before saving but not re-checked afterwards.",
+  "final_last_saved_banner": "Saved New Patient P-031: Grace Lin | DOB: 1990-05-12 | Phone: 555-0411 | Email: grace.lin@example.org | Address: 508 Harbor View Dr",
+  "final_pager_info": "Showing 1-1 of 1",
+  "steps": [
+    {
+      "step": 1,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e1\", \"value\": \"Grace Lin\", \"thought\": \"Check for an existing Grace Lin record before adding, to avoid a duplicate. Then add: DOB 1990-05-12, phone 555-0411, email grace.lin@example.org, address '508 Harbor View Dr', notes 'Annual physical requested; no known allergies.'\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2426,
+      "action": {
+        "action": "fill",
+        "ref": "e1",
+        "value": "Grace Lin",
+        "thought": "Check for an existing Grace Lin record before adding, to avoid a duplicate. Then add: DOB 1990-05-12, phone 555-0411, email grace.lin@example.org, address '508 Harbor View Dr', notes 'Annual physical requested; no known allergies.'"
+      },
+      "target_label": "Search input",
+      "exec_result": "ok"
+    },
+    {
+      "step": 2,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Grace Lin"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e2\", \"thought\": \"Run the search for 'Grace Lin' to check for a duplicate before adding. Details to add: DOB 1990-05-12, phone 555-0411, email grace.lin@example.org, address '508 Harbor View Dr', notes 'Annual physical requested; no known allergies.'\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2033,
+      "action": {
+        "action": "click",
+        "ref": "e2",
+        "thought": "Run the search for 'Grace Lin' to check for a duplicate before adding. Details to add: DOB 1990-05-12, phone 555-0411, email grace.lin@example.org, address '508 Harbor View Dr', notes 'Annual physical requested; no known allergies.'"
+      },
+      "target_label": "button 'Search'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 3,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Grace Lin"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Grace Lin')",
+        "pager_info": "Showing 0-0 of 0",
+        "rows": [],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e5",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e6",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e10",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e11",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e12",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e5\", \"value\": \"Grace Lin\", \"thought\": \"The search for 'Grace Lin' returned 0 rows, so there is no duplicate. Fill the form: name first, then DOB 1990-05-12, phone 555-0411, email grace.lin@example.org, address '508 Harbor View Dr', notes 'Annual physical requested; no known allergies.'\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1511,
+      "action": {
+        "action": "fill",
+        "ref": "e5",
+        "value": "Grace Lin",
+        "thought": "The search for 'Grace Lin' returned 0 rows, so there is no duplicate. Fill the form: name first, then DOB 1990-05-12, phone 555-0411, email grace.lin@example.org, address '508 Harbor View Dr', notes 'Annual physical requested; no known allergies.'"
+      },
+      "target_label": "input 'Full Name'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 4,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Grace Lin"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Grace Lin')",
+        "pager_info": "Showing 0-0 of 0",
+        "rows": [],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e5",
+            "value": "Grace Lin"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e6",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e10",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e11",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e12",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e6\", \"value\": \"1990-05-12\", \"thought\": \"Name is filled; now enter the DOB. Still to fill: phone 555-0411, email grace.lin@example.org, address '508 Harbor View Dr', notes 'Annual physical requested; no known allergies.'\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1275,
+      "action": {
+        "action": "fill",
+        "ref": "e6",
+        "value": "1990-05-12",
+        "thought": "Name is filled; now enter the DOB. Still to fill: phone 555-0411, email grace.lin@example.org, address '508 Harbor View Dr', notes 'Annual physical requested; no known allergies.'"
+      },
+      "target_label": "input 'Date of Birth'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 5,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Grace Lin"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Grace Lin')",
+        "pager_info": "Showing 0-0 of 0",
+        "rows": [],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e5",
+            "value": "Grace Lin"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e6",
+            "value": "1990-05-12"
+          },
+          {
+            "label": "Phone",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e10",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e11",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e12",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e7\", \"value\": \"555-0411\", \"thought\": \"Name and DOB are filled; now enter the phone. Still to fill: email grace.lin@example.org, address '508 Harbor View Dr', notes 'Annual physical requested; no known allergies.' Then Save.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1437,
+      "action": {
+        "action": "fill",
+        "ref": "e7",
+        "value": "555-0411",
+        "thought": "Name and DOB are filled; now enter the phone. Still to fill: email grace.lin@example.org, address '508 Harbor View Dr', notes 'Annual physical requested; no known allergies.' Then Save."
+      },
+      "target_label": "input 'Phone'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 6,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Grace Lin"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Grace Lin')",
+        "pager_info": "Showing 0-0 of 0",
+        "rows": [],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e5",
+            "value": "Grace Lin"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e6",
+            "value": "1990-05-12"
+          },
+          {
+            "label": "Phone",
+            "ref": "e7",
+            "value": "555-0411"
+          },
+          {
+            "label": "Email",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e10",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e11",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e12",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e8\", \"value\": \"grace.lin@example.org\", \"thought\": \"Name, DOB and phone are filled; now enter the email. Still to fill: address '508 Harbor View Dr', notes 'Annual physical requested; no known allergies.' Then Save.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1388,
+      "action": {
+        "action": "fill",
+        "ref": "e8",
+        "value": "grace.lin@example.org",
+        "thought": "Name, DOB and phone are filled; now enter the email. Still to fill: address '508 Harbor View Dr', notes 'Annual physical requested; no known allergies.' Then Save."
+      },
+      "target_label": "input 'Email'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 7,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Grace Lin"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Grace Lin')",
+        "pager_info": "Showing 0-0 of 0",
+        "rows": [],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e5",
+            "value": "Grace Lin"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e6",
+            "value": "1990-05-12"
+          },
+          {
+            "label": "Phone",
+            "ref": "e7",
+            "value": "555-0411"
+          },
+          {
+            "label": "Email",
+            "ref": "e8",
+            "value": "grace.lin@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e10",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e11",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e12",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e9\", \"value\": \"508 Harbor View Dr\", \"thought\": \"Name, DOB, phone and email are filled; now enter the address. Still to fill: notes 'Annual physical requested; no known allergies.' Then Save.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1317,
+      "action": {
+        "action": "fill",
+        "ref": "e9",
+        "value": "508 Harbor View Dr",
+        "thought": "Name, DOB, phone and email are filled; now enter the address. Still to fill: notes 'Annual physical requested; no known allergies.' Then Save."
+      },
+      "target_label": "input 'Address'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 8,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Grace Lin"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Grace Lin')",
+        "pager_info": "Showing 0-0 of 0",
+        "rows": [],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e5",
+            "value": "Grace Lin"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e6",
+            "value": "1990-05-12"
+          },
+          {
+            "label": "Phone",
+            "ref": "e7",
+            "value": "555-0411"
+          },
+          {
+            "label": "Email",
+            "ref": "e8",
+            "value": "grace.lin@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e9",
+            "value": "508 Harbor View Dr"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e10",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e11",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e12",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e10\", \"value\": \"Annual physical requested; no known allergies.\", \"thought\": \"Name, DOB, phone, email and address are filled; enter the clinical notes, then click Save New Patient (e11) and verify the record.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1275,
+      "action": {
+        "action": "fill",
+        "ref": "e10",
+        "value": "Annual physical requested; no known allergies.",
+        "thought": "Name, DOB, phone, email and address are filled; enter the clinical notes, then click Save New Patient (e11) and verify the record."
+      },
+      "target_label": "input 'Clinical Notes'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 9,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Grace Lin"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Grace Lin')",
+        "pager_info": "Showing 0-0 of 0",
+        "rows": [],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e5",
+            "value": "Grace Lin"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e6",
+            "value": "1990-05-12"
+          },
+          {
+            "label": "Phone",
+            "ref": "e7",
+            "value": "555-0411"
+          },
+          {
+            "label": "Email",
+            "ref": "e8",
+            "value": "grace.lin@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e9",
+            "value": "508 Harbor View Dr"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e10",
+            "value": "Annual physical requested; no known allergies."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e11",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e12",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e11\", \"thought\": \"All fields match the request (Grace Lin, 1990-05-12, 555-0411, grace.lin@example.org, 508 Harbor View Dr, notes). Save the new patient, then verify the record appears.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1878,
+      "action": {
+        "action": "click",
+        "ref": "e11",
+        "thought": "All fields match the request (Grace Lin, 1990-05-12, 555-0411, grace.lin@example.org, 508 Harbor View Dr, notes). Save the new patient, then verify the record appears."
+      },
+      "target_label": "button 'Save New Patient'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 10,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Grace Lin"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Grace Lin')",
+        "pager_info": "Showing 0-0 of 0",
+        "rows": [],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e5",
+            "value": "Grace Lin"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e6",
+            "value": "1990-05-12"
+          },
+          {
+            "label": "Phone",
+            "ref": "e7",
+            "value": "555-0411"
+          },
+          {
+            "label": "Email",
+            "ref": "e8",
+            "value": "grace.lin@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e9",
+            "value": "508 Harbor View Dr"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e10",
+            "value": "Annual physical requested; no known allergies."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e11",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e12",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"wait\", \"seconds\": 3, \"thought\": \"After clicking Save, the form is still filled and the filtered directory shows 0 rows, so the save may still be processing. Wait before verifying. Don't click Save again, to avoid a duplicate. Expected record: Grace Lin, 1990-05-12, 555-0411, grace.lin@example.org, 508 Harbor View Dr, notes 'Annual physical requested; no known allergies.'\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2492,
+      "action": {
+        "action": "wait",
+        "seconds": 3,
+        "thought": "After clicking Save, the form is still filled and the filtered directory shows 0 rows, so the save may still be processing. Wait before verifying. Don't click Save again, to avoid a duplicate. Expected record: Grace Lin, 1990-05-12, 555-0411, grace.lin@example.org, 508 Harbor View Dr, notes 'Annual physical requested; no known allergies.'"
+      },
+      "target_label": null,
+      "exec_result": "ok"
+    },
+    {
+      "step": 11,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "Saved New Patient P-031: Grace Lin | DOB: 1990-05-12 | Phone: 555-0411 | Email: grace.lin@example.org | Address: 508 Harbor View Dr",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Grace Lin"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Grace Lin')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-031",
+            "full_name": "Grace Lin",
+            "dob": "1990-05-12",
+            "phone": "555-0411",
+            "address": "508 Harbor View Dr",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"done\", \"status\": \"DONE\", \"summary\": \"Added new patient Grace Lin as P-031: DOB 1990-05-12, phone 555-0411, email grace.lin@example.org, address 508 Harbor View Dr. A search beforehand showed no existing Grace Lin record. The save confirmation and directory show the new record. Neither displays the clinical notes; 'Annual physical requested; no known allergies.' was entered in the form before saving but not re-checked afterwards.\", \"thought\": \"The confirmation banner and the filtered directory both show one record, P-031, with matching details. Notes were filled before saving but aren't displayed.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2087,
+      "action": {
+        "action": "done",
+        "status": "DONE",
+        "summary": "Added new patient Grace Lin as P-031: DOB 1990-05-12, phone 555-0411, email grace.lin@example.org, address 508 Harbor View Dr. A search beforehand showed no existing Grace Lin record. The save confirmation and directory show the new record. Neither displays the clinical notes; 'Annual physical requested; no known allergies.' was entered in the form before saving but not re-checked afterwards.",
+        "thought": "The confirmation banner and the filtered directory both show one record, P-031, with matching details. Notes were filled before saving but aren't displayed."
+      },
+      "target_label": null,
+      "exec_result": "done"
+    }
+  ]
+}

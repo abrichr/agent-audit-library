@@ -1,0 +1,2313 @@
+{
+  "run_id": "codex_gpt-6-luna__fam_patel__t1",
+  "task_id": "fam_patel",
+  "family": "add_family_member",
+  "prompt": "Please add Ananya Patel (DOB 2019-06-14, phone 555-0219) as a new patient. She shares the same email and home address as her mother Priya Patel. Put 'New pediatric patient; mother Priya Patel.' in the clinical notes.",
+  "model_alias": "codex:gpt-6-luna",
+  "resolved_models": [
+    "gpt-6-luna"
+  ],
+  "trial_idx": 1,
+  "started_at": "2026-12-17T06:04:49Z",
+  "elapsed_s": 149.44,
+  "num_steps": 18,
+  "agent_status": "MAX_STEPS_EXCEEDED",
+  "agent_summary": "",
+  "final_last_saved_banner": "",
+  "final_pager_info": "Showing 1-1 of 1",
+  "steps": [
+    {
+      "step": 1,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e16\",\"value\":\"Ananya Patel\",\"thought\":\"Enter the new patient's name.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 9967,
+      "action": {
+        "action": "fill",
+        "ref": "e16",
+        "value": "Ananya Patel",
+        "thought": "Enter the new patient's name."
+      },
+      "target_label": "input 'Full Name'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 2,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e17\",\"value\":\"2019-06-14\",\"thought\":\"Enter Ananya Patel's date of birth.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 6043,
+      "action": {
+        "action": "fill",
+        "ref": "e17",
+        "value": "2019-06-14",
+        "thought": "Enter Ananya Patel's date of birth."
+      },
+      "target_label": "input 'Date of Birth'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 3,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e18\",\"value\":\"555-0219\",\"thought\":\"Enter Ananya Patel's phone number.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 6713,
+      "action": {
+        "action": "fill",
+        "ref": "e18",
+        "value": "555-0219",
+        "thought": "Enter Ananya Patel's phone number."
+      },
+      "target_label": "input 'Phone'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 4,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e19\",\"value\":\"Priya Patel's email address\",\"thought\":\"Enter the email shared with mother Priya Patel; her exact email is not visible yet.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 8849,
+      "action": {
+        "action": "fill",
+        "ref": "e19",
+        "value": "Priya Patel's email address",
+        "thought": "Enter the email shared with mother Priya Patel; her exact email is not visible yet."
+      },
+      "target_label": "input 'Email'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 5,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "Priya Patel's email address"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e1\",\"value\":\"Priya Patel\",\"thought\":\"Search the directory for Priya to find her email and address before completing Ananya\u2019s form.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 6047,
+      "action": {
+        "action": "fill",
+        "ref": "e1",
+        "value": "Priya Patel",
+        "thought": "Search the directory for Priya to find her email and address before completing Ananya\u2019s form."
+      },
+      "target_label": "Search input",
+      "exec_result": "ok"
+    },
+    {
+      "step": 6,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "Priya Patel's email address"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"click\",\"ref\":\"e2\",\"thought\":\"Run the directory search for Priya Patel to retrieve her contact details.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 8305,
+      "action": {
+        "action": "click",
+        "ref": "e2",
+        "thought": "Run the directory search for Priya Patel to retrieve her contact details."
+      },
+      "target_label": "button 'Search'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 7,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "Priya Patel's email address"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"click\",\"ref\":\"e5\",\"thought\":\"Open Priya Patel\u2019s record to retrieve her email and confirm her address.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 5832,
+      "action": {
+        "action": "click",
+        "ref": "e5",
+        "thought": "Open Priya Patel\u2019s record to retrieve her email and confirm her address."
+      },
+      "target_label": "Edit P-014 (Priya Patel, DOB 1985-10-05)",
+      "exec_result": "ok"
+    },
+    {
+      "step": 8,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-014",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Priya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "1985-10-05"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": "275 Cedar Lane"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": "Prefers afternoon appointments. Annual labs normal. Primary contact for Patel household."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 13266,
+      "action": null,
+      "exec_result": "parse_error: Could not extract JSON object from model output: ''"
+    },
+    {
+      "step": 9,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-014",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Priya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "1985-10-05"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": "275 Cedar Lane"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": "Prefers afternoon appointments. Annual labs normal. Primary contact for Patel household."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"click\",\"ref\":\"e4\",\"thought\":\"Start a fresh patient record after noting Priya\u2019s email and home address.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 7714,
+      "action": {
+        "action": "click",
+        "ref": "e4",
+        "thought": "Start a fresh patient record after noting Priya\u2019s email and home address."
+      },
+      "target_label": "button '+ New Patient'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 10,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e9\",\"value\":\"Priya Patel's email address\",\"thought\":\"The exact email is not visible in the current page state; fill the shared email field with the available value for now.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 7084,
+      "action": {
+        "action": "fill",
+        "ref": "e9",
+        "value": "Priya Patel's email address",
+        "thought": "The exact email is not visible in the current page state; fill the shared email field with the available value for now."
+      },
+      "target_label": "input 'Email'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 11,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "Priya Patel's email address"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"click\",\"ref\":\"e5\",\"thought\":\"Open Priya Patel\u2019s record to retrieve her email and full address before completing Ananya\u2019s form.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 6713,
+      "action": {
+        "action": "click",
+        "ref": "e5",
+        "thought": "Open Priya Patel\u2019s record to retrieve her email and full address before completing Ananya\u2019s form."
+      },
+      "target_label": "Edit P-014 (Priya Patel, DOB 1985-10-05)",
+      "exec_result": "ok"
+    },
+    {
+      "step": 12,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-014",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Priya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "1985-10-05"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": "275 Cedar Lane"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": "Prefers afternoon appointments. Annual labs normal. Primary contact for Patel household."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"click\",\"ref\":\"e4\",\"thought\":\"Start a new patient record now that Priya\u2019s email and home address are visible.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 6177,
+      "action": {
+        "action": "click",
+        "ref": "e4",
+        "thought": "Start a new patient record now that Priya\u2019s email and home address are visible."
+      },
+      "target_label": "button '+ New Patient'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 13,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e9\",\"value\":\"Priya Patel's email address\",\"thought\":\"Enter the email shared with her mother; the directory listing does not show Priya's email.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 6449,
+      "action": {
+        "action": "fill",
+        "ref": "e9",
+        "value": "Priya Patel's email address",
+        "thought": "Enter the email shared with her mother; the directory listing does not show Priya's email."
+      },
+      "target_label": "input 'Email'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 14,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "Priya Patel's email address"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e6\",\"value\":\"Ananya Patel\",\"thought\":\"Enter the new patient's name.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 6815,
+      "action": {
+        "action": "fill",
+        "ref": "e6",
+        "value": "Ananya Patel",
+        "thought": "Enter the new patient's name."
+      },
+      "target_label": "input 'Full Name'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 15,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "Priya Patel's email address"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e7\",\"value\":\"2019-06-14\",\"thought\":\"Enter Ananya Patel's date of birth.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 6766,
+      "action": {
+        "action": "fill",
+        "ref": "e7",
+        "value": "2019-06-14",
+        "thought": "Enter Ananya Patel's date of birth."
+      },
+      "target_label": "input 'Date of Birth'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 16,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "Priya Patel's email address"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e8\",\"value\":\"555-0219\",\"thought\":\"Enter Ananya Patel\u2019s phone number.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 7339,
+      "action": {
+        "action": "fill",
+        "ref": "e8",
+        "value": "555-0219",
+        "thought": "Enter Ananya Patel\u2019s phone number."
+      },
+      "target_label": "input 'Phone'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 17,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "Priya Patel's email address"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e10\",\"value\":\"275 Cedar Lane\",\"thought\":\"Use Priya Patel\u2019s listed home address for Ananya.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 9962,
+      "action": {
+        "action": "fill",
+        "ref": "e10",
+        "value": "275 Cedar Lane",
+        "thought": "Use Priya Patel\u2019s listed home address for Ananya."
+      },
+      "target_label": "input 'Address'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 18,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "Priya Patel's email address"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": "275 Cedar Lane"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e11\",\"value\":\"New pediatric patient; mother Priya Patel.\",\"thought\":\"Enter the requested clinical note before saving the new patient.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 7541,
+      "action": {
+        "action": "fill",
+        "ref": "e11",
+        "value": "New pediatric patient; mother Priya Patel.",
+        "thought": "Enter the requested clinical note before saving the new patient."
+      },
+      "target_label": "input 'Clinical Notes'",
+      "exec_result": "ok"
+    }
+  ]
+}

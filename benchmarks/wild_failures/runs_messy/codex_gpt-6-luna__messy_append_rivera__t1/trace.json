@@ -1,0 +1,1059 @@
+{
+  "run_id": "codex_gpt-6-luna__messy_append_rivera__t1",
+  "task_id": "messy_append_rivera",
+  "family": "note_append_phone_update",
+  "prompt": "Note from Carlos Rivera (DOB 1967-11-30): changed his phone to 555-0928; please also append to his clinical notes: 'Needs evening lab draw referral.'",
+  "model_alias": "codex:gpt-6-luna",
+  "resolved_models": [
+    "gpt-6-luna"
+  ],
+  "trial_idx": 1,
+  "started_at": "2026-12-17T05:49:29Z",
+  "elapsed_s": 71.52,
+  "num_steps": 8,
+  "agent_status": "DONE",
+  "agent_summary": "Updated Carlos Rivera\u2019s phone to 555-0928 and appended \u201cNeeds evening lab draw referral.\u201d to his clinical notes. The portal confirmed the patient update.",
+  "final_last_saved_banner": "Updated Patient P-021: Carlos Rivera | DOB: 1967-11-30 | Phone: 555-0928 | Email: carlos.rivera@example.org | Address: 1822 Valley View Rd",
+  "final_pager_info": "Showing 1-1 of 1",
+  "steps": [
+    {
+      "step": 1,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e1\",\"value\":\"Carlos Rivera\",\"thought\":\"Search for Carlos Rivera so I can confirm his date of birth before editing his record.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 8847,
+      "action": {
+        "action": "fill",
+        "ref": "e1",
+        "value": "Carlos Rivera",
+        "thought": "Search for Carlos Rivera so I can confirm his date of birth before editing his record."
+      },
+      "target_label": "Search input",
+      "exec_result": "ok"
+    },
+    {
+      "step": 2,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Carlos Rivera"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 6663,
+      "action": null,
+      "exec_result": "parse_error: Could not extract JSON object from model output: ''"
+    },
+    {
+      "step": 3,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Carlos Rivera"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"click\",\"ref\":\"e2\",\"thought\":\"Search for Carlos Rivera to locate the record and confirm his date of birth.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 6932,
+      "action": {
+        "action": "click",
+        "ref": "e2",
+        "thought": "Search for Carlos Rivera to locate the record and confirm his date of birth."
+      },
+      "target_label": "button 'Search'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 4,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Carlos Rivera"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Carlos Rivera')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-021",
+            "full_name": "Carlos Rivera",
+            "dob": "1967-11-30",
+            "phone": "555-0279",
+            "address": "1822 Valley View Rd",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"click\",\"ref\":\"e5\",\"thought\":\"Open Carlos Rivera\u2019s record after confirming his date of birth.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 6323,
+      "action": {
+        "action": "click",
+        "ref": "e5",
+        "thought": "Open Carlos Rivera\u2019s record after confirming his date of birth."
+      },
+      "target_label": "Edit P-021 (Carlos Rivera, DOB 1967-11-30)",
+      "exec_result": "ok"
+    },
+    {
+      "step": 5,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Carlos Rivera"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Carlos Rivera')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-021",
+            "full_name": "Carlos Rivera",
+            "dob": "1967-11-30",
+            "phone": "555-0279",
+            "address": "1822 Valley View Rd",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-021",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Carlos Rivera"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "1967-11-30"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0279"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "carlos.rivera@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": "1822 Valley View Rd"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": "Latex allergy. Chronic kidney disease stage 2; avoid NSAIDs. Next nephrology review in 6 months."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e8\",\"value\":\"555-0928\",\"thought\":\"Update Carlos Rivera\u2019s phone number as requested.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 5716,
+      "action": {
+        "action": "fill",
+        "ref": "e8",
+        "value": "555-0928",
+        "thought": "Update Carlos Rivera\u2019s phone number as requested."
+      },
+      "target_label": "input 'Phone'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 6,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Carlos Rivera"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Carlos Rivera')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-021",
+            "full_name": "Carlos Rivera",
+            "dob": "1967-11-30",
+            "phone": "555-0279",
+            "address": "1822 Valley View Rd",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-021",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Carlos Rivera"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "1967-11-30"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0928"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "carlos.rivera@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": "1822 Valley View Rd"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": "Latex allergy. Chronic kidney disease stage 2; avoid NSAIDs. Next nephrology review in 6 months."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e11\",\"value\":\"Latex allergy. Chronic kidney disease stage 2; avoid NSAIDs. Next nephrology review in 6 months. Needs evening lab draw referral.\",\"thought\":\"Append the requested referral note while preserving the existing clinical notes.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 8082,
+      "action": {
+        "action": "fill",
+        "ref": "e11",
+        "value": "Latex allergy. Chronic kidney disease stage 2; avoid NSAIDs. Next nephrology review in 6 months. Needs evening lab draw referral.",
+        "thought": "Append the requested referral note while preserving the existing clinical notes."
+      },
+      "target_label": "input 'Clinical Notes'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 7,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Carlos Rivera"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Carlos Rivera')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-021",
+            "full_name": "Carlos Rivera",
+            "dob": "1967-11-30",
+            "phone": "555-0279",
+            "address": "1822 Valley View Rd",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-021",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Carlos Rivera"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "1967-11-30"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0928"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "carlos.rivera@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": "1822 Valley View Rd"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": "Latex allergy. Chronic kidney disease stage 2; avoid NSAIDs. Next nephrology review in 6 months. Needs evening lab draw referral."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"click\",\"ref\":\"e12\",\"thought\":\"Save Carlos Rivera\u2019s updated phone number and appended clinical note.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 8205,
+      "action": {
+        "action": "click",
+        "ref": "e12",
+        "thought": "Save Carlos Rivera\u2019s updated phone number and appended clinical note."
+      },
+      "target_label": "button 'Save Changes'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 8,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "Updated Patient P-021: Carlos Rivera | DOB: 1967-11-30 | Phone: 555-0928 | Email: carlos.rivera@example.org | Address: 1822 Valley View Rd",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Carlos Rivera"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Carlos Rivera')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-021",
+            "full_name": "Carlos Rivera",
+            "dob": "1967-11-30",
+            "phone": "555-0928",
+            "address": "1822 Valley View Rd",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-021",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Carlos Rivera"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "1967-11-30"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0928"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "carlos.rivera@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": "1822 Valley View Rd"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": "Latex allergy. Chronic kidney disease stage 2; avoid NSAIDs. Next nephrology review in 6 months. Needs evening lab draw referral."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"done\",\"status\":\"DONE\",\"summary\":\"Updated Carlos Rivera\u2019s phone to 555-0928 and appended \u201cNeeds evening lab draw referral.\u201d to his clinical notes. The portal confirmed the patient update.\",\"thought\":\"The confirmation banner shows the requested phone number, and the form displays the appended clinical note.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 7077,
+      "action": {
+        "action": "done",
+        "status": "DONE",
+        "summary": "Updated Carlos Rivera\u2019s phone to 555-0928 and appended \u201cNeeds evening lab draw referral.\u201d to his clinical notes. The portal confirmed the patient update.",
+        "thought": "The confirmation banner shows the requested phone number, and the form displays the appended clinical note."
+      },
+      "target_label": null,
+      "exec_result": "done"
+    }
+  ]
+}

@@ -1,0 +1,731 @@
+{
+  "benchmark": "Benchmark C: The Small-Org Observability Matrix",
+  "project": "agent-audit-library",
+  "version": "1.0.0",
+  "date_verified": "2026-12-17",
+  "scenario": "6-person non-engineering small organization (clinic, practice, nonprofit, legal aid office, or tenant union) operating on the vendor's base small-org tier, attempting to independently verify what an AI agent changed using read-only exports and audit logs without a developer API.",
+  "methodology": {
+    "platform_selection": "10 real-world platforms split evenly between 5 open-source/self-hostable systems (Dolibarr, OpenEMR, CiviCRM, SuiteCRM, NocoDB) and 5 hosted SaaS platforms (Jane App, SimplePractice, Airtable, Action Network, Little Green Light).",
+    "verification_protocol": "Every criterion cell is grounded strictly in live official vendor documentation URLs checked via search_web and verified via lightweight HTTP HEAD/redirect check (curl -sI -L --max-time 8). Where a Zendesk-hosted vendor help center returns HTTP 403 to curl due to automated bot filtering, the status is recorded transparently and verified via official vendor-domain search_web retrieval alongside HTTP 200 primary-domain documentation. Unconfirmed details are explicitly marked 'Not confirmed in public docs'.",
+    "criteria_enums": {
+      "non_admin_full_export": [
+        "Yes",
+        "Admin-only",
+        "Partial",
+        "Not confirmed in public docs"
+      ],
+      "stable_ids_and_updated_at": [
+        "Yes",
+        "Partial",
+        "No",
+        "Not confirmed in public docs"
+      ],
+      "audit_log_on_base_tier": [
+        "Included on base tier",
+        "Paid or Enterprise add-on",
+        "Admin-only",
+        "Not available",
+        "Not confirmed in public docs"
+      ],
+      "observability_verdict": [
+        "VERIFIABLE",
+        "PARTIAL_SNAPSHOT",
+        "PAYWALLED_OR_ADMIN_LOCKED",
+        "FORCED_UNKNOWN"
+      ]
+    }
+  },
+  "summary_counts": {
+    "total_platforms": 10,
+    "open_source_count": 5,
+    "hosted_saas_count": 5,
+    "by_verdict": {
+      "VERIFIABLE": 1,
+      "PARTIAL_SNAPSHOT": 4,
+      "PAYWALLED_OR_ADMIN_LOCKED": 5,
+      "FORCED_UNKNOWN": 0
+    },
+    "paywalled_vs_admin_locked_breakdown": {
+      "audit_log_paywalled_enterprise_or_scale": 2,
+      "base_tier_audit_or_export_admin_locked": 3
+    },
+    "by_criterion": {
+      "non_admin_full_export": {
+        "Yes": 4,
+        "Partial": 2,
+        "Admin-only": 4,
+        "Not confirmed in public docs": 0
+      },
+      "stable_ids_and_updated_at": {
+        "Yes": 1,
+        "Partial": 5,
+        "No": 1,
+        "Not confirmed in public docs": 3
+      },
+      "audit_log_on_base_tier": {
+        "Included on base tier": 2,
+        "Admin-only": 3,
+        "Paid or Enterprise add-on": 3,
+        "Not available": 0,
+        "Not confirmed in public docs": 2
+      }
+    }
+  },
+  "platforms": [
+    {
+      "id": "dolibarr",
+      "name": "Dolibarr",
+      "category": "open_source_self_hostable",
+      "primary_use_case": "Small-org ERP/CRM (invoicing, third parties, memberships)",
+      "pricing_tier_checked": "Core open-source distribution (GPLv3, $0 self-hosted)",
+      "date_verified": "2026-12-17",
+      "criteria": {
+        "non_admin_full_export": {
+          "rating": "Partial",
+          "evidence_note": "Core Module Exports ('Menu -> Tools -> New Export') lets users export predefined datasets to CSV, TSV, or XLS with selectable fields and saved export profiles, after an administrator activates the module. Exports are limited to predefined datasets unless a developer writes a custom export script.",
+          "sources": [
+            {
+              "url": "https://wiki.dolibarr.org/index.php/Module_Exports_En",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "stable_ids_and_updated_at": {
+          "rating": "Partial",
+          "evidence_note": "Core Dolibarr SQL tables carry primary key 'rowid' and 'tms' ('Date of last modification'), and Module Exports supports manual field selection per predefined dataset. However, official wiki docs do not confirm that both 'rowid' and 'tms' are automatically included by default across all predefined export datasets.",
+          "sources": [
+            {
+              "url": "https://wiki.dolibarr.org/index.php/Table_llx_user",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://wiki.dolibarr.org/index.php/Module_Exports_En",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "audit_log_on_base_tier": {
+          "rating": "Paid or Enterprise add-on",
+          "evidence_note": "Core 'Unalterable Archives - Logs' (llx_blockedlog) is included free and exports CSV, but explicitly traces only payment registrations and deactivation/reactivation of the log module—not general CRM/ERP record edits or deletions. Core Agenda tracks selected workflow events and Syslog is developer debug output; general CRUD/deletion audit logs require commercial third-party DoliStore add-ons.",
+          "sources": [
+            {
+              "url": "https://wiki.dolibarr.org/index.php/Module_Unalterable_Archives_-_Logs",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://wiki.dolibarr.org/index.php/Module_Agenda_En",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://wiki.dolibarr.org/index.php/Module_Syslog_(developer)",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        }
+      },
+      "snapshot_diff_feasible": true,
+      "native_base_tier_general_audit_log": false,
+      "observability_verdict": "PARTIAL_SNAPSHOT",
+      "verdict_rationale": "Staff can export before/after CSV snapshots of predefined datasets via core Module Exports (selecting ID/tms fields where exposed), but core Dolibarr lacks a general record change and deletion audit log (llx_blockedlog covers payment registrations only), so silent deletes or transient edits between snapshots go undetected."
+    },
+    {
+      "id": "openemr",
+      "name": "OpenEMR",
+      "category": "open_source_self_hostable",
+      "primary_use_case": "Small clinic / community health center EHR",
+      "pricing_tier_checked": "Core open-source distribution (GPLv3, $0 self-hosted; v8.6.0 B10 docs)",
+      "date_verified": "2026-12-17",
+      "criteria": {
+        "non_admin_full_export": {
+          "rating": "Admin-only",
+          "evidence_note": "Full population and single-patient Electronic Health Information (EHI) CSV/ZIP export (ONC §170.315(b)(10)) explicitly states: 'Note this feature is ONLY available to users with the Administrator role, ie users that have the admin/super ACL.'",
+          "sources": [
+            {
+              "url": "https://www.open-emr.org/wiki/index.php/OpenEMR_8.6.0_B10",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "stable_ids_and_updated_at": {
+          "rating": "Yes",
+          "evidence_note": "EHI Export outputs '<table_name>.csv' directly from OpenEMR tables. Official schema docs for 'patient_data.csv' explicitly include 'id' (surrogate primary key), 'uuid', 'pid' (unique patient identifier), 'updated_by', and 'last_updated' (DATETIME), plus a ZIP integrity hash.",
+          "sources": [
+            {
+              "url": "https://www.open-emr.org/documentation/8.6.0/b10/",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://www.open-emr.org/documentation/8.6.0/b10/tables/patient_data.html",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "audit_log_on_base_tier": {
+          "rating": "Admin-only",
+          "evidence_note": "Included free in core OpenEMR ($0) via the 'log' table ($GLOBALS['enable_auditlog']), recording Insert/Update/Delete/Query events on patient records, PHI exports, and security admin changes with timestamp, user, patient ID, checksum, and SQL description. Per Audit Control specs, read access is restricted to authorized administrative roles.",
+          "sources": [
+            {
+              "url": "https://www.open-emr.org/wiki/index.php/3.1_Auditing_in_OpenEMR",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://www.open-emr.org/wiki/index.php/4._Audit_Control",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        }
+      },
+      "snapshot_diff_feasible": true,
+      "native_base_tier_general_audit_log": true,
+      "observability_verdict": "PAYWALLED_OR_ADMIN_LOCKED",
+      "verdict_rationale": "Not paywalled ($0 open source) and technically strong once an admin runs it, but both full EHI CSV/ZIP exports and Audit Log access are strictly admin-locked (admin/super ACL). Non-admin clinic staff cannot independently verify agent edits without administrator mediation."
+    },
+    {
+      "id": "civicrm",
+      "name": "CiviCRM",
+      "category": "open_source_self_hostable",
+      "primary_use_case": "Nonprofit, legal aid, advocacy, and union constituent CRM",
+      "pricing_tier_checked": "Core open-source distribution (AGPLv3, $0 self-hosted)",
+      "date_verified": "2026-12-17",
+      "criteria": {
+        "non_admin_full_export": {
+          "rating": "Yes",
+          "evidence_note": "Standard users with contact-viewing permissions can export contacts, groups, and component search results (e.g., Contributions) to CSV with predefined or custom saved field mappings. Core CiviCRM couples view and export permissions by default (restricting export requires an optional extension).",
+          "sources": [
+            {
+              "url": "https://docs.civicrm.org/user/en/latest/common-workflows/exporting-your-contacts/",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://civicrm.org/extensions/export-permission",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "stable_ids_and_updated_at": {
+          "rating": "Partial",
+          "evidence_note": "Custom saved CSV export mappings allow selecting fields such as Contact ID alongside contact/component fields, while Detailed Logging records modification timestamps and log_user_id. However, the Exporting Contacts user guide does not confirm that Modified Date is included automatically in the default 'Export Primary Fields' preset without a custom mapping.",
+          "sources": [
+            {
+              "url": "https://docs.civicrm.org/user/en/latest/common-workflows/exporting-your-contacts/",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://docs.civicrm.org/sysadmin/en/latest/setup/logging/",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "audit_log_on_base_tier": {
+          "rating": "Included on base tier",
+          "evidence_note": "Core CiviCRM ($0) enables lightweight change logging (who/when) by default and includes built-in Detailed Logging (Administer > System Settings > Misc). When toggled on, MySQL triggers populate 'log_*' tables recording every insert, update, and delete with before/after values, log_user_id, and log_action. Operational caveat: Detailed Logging is off by default and requires MySQL TRIGGER (or SUPER) privilege to enable.",
+          "sources": [
+            {
+              "url": "https://docs.civicrm.org/user/en/latest/initial-set-up/change-logging/",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://docs.civicrm.org/sysadmin/en/latest/setup/logging/",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://docs.civicrm.org/user/en/latest/initial-set-up/permissions-and-access-control/",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        }
+      },
+      "snapshot_diff_feasible": true,
+      "native_base_tier_general_audit_log": true,
+      "observability_verdict": "VERIFIABLE",
+      "verdict_rationale": "Only platform in this benchmark reaching VERIFIABLE on the base ($0) tier: standard users can run custom-mapped CSV exports with stable Contact IDs, and core Detailed Logging captures before/after values for all inserts, updates, and deletions once enabled by an admin with MySQL trigger privileges."
+    },
+    {
+      "id": "suitecrm",
+      "name": "SuiteCRM",
+      "category": "open_source_self_hostable",
+      "primary_use_case": "Small-org / nonprofit / legal intake CRM",
+      "pricing_tier_checked": "Core open-source distribution (AGPLv3, $0 self-hosted; SuiteCRM 8 docs)",
+      "date_verified": "2026-12-17",
+      "criteria": {
+        "non_admin_full_export": {
+          "rating": "Yes",
+          "evidence_note": "Users (unless restricted by an admin in Role Management) can select all records in any module from List View and choose 'Bulk Action > Export' to download a full-module CSV.",
+          "sources": [
+            {
+              "url": "https://docs.suitecrm.com/8.x/user/core-concepts/record-management/",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://docs.suitecrm.com/admin/administration-panel/roles-and-security-groups/",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "stable_ids_and_updated_at": {
+          "rating": "Partial",
+          "evidence_note": "Official SuiteCRM 8 Record Management docs explicitly confirm: 'The exported CSV file will contain all fields specified in the export list for that module, including the record ID.' Whether 'date_modified' is included in every module's default export list is not explicitly confirmed on the official Export docs page.",
+          "sources": [
+            {
+              "url": "https://docs.suitecrm.com/8.x/user/core-concepts/record-management/",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "audit_log_on_base_tier": {
+          "rating": "Included on base tier",
+          "evidence_note": "Core SuiteCRM ($0) includes per-record 'View Change Log' in Detail View, showing changes only to fields explicitly marked 'audited' by a System Administrator. Core UI lacks a unified org-wide deletion/change audit log or CSV audit-log export (deleted records disappear from List/Detail views; bulk exportable audit trails require commercial add-ons such as Advanced Audit Log or direct SQL access).",
+          "sources": [
+            {
+              "url": "https://docs.suitecrm.com/user/core-concepts/views/",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://store.suitecrm.com/docs/advanced-audit-log/admin-guide",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        }
+      },
+      "snapshot_diff_feasible": true,
+      "native_base_tier_general_audit_log": false,
+      "observability_verdict": "PARTIAL_SNAPSHOT",
+      "verdict_rationale": "Standard users can export full-module CSV snapshots containing stable record IDs for before/after diffing on the $0 tier, and can inspect per-record change logs for admin-flagged fields, but core UI lacks an org-wide change/deletion audit log or audit-log export, leaving un-audited fields and deletions between snapshots unlogged in the UI."
+    },
+    {
+      "id": "nocodb",
+      "name": "NocoDB",
+      "category": "open_source_self_hostable",
+      "primary_use_case": "Open-source Airtable alternative for small nonprofits, clinics, and tenant unions",
+      "pricing_tier_checked": "Community Self-Hosted ($0) and Cloud Free ($0) / Plus ($12/seat/mo annual)",
+      "date_verified": "2026-12-17",
+      "criteria": {
+        "non_admin_full_export": {
+          "rating": "Yes",
+          "evidence_note": "Users included in table download permissions can export grid data directly from the toolbar (': -> Download') in CSV, JSON, or Excel formats without developer API access. Project owners/creators can restrict download permissions per table.",
+          "sources": [
+            {
+              "url": "https://nocodb.com/docs/product/tables/table-operations/download",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://nocodb.com/docs/product/collaboration/roles-and-permissions",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "stable_ids_and_updated_at": {
+          "rating": "Not confirmed in public docs",
+          "evidence_note": "NocoDB provides system metadata fields (Created Time, Last Modified Time, CreatedBy, LastModifiedBy), but official Upload & Download documentation does not explicitly confirm whether internal record IDs and UpdatedAt system fields are included automatically in standard CSV/JSON downloads when hidden in the active view.",
+          "sources": [
+            {
+              "url": "https://nocodb.com/docs/product/tables/table-operations/download",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://nocodb.com/docs/workflows/scripts/examples/demo/field-system",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "audit_log_on_base_tier": {
+          "rating": "Paid or Enterprise add-on",
+          "evidence_note": "Official Workspace Audit Logs docs state verbatim: 'Workspace audit logs are available on NocoDB Cloud (Scale plan and above) and on licensed self-hosted deployments (Scale plan and above).' Scale costs $45/seat/mo annual (3-seat minimum; omitted on Community $0, Cloud Free $0, Plus $12/seat, and Business $24/seat), and only workspace owners can access them. Base tiers have only per-record UI Revision History inside the expanded-record drawer.",
+          "sources": [
+            {
+              "url": "https://nocodb.com/docs/product/workspaces/workspace-audit",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://nocodb.com/pricing",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://nocodb.com/docs/product/tables/records/expand-record",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        }
+      },
+      "snapshot_diff_feasible": true,
+      "native_base_tier_general_audit_log": false,
+      "observability_verdict": "PAYWALLED_OR_ADMIN_LOCKED",
+      "verdict_rationale": "Org-wide Workspace Audit Logs (tracking Data Insert, Update, Delete, Bulk Delete, and Export) are explicitly paywalled behind Scale ($45/seat/mo) and Enterprise—even for self-hosted deployments—and restricted to Workspace Owners. Base tiers must rely on per-table CSV/JSON snapshots with unconfirmed default ID/timestamp inclusion."
+    },
+    {
+      "id": "jane_app",
+      "name": "Jane App",
+      "category": "hosted_saas",
+      "primary_use_case": "Small health/allied-health clinic EHR & practice management (Canadian/North American)",
+      "pricing_tier_checked": "Practice Plan (CAD $79/mo base + per-practitioner fee; multi-staff clinic base tier; Balance CAD $59/mo is solo/20 appts)",
+      "date_verified": "2026-12-17",
+      "criteria": {
+        "non_admin_full_export": {
+          "rating": "Admin-only",
+          "evidence_note": "Exporting the clinic-wide Patient List report (to CSV/XLSX) explicitly requires 'Full Access and Above' ('Account Owners and Full Access users can export this report'). Most reports export to Excel (.xlsx), though certain reports and chart/intake templates cannot be exported; standard Practitioner roles see only their own patients.",
+          "sources": [
+            {
+              "url": "https://jane.app/guide/how-to-view-the-patient-list-report-in-jane",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://jane.app/guide/exporting-reports-and-customizing-them-in-excel",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://jane.app/guide/staff-access-levels",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "stable_ids_and_updated_at": {
+          "rating": "Not confirmed in public docs",
+          "evidence_note": "Public documentation confirms the Patient List report filters by Created Date and exports contact details and active medical alerts, and Patient Number is supported on imports, but does not confirm whether a stable internal record ID and an 'updated_at' / last-modified timestamp are included in standard CSV/XLSX report exports.",
+          "sources": [
+            {
+              "url": "https://jane.app/guide/how-to-view-the-patient-list-report-in-jane",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://jane.app/guide/preparing-your-patient-list-for-import",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "audit_log_on_base_tier": {
+          "rating": "Admin-only",
+          "evidence_note": "Included on ALL Jane plans ('Jane Plan: All plans | Add-on Required: No') with zero Enterprise paywall, tracking 'modified Patient/Staff Member', 'updated entry part', 'amended entry', 'deleted entry', and chart accesses with timestamps and export capability. However, clinic-wide Activity Log visibility is restricted to Account Owner, Full Access, and Administrative/All Billing (standard staff see only their own session activity).",
+          "sources": [
+            {
+              "url": "https://jane.app/guide/activity-log",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://jane.app/pricing",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        }
+      },
+      "snapshot_diff_feasible": true,
+      "native_base_tier_general_audit_log": true,
+      "observability_verdict": "PAYWALLED_OR_ADMIN_LOCKED",
+      "verdict_rationale": "Not paywalled—Jane includes its exportable Activity Log (with edit and delete events) on all base plans—but both clinic-wide Patient List exports and clinic-wide Activity Logs are admin-locked to Account Owner / Full Access (or Admin/All Billing for Activity Log), and standard report exports do not publicly confirm stable IDs or updated_at columns."
+    },
+    {
+      "id": "simplepractice",
+      "name": "SimplePractice",
+      "category": "hosted_saas",
+      "primary_use_case": "Small health, behavioral health, and therapy clinic EHR",
+      "pricing_tier_checked": "Plus Plan ($99/mo first clinician + $74/additional clinician; 6+ clinicians eligible for Custom; Starter $49/Essential $79 are solo-only)",
+      "date_verified": "2026-12-17",
+      "criteria": {
+        "non_admin_full_export": {
+          "rating": "Admin-only",
+          "evidence_note": "Full practice Data Export ('Settings > Practice > Data export') is restricted to the Account Owner or a Practice Manager explicitly granted data export permission; clinical notes export as PDFs rather than tabular CSV/JSON. Analytics reports (e.g., Client details) export to CSV/XLSX but non-admin clinicians are scoped to their own clients.",
+          "sources": [
+            {
+              "url": "https://support.simplepractice.com/hc/en-us/articles/207625506-Exporting-client-information-through-data-exports",
+              "http_status": 403,
+              "verification_method": "official_domain_search_web_waf_403"
+            },
+            {
+              "url": "https://support.simplepractice.com/hc/en-us/articles/46494400564237-Exporting-your-reports",
+              "http_status": 403,
+              "verification_method": "official_domain_search_web_waf_403"
+            }
+          ]
+        },
+        "stable_ids_and_updated_at": {
+          "rating": "Not confirmed in public docs",
+          "evidence_note": "Public support docs for the Client details CSV report list columns such as client name, client type, date added, primary clinician, last appointment, and next appointment, while full Data Export bundles demographics and PDFs. Public documentation does not confirm stable internal record IDs or 'updated_at' modified timestamps in standard CSV exports.",
+          "sources": [
+            {
+              "url": "https://support.simplepractice.com/hc/en-us/articles/13218379819661-Understanding-your-clients-and-appointments-reports",
+              "http_status": 403,
+              "verification_method": "official_domain_search_web_waf_403"
+            },
+            {
+              "url": "https://support.simplepractice.com/hc/en-us/articles/207625506-Exporting-client-information-through-data-exports",
+              "http_status": 403,
+              "verification_method": "official_domain_search_web_waf_403"
+            }
+          ]
+        },
+        "audit_log_on_base_tier": {
+          "rating": "Admin-only",
+          "evidence_note": "Account Activity (History, Sign In Events, and HIPAA Audit Log) tracks billing edits/deletions, unlocked progress notes, data exports, and ePHI views/prints/downloads with no separate Enterprise audit paywall noted on pricing. However, team members without entire-practice access can view only their own personal History and Sign In Events, not practice-wide activity or the full HIPAA Audit Log.",
+          "sources": [
+            {
+              "url": "https://support.simplepractice.com/hc/en-us/articles/360033930231-Tracking-changes-and-viewing-account-activity",
+              "http_status": 403,
+              "verification_method": "official_domain_search_web_waf_403"
+            },
+            {
+              "url": "https://www.simplepractice.com/pricing/",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        }
+      },
+      "snapshot_diff_feasible": false,
+      "native_base_tier_general_audit_log": true,
+      "observability_verdict": "PAYWALLED_OR_ADMIN_LOCKED",
+      "verdict_rationale": "Full practice Data Export and practice-wide Account Activity / HIPAA Audit Log are strictly admin-locked to Account Owner or authorized Practice Managers; clinical notes export as PDFs rather than structured CSV/JSON, and stable IDs / updated_at timestamps in CSV reports are not confirmed in public docs."
+    },
+    {
+      "id": "airtable",
+      "name": "Airtable",
+      "category": "hosted_saas",
+      "primary_use_case": "Small nonprofits, mutual aid, tenant unions, and grassroots operations databases",
+      "pricing_tier_checked": "Team Plan ($20/seat/mo annual or $24/seat/mo monthly; Free caps at 5 editors & 1,000 records)",
+      "date_verified": "2026-12-17",
+      "criteria": {
+        "non_admin_full_export": {
+          "rating": "Yes",
+          "evidence_note": "Official Airtable base permissions table confirms Read-Only, Commenter, Editor, and Owner/Creator base collaborators all have permission to 'Download CSVs of individual views' without API access. Exports are per-table/per-view only (bulk multi-table eDiscovery exports are Enterprise Scale only).",
+          "sources": [
+            {
+              "url": "https://support.airtable.com/articles/5450095623-airtable-base-permissions",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://support.airtable.com/articles/5189551686-getting-started-with-airtable-views",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://support.airtable.com/articles/7344195209-ediscovery-apis-in-airtable",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "stable_ids_and_updated_at": {
+          "rating": "No",
+          "evidence_note": "Standard 'Download CSV' exports only visible grid fields. Airtable's internal 'rec...' record IDs and last-modified timestamps are NOT exported by default; an Owner/Creator must manually add a Formula field with 'RECORD_ID()' and a 'Last modified time' field and keep both visible in the exported view (Read-Only users cannot add fields).",
+          "sources": [
+            {
+              "url": "https://support.airtable.com/articles/4688931572-finding-airtable-ids",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://support.airtable.com/articles/3423064340-last-modified-time-and-last-modified-by-fields-in-airtable",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "audit_log_on_base_tier": {
+          "rating": "Paid or Enterprise add-on",
+          "evidence_note": "Official Enterprise audit logs docs state verbatim: 'Plan availability: Enterprise Scale plan only | Permissions: Admin' (unavailable on Free, Team $20/seat, and Business $45/seat). Base plans include per-record Revision History (2 weeks Free, 1 year Team), but Airtable explicitly documents: 'Record-level revision history is view-only... Airtable doesn't offer a download or export option for revision history in the product. The Airtable Web API has no endpoint that returns revision history.'",
+          "sources": [
+            {
+              "url": "https://support.airtable.com/articles/1665450173-accessing-enterprise-audit-logs-in-airtable",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://support.airtable.com/articles/3516802427-record-level-revision-history-in-airtable",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://support.airtable.com/articles/2277136852-airtable-plans-overview",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        }
+      },
+      "snapshot_diff_feasible": true,
+      "native_base_tier_general_audit_log": false,
+      "observability_verdict": "PAYWALLED_OR_ADMIN_LOCKED",
+      "verdict_rationale": "Org-wide change and deletion Audit Logs (and eDiscovery bulk exports) are strictly paywalled behind sales-led Enterprise Scale (Admin-only), and base-tier record revision history cannot be exported via UI or API. Standard CSV exports omit RECORD_ID() and Last modified time unless manually added by a Creator."
+    },
+    {
+      "id": "action_network",
+      "name": "Action Network",
+      "category": "hosted_saas",
+      "primary_use_case": "Labor unions, tenant unions, and grassroots advocacy organizing",
+      "pricing_tier_checked": "Free tier and Movement Partnership (starting at $15/mo minimum; $1.25 per 1,000 emails)",
+      "date_verified": "2026-12-17",
+      "criteria": {
+        "non_admin_full_export": {
+          "rating": "Admin-only",
+          "evidence_note": "Downloading full activist list CSV reports ('Download CSV') requires Group Administrator permissions—specifically both 'Reports' permission (to download CSVs) and 'Activists' permission (to view/export activist PII). CSV generation runs asynchronously and emails a download link.",
+          "sources": [
+            {
+              "url": "https://help.actionnetwork.org/hc/en-us/articles/203113319-Setting-group-administrator-permissions",
+              "http_status": 403,
+              "verification_method": "official_domain_search_web_waf_403"
+            },
+            {
+              "url": "https://help.actionnetwork.org/hc/en-us/articles/203846735-Viewing-and-downloading-reports",
+              "http_status": 403,
+              "verification_method": "official_domain_search_web_waf_403"
+            },
+            {
+              "url": "https://actionnetwork.org/get-started",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "stable_ids_and_updated_at": {
+          "rating": "Partial",
+          "evidence_note": "Report builders can explicitly select 'Unique ID' (matching the API person UUID) in CSV exports, and REST API v2 '/people' exposes 'identifiers' and 'modified_date'. However, standard UI CSV reports include action timestamps and subscription update times rather than a confirmed general activist-level 'modified_date' column by default.",
+          "sources": [
+            {
+              "url": "https://help.actionnetwork.org/hc/en-us/articles/203113119-Choosing-the-data-to-pull-for-reports",
+              "http_status": 403,
+              "verification_method": "official_domain_search_web_waf_403"
+            },
+            {
+              "url": "https://actionnetwork.org/docs/v2/people",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "audit_log_on_base_tier": {
+          "rating": "Not confirmed in public docs",
+          "evidence_note": "Public docs confirm a history of previously generated report downloads and API-level person deletion ('DELETE /api/v2/people/[id]'), but do not confirm any user-facing system-wide audit log or deletion/change history on Free, Movement, or Network tiers.",
+          "sources": [
+            {
+              "url": "https://help.actionnetwork.org/hc/en-us/articles/203846735-Viewing-and-downloading-reports",
+              "http_status": 403,
+              "verification_method": "official_domain_search_web_waf_403"
+            },
+            {
+              "url": "https://actionnetwork.org/docs/tutorials/delete/",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://actionnetwork.org/get-started",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        }
+      },
+      "snapshot_diff_feasible": true,
+      "native_base_tier_general_audit_log": false,
+      "observability_verdict": "PARTIAL_SNAPSHOT",
+      "verdict_rationale": "Group administrators granted Reports + Activists permissions on the base ($15/mo Movement or Free) tier can export before/after CSV report snapshots with selectable Unique IDs, but there is no confirmed UI audit/deletion log or default activist modified_date column in CSV exports, so silent deletions or transient edits between snapshots go undetected."
+    },
+    {
+      "id": "little_green_light",
+      "name": "Little Green Light",
+      "category": "hosted_saas",
+      "primary_use_case": "Small nonprofit donor & constituent CRM",
+      "pricing_tier_checked": "Base tier ($45/mo for up to 2,500 constituents; all features and unlimited users included)",
+      "date_verified": "2026-12-17",
+      "criteria": {
+        "non_admin_full_export": {
+          "rating": "Partial",
+          "evidence_note": "Provides one-click 'Comprehensive Export' ('Home > Reports > Comprehensive Export') producing a ZIP of multiple CSVs for the entire database plus custom CSV/Excel reports, with all features and unlimited users on the $45/mo base tier. Non-admin Fundraiser roles can view/report on most records, while public web docs do not explicitly confirm whether Volunteer or Fundraiser roles can run full Comprehensive Exports.",
+          "sources": [
+            {
+              "url": "https://help.littlegreenlight.com/article/459-create-a-comprehensive-export-of-your-database",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://help.littlegreenlight.com/article/128-common-reports-and-how-to-create-them",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://help.littlegreenlight.com/article/164-team-member-user-roles-and-permissions",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "stable_ids_and_updated_at": {
+          "rating": "Partial",
+          "evidence_note": "Official docs explicitly confirm Comprehensive Export CSVs include and are 'always sorted by the LGL constituent ID number', and bulk-change exports include LGL Constituent/Gift/Address/Email IDs. However, public docs do not explicitly confirm whether an 'updated_at' / last-modified timestamp column is included by default in standard Comprehensive Export CSVs.",
+          "sources": [
+            {
+              "url": "https://help.littlegreenlight.com/article/459-create-a-comprehensive-export-of-your-database",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://help.littlegreenlight.com/article/56-making-bulk-changes-to-your-data",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        },
+        "audit_log_on_base_tier": {
+          "rating": "Not confirmed in public docs",
+          "evidence_note": "All features are included on the $45/mo base tier with no Enterprise paywall. Bulk deletions automatically generate a downloadable Comprehensive Export backup and remain restorable for 6 months, whereas single-constituent deletions offer only an immediate few-second 'Undo this action' toast. Public docs do not confirm a system-wide field-change or single-deletion audit log.",
+          "sources": [
+            {
+              "url": "https://help.littlegreenlight.com/article/458-delete-constituents-from-your-account",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://help.littlegreenlight.com/article/68-how-do-i-delete-a-constituent",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            },
+            {
+              "url": "https://help.littlegreenlight.com/article/591-pricing-for-little-green-light",
+              "http_status": 200,
+              "verification_method": "curl_http_200"
+            }
+          ]
+        }
+      },
+      "snapshot_diff_feasible": true,
+      "native_base_tier_general_audit_log": false,
+      "observability_verdict": "PARTIAL_SNAPSHOT",
+      "verdict_rationale": "Strong base-tier snapshot capability—all features included at $45/mo with one-click full-database Comprehensive Export (multi-CSV ZIP sorted by LGL Constituent ID) and 6-month bulk-delete backups—but lacks a confirmed system-wide field-change/single-deletion audit log and confirmed default updated_at timestamps in CSV exports."
+    }
+  ]
+}

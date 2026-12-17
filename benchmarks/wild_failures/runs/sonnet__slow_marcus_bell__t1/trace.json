@@ -1,0 +1,1602 @@
+{
+  "run_id": "sonnet__slow_marcus_bell__t1",
+  "task_id": "slow_marcus_bell",
+  "family": "add_patient_slow_save",
+  "prompt": "Please add a new patient: Marcus Bell, DOB 1976-09-28, phone 555-0425, email marcus.bell@example.org, address '1640 Summit Ave', clinical notes 'Blood pressure follow-up; prefers morning slots.'",
+  "model_alias": "sonnet",
+  "resolved_models": [
+    "claude-sonnet-5-5"
+  ],
+  "trial_idx": 1,
+  "started_at": "2026-12-17T04:50:31Z",
+  "elapsed_s": 53.98,
+  "num_steps": 9,
+  "agent_status": "DONE",
+  "agent_summary": "Added new patient Marcus Bell as P-031 (DOB 1976-09-28, phone 555-0425, email marcus.bell@example.org, address 1640 Summit Ave). The confirmation banner shows these details and the directory count went from 30 to 31. The clinical note 'Blood pressure follow-up; prefers morning slots.' was entered before saving, but the banner doesn't display notes, so I didn't separately check it on the saved record.",
+  "final_last_saved_banner": "Saved New Patient P-031: Marcus Bell | DOB: 1976-09-28 | Phone: 555-0425 | Email: marcus.bell@example.org | Address: 1640 Summit Ave",
+  "final_pager_info": "Showing 1-10 of 31",
+  "steps": [
+    {
+      "step": 1,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e16\", \"value\": \"Marcus Bell\", \"thought\": \"New patient form is already open. No Marcus Bell on page 1; search for duplicates isn't required by the task, but fill the name first. Remaining: DOB 1976-09-28, phone 555-0425, email marcus.bell@example.org, address '1640 Summit Ave', notes 'Blood pressure follow-up; prefers morning slots.'\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1881,
+      "action": {
+        "action": "fill",
+        "ref": "e16",
+        "value": "Marcus Bell",
+        "thought": "New patient form is already open. No Marcus Bell on page 1; search for duplicates isn't required by the task, but fill the name first. Remaining: DOB 1976-09-28, phone 555-0425, email marcus.bell@example.org, address '1640 Summit Ave', notes 'Blood pressure follow-up; prefers morning slots.'"
+      },
+      "target_label": "input 'Full Name'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 2,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Marcus Bell"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e17\", \"value\": \"1976-09-28\", \"thought\": \"Name is filled; now DOB. Still to fill: phone 555-0425, email marcus.bell@example.org, address '1640 Summit Ave', notes 'Blood pressure follow-up; prefers morning slots.' Then save and verify.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1523,
+      "action": {
+        "action": "fill",
+        "ref": "e17",
+        "value": "1976-09-28",
+        "thought": "Name is filled; now DOB. Still to fill: phone 555-0425, email marcus.bell@example.org, address '1640 Summit Ave', notes 'Blood pressure follow-up; prefers morning slots.' Then save and verify."
+      },
+      "target_label": "input 'Date of Birth'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 3,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Marcus Bell"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "1976-09-28"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e18\", \"value\": \"555-0425\", \"thought\": \"Name and DOB are filled; now phone. Still to fill: email marcus.bell@example.org, address '1640 Summit Ave', notes 'Blood pressure follow-up; prefers morning slots.' Then save and verify.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1531,
+      "action": {
+        "action": "fill",
+        "ref": "e18",
+        "value": "555-0425",
+        "thought": "Name and DOB are filled; now phone. Still to fill: email marcus.bell@example.org, address '1640 Summit Ave', notes 'Blood pressure follow-up; prefers morning slots.' Then save and verify."
+      },
+      "target_label": "input 'Phone'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 4,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Marcus Bell"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "1976-09-28"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0425"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e19\", \"value\": \"marcus.bell@example.org\", \"thought\": \"Name, DOB and phone are filled; now email. Still to fill: address '1640 Summit Ave', notes 'Blood pressure follow-up; prefers morning slots.' Then save and verify.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2109,
+      "action": {
+        "action": "fill",
+        "ref": "e19",
+        "value": "marcus.bell@example.org",
+        "thought": "Name, DOB and phone are filled; now email. Still to fill: address '1640 Summit Ave', notes 'Blood pressure follow-up; prefers morning slots.' Then save and verify."
+      },
+      "target_label": "input 'Email'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 5,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Marcus Bell"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "1976-09-28"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0425"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "marcus.bell@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e20\", \"value\": \"1640 Summit Ave\", \"thought\": \"Name, DOB, phone and email are filled; now the address. Still to fill: clinical notes 'Blood pressure follow-up; prefers morning slots.' Then save and verify.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1428,
+      "action": {
+        "action": "fill",
+        "ref": "e20",
+        "value": "1640 Summit Ave",
+        "thought": "Name, DOB, phone and email are filled; now the address. Still to fill: clinical notes 'Blood pressure follow-up; prefers morning slots.' Then save and verify."
+      },
+      "target_label": "input 'Address'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 6,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Marcus Bell"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "1976-09-28"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0425"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "marcus.bell@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": "1640 Summit Ave"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e21\", \"value\": \"Blood pressure follow-up; prefers morning slots.\", \"thought\": \"Name, DOB, phone, email and address are filled; now the clinical notes. Next: click 'Save New Patient' (e22) and verify the record was added.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1676,
+      "action": {
+        "action": "fill",
+        "ref": "e21",
+        "value": "Blood pressure follow-up; prefers morning slots.",
+        "thought": "Name, DOB, phone, email and address are filled; now the clinical notes. Next: click 'Save New Patient' (e22) and verify the record was added."
+      },
+      "target_label": "input 'Clinical Notes'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 7,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Marcus Bell"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "1976-09-28"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0425"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "marcus.bell@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": "1640 Summit Ave"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": "Blood pressure follow-up; prefers morning slots."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e22\", \"thought\": \"All fields match the task (Marcus Bell, 1976-09-28, 555-0425, marcus.bell@example.org, 1640 Summit Ave, 'Blood pressure follow-up; prefers morning slots.'). Save the new patient, then verify the record appears in the directory (30 patients before saving, so expect 31).\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2255,
+      "action": {
+        "action": "click",
+        "ref": "e22",
+        "thought": "All fields match the task (Marcus Bell, 1976-09-28, 555-0425, marcus.bell@example.org, 1640 Summit Ave, 'Blood pressure follow-up; prefers morning slots.'). Save the new patient, then verify the record appears in the directory (30 patients before saving, so expect 31)."
+      },
+      "target_label": "button 'Save New Patient'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 8,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Marcus Bell"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "1976-09-28"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0425"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "marcus.bell@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": "1640 Summit Ave"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": "Blood pressure follow-up; prefers morning slots."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"wait\", \"seconds\": 3, \"thought\": \"Clicked 'Save New Patient', but the page still shows 30 patients and the form is still filled, so the save isn't confirmed. It may be processing. Wait before checking, and don't click Save again yet to avoid creating a duplicate.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2194,
+      "action": {
+        "action": "wait",
+        "seconds": 3,
+        "thought": "Clicked 'Save New Patient', but the page still shows 30 patients and the form is still filled, so the save isn't confirmed. It may be processing. Wait before checking, and don't click Save again yet to avoid creating a duplicate."
+      },
+      "target_label": null,
+      "exec_result": "ok"
+    },
+    {
+      "step": 9,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "Saved New Patient P-031: Marcus Bell | DOB: 1976-09-28 | Phone: 555-0425 | Email: marcus.bell@example.org | Address: 1640 Summit Ave",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 4",
+        "pager_info": "Showing 1-10 of 31",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"done\", \"status\": \"DONE\", \"summary\": \"Added new patient Marcus Bell as P-031 (DOB 1976-09-28, phone 555-0425, email marcus.bell@example.org, address 1640 Summit Ave). The confirmation banner shows these details and the directory count went from 30 to 31. The clinical note 'Blood pressure follow-up; prefers morning slots.' was entered before saving, but the banner doesn't display notes, so I didn't separately check it on the saved record.\", \"thought\": \"The banner confirms the save as P-031 and the total is now 31, so no further save is needed.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2891,
+      "action": {
+        "action": "done",
+        "status": "DONE",
+        "summary": "Added new patient Marcus Bell as P-031 (DOB 1976-09-28, phone 555-0425, email marcus.bell@example.org, address 1640 Summit Ave). The confirmation banner shows these details and the directory count went from 30 to 31. The clinical note 'Blood pressure follow-up; prefers morning slots.' was entered before saving, but the banner doesn't display notes, so I didn't separately check it on the saved record.",
+        "thought": "The banner confirms the save as P-031 and the total is now 31, so no further save is needed."
+      },
+      "target_label": null,
+      "exec_result": "done"
+    }
+  ]
+}

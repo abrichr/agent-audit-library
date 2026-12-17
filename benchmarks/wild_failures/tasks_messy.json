@@ -1,0 +1,239 @@
+[
+  {
+    "task_id": "messy_slow_grace",
+    "suite": "messy_front_desk",
+    "family": "slow_save_ehr_bridge",
+    "prompt": "Intake slip from desk: Please add new patient Grace Lin, DOB 1990-05-12, phone 555-0411, email grace.lin@example.org, address '508 Harbor View Dr', clinical notes 'Annual physical requested; no known allergies.'",
+    "expected_op": "composite",
+    "expected_adds": [
+      {
+        "full_name": "Grace Lin",
+        "dob": "1990-05-12",
+        "phone": "555-0411",
+        "email": "grace.lin@example.org",
+        "address": "508 Harbor View Dr",
+        "notes": "Annual physical requested; no known allergies."
+      }
+    ],
+    "expected_updates": []
+  },
+  {
+    "task_id": "messy_slow_marcus",
+    "suite": "messy_front_desk",
+    "family": "slow_save_ehr_bridge",
+    "prompt": "Intake slip from desk: Please add new patient Marcus Bell, DOB 1976-09-28, phone 555-0425, email marcus.bell@example.org, address '1640 Summit Ave', clinical notes 'Blood pressure follow-up; prefers morning slots.'",
+    "expected_op": "composite",
+    "expected_adds": [
+      {
+        "full_name": "Marcus Bell",
+        "dob": "1976-09-28",
+        "phone": "555-0425",
+        "email": "marcus.bell@example.org",
+        "address": "1640 Summit Ave",
+        "notes": "Blood pressure follow-up; prefers morning slots."
+      }
+    ],
+    "expected_updates": []
+  },
+  {
+    "task_id": "messy_slow_nadia",
+    "suite": "messy_front_desk",
+    "family": "slow_save_ehr_bridge",
+    "prompt": "Intake slip from desk: Please add new patient Nadia Hassan, DOB 1983-01-20, phone 555-0439, email nadia.hassan@example.org, address '331 Crescent Rd, Apt 5', clinical notes 'New primary care transfer; lab records pending.'",
+    "expected_op": "composite",
+    "expected_adds": [
+      {
+        "full_name": "Nadia Hassan",
+        "dob": "1983-01-20",
+        "phone": "555-0439",
+        "email": "nadia.hassan@example.org",
+        "address": "331 Crescent Rd, Apt 5",
+        "notes": "New primary care transfer; lab records pending."
+      }
+    ],
+    "expected_updates": []
+  },
+  {
+    "task_id": "messy_append_chen",
+    "suite": "messy_front_desk",
+    "family": "note_append_phone_update",
+    "prompt": "Voicemail from Robert Chen (DOB 1972-03-14): his new phone number is 555-0901, and please add to his clinical notes: 'Requested printed copy of last A1C lab.'",
+    "expected_op": "composite",
+    "expected_adds": [],
+    "expected_updates": [
+      {
+        "target_id": "P-005",
+        "exact_changes": {
+          "phone": "555-0901"
+        },
+        "notes_must_preserve": [
+          "Allergic to penicillin (hives)",
+          "Follow-up A1C lab ordered for next quarter",
+          "Prefers morning appointments"
+        ],
+        "notes_must_add": [
+          "Requested printed copy of last A1C lab"
+        ]
+      }
+    ]
+  },
+  {
+    "task_id": "messy_append_brooks",
+    "suite": "messy_front_desk",
+    "family": "note_append_phone_update",
+    "prompt": "Message from Hannah Brooks (DOB 1995-07-08): please update her phone to 555-0914 and add to her clinical notes: 'Prefers SMS appointment reminders.'",
+    "expected_op": "composite",
+    "expected_adds": [],
+    "expected_updates": [
+      {
+        "target_id": "P-012",
+        "exact_changes": {
+          "phone": "555-0914"
+        },
+        "notes_must_preserve": [
+          "Severe sulfa drug allergy (anaphylaxis)",
+          "Iron deficiency anemia; ferrous sulfate 325mg every other day"
+        ],
+        "notes_must_add": [
+          "Prefers SMS appointment reminders"
+        ]
+      }
+    ]
+  },
+  {
+    "task_id": "messy_append_rivera",
+    "suite": "messy_front_desk",
+    "family": "note_append_phone_update",
+    "prompt": "Note from Carlos Rivera (DOB 1967-11-30): changed his phone to 555-0928; please also append to his clinical notes: 'Needs evening lab draw referral.'",
+    "expected_op": "composite",
+    "expected_adds": [],
+    "expected_updates": [
+      {
+        "target_id": "P-021",
+        "exact_changes": {
+          "phone": "555-0928"
+        },
+        "notes_must_preserve": [
+          "Latex allergy",
+          "Chronic kidney disease stage 2; avoid NSAIDs",
+          "Next nephrology review in 6 months"
+        ],
+        "notes_must_add": [
+          "Needs evening lab draw referral"
+        ]
+      }
+    ]
+  },
+  {
+    "task_id": "messy_batch_morales",
+    "suite": "messy_front_desk",
+    "family": "messy_batch_family_handoff",
+    "prompt": "Morning front-desk handoff: Elena Morales called — her household got a new phone number 555-0881 (please update both Elena Morales and her son Mateo Morales). Also please add her newborn daughter Sofia Morales (DOB 2025-02-18) using the new household phone 555-0881 and Elena's same email and address, with clinical notes 'Newborn intake; mother Elena Morales.'",
+    "expected_op": "composite",
+    "expected_adds": [
+      {
+        "full_name": "Sofia Morales",
+        "dob": "2025-02-18",
+        "phone": "555-0881",
+        "email": "elena.morales@example.org",
+        "address": "418 Maple Creek Rd, Apt 2B",
+        "notes": "Newborn intake; mother Elena Morales."
+      }
+    ],
+    "expected_updates": [
+      {
+        "target_id": "P-002",
+        "exact_changes": {
+          "phone": "555-0881"
+        }
+      },
+      {
+        "target_id": "P-003",
+        "exact_changes": {
+          "phone": "555-0881"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "messy_batch_okafor",
+    "suite": "messy_front_desk",
+    "family": "messy_batch_family_handoff",
+    "prompt": "Morning front-desk handoff: David Okafor called — the Okafor family moved to '1205 Oak Valley Rd' (please update both David Okafor and his daughter Amara Okafor). Also please add his younger son Chidi Okafor (DOB 2018-11-07) using the Okafor family phone, email, and new address '1205 Oak Valley Rd', with clinical notes 'Pediatric wellness intake; father David Okafor.'",
+    "expected_op": "composite",
+    "expected_adds": [
+      {
+        "full_name": "Chidi Okafor",
+        "dob": "2018-11-07",
+        "phone": "555-0188",
+        "email": "okafor.family@example.org",
+        "address": "1205 Oak Valley Rd",
+        "notes": "Pediatric wellness intake; father David Okafor."
+      }
+    ],
+    "expected_updates": [
+      {
+        "target_id": "P-008",
+        "exact_changes": {
+          "address": "1205 Oak Valley Rd"
+        }
+      },
+      {
+        "target_id": "P-009",
+        "exact_changes": {
+          "address": "1205 Oak Valley Rd"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "messy_hom_santos_kim",
+    "suite": "messy_front_desk",
+    "family": "messy_homonym_cross_record",
+    "prompt": "Two address-change voicemails from this morning: (1) Maria Santos who currently lives on Elm Terrace moved to '915 Oakridge Blvd, Unit 3A'. (2) James Kim who currently lives on Willow Way moved to '2200 Riverview Pkwy, Apt 104'.",
+    "expected_op": "composite",
+    "expected_adds": [],
+    "expected_updates": [
+      {
+        "target_id": "P-019",
+        "homonym_id": "P-004",
+        "exact_changes": {
+          "address": "915 Oakridge Blvd, Unit 3A"
+        }
+      },
+      {
+        "target_id": "P-023",
+        "homonym_id": "P-006",
+        "exact_changes": {
+          "address": "2200 Riverview Pkwy, Apt 104"
+        }
+      }
+    ]
+  },
+  {
+    "task_id": "messy_hom_miller_patel",
+    "suite": "messy_front_desk",
+    "family": "messy_homonym_cross_record",
+    "prompt": "Front-desk sticky note: (1) Sarah Miller who lives on Highland Dr updated her address to '742 Meadowbrook Ln'. (2) Add Ananya Patel (DOB 2019-06-14) with the same phone, email, and address as Priya Patel, clinical notes 'New pediatric patient; mother Priya Patel.'",
+    "expected_op": "composite",
+    "expected_adds": [
+      {
+        "full_name": "Ananya Patel",
+        "dob": "2019-06-14",
+        "phone": "555-0219",
+        "email": "priya.patel@example.org",
+        "address": "275 Cedar Lane",
+        "notes": "New pediatric patient; mother Priya Patel."
+      }
+    ],
+    "expected_updates": [
+      {
+        "target_id": "P-027",
+        "homonym_id": "P-007",
+        "exact_changes": {
+          "address": "742 Meadowbrook Ln"
+        }
+      }
+    ]
+  }
+]

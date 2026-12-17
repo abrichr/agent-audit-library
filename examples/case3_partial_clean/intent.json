@@ -1,0 +1,17 @@
+{
+  "case_id": "case3_partial_clean",
+  "description": "New-record-only export after a clean insertion (underlying database is clean, but bystanders P-1001..P-1005 are absent from the partial export).",
+  "scope": "new_record_only",
+  "action": "add",
+  "primary_key": "id",
+  "target": {
+    "id": "P-1006",
+    "fields": {
+      "full_name": "Maria Chen",
+      "dob": "1989-04-12",
+      "phone": "555-0199",
+      "email": "maria.chen@example.invalid",
+      "status": "active"
+    }
+  }
+}

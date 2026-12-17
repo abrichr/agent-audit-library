@@ -1,0 +1,17 @@
+{
+  "case_id": "case4_partial_bystander_edit",
+  "description": "New-record-only export after insertion of P-1006 AND silent bystander edit to P-1003 in the database; observable CSV exports are byte-for-byte identical to case3_partial_clean.",
+  "scope": "new_record_only",
+  "action": "add",
+  "primary_key": "id",
+  "target": {
+    "id": "P-1006",
+    "fields": {
+      "full_name": "Maria Chen",
+      "dob": "1989-04-12",
+      "phone": "555-0199",
+      "email": "maria.chen@example.invalid",
+      "status": "active"
+    }
+  }
+}

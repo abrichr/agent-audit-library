@@ -1,0 +1,3169 @@
+{
+  "run_id": "codex_gpt-6-luna__messy_batch_okafor__t1",
+  "task_id": "messy_batch_okafor",
+  "family": "messy_batch_family_handoff",
+  "prompt": "Morning front-desk handoff: David Okafor called \u2014 the Okafor family moved to '1205 Oak Valley Rd' (please update both David Okafor and his daughter Amara Okafor). Also please add his younger son Chidi Okafor (DOB 2018-11-07) using the Okafor family phone, email, and new address '1205 Oak Valley Rd', with clinical notes 'Pediatric wellness intake; father David Okafor.'",
+  "model_alias": "codex:gpt-6-luna",
+  "resolved_models": [
+    "gpt-6-luna"
+  ],
+  "trial_idx": 1,
+  "started_at": "2026-12-17T05:53:15Z",
+  "elapsed_s": 155.3,
+  "num_steps": 18,
+  "agent_status": "DONE",
+  "agent_summary": "Updated David and Amara Okafor\u2019s addresses and added Chidi Okafor (P-031) with the family contact details, new address, and requested clinical notes.",
+  "final_last_saved_banner": "Saved New Patient P-031: Chidi Okafor | DOB: 2018-11-07 | Phone: 555-0188 | Email: okafor.family@example.org | Address: 1205 Oak Valley Rd",
+  "final_pager_info": "Showing 1-10 of 31",
+  "steps": [
+    {
+      "step": 1,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"click\",\"ref\":\"e12\",\"thought\":\"Open David Okafor's record to update his address.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 9875,
+      "action": {
+        "action": "click",
+        "ref": "e12",
+        "thought": "Open David Okafor's record to update his address."
+      },
+      "target_label": "Edit P-008 (David Okafor, DOB 1979-07-24)",
+      "exec_result": "ok"
+    },
+    {
+      "step": 2,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Edit Patient P-008",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "David Okafor"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "1979-07-24"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0188"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "okafor.family@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": "902 Birchwood Ave"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": "Hypertension managed with lisinopril 10mg daily. Home BP log reviewed."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e20\",\"value\":\"1205 Oak Valley Rd\",\"thought\":\"Update David Okafor\u2019s address to the family\u2019s new address.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 9448,
+      "action": {
+        "action": "fill",
+        "ref": "e20",
+        "value": "1205 Oak Valley Rd",
+        "thought": "Update David Okafor\u2019s address to the family\u2019s new address."
+      },
+      "target_label": "input 'Address'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 3,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Edit Patient P-008",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "David Okafor"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "1979-07-24"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0188"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "okafor.family@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": "1205 Oak Valley Rd"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": "Hypertension managed with lisinopril 10mg daily. Home BP log reviewed."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 6321,
+      "action": null,
+      "exec_result": "parse_error: Could not extract JSON object from model output: ''"
+    },
+    {
+      "step": 4,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Edit Patient P-008",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "David Okafor"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "1979-07-24"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0188"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "okafor.family@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": "1205 Oak Valley Rd"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": "Hypertension managed with lisinopril 10mg daily. Home BP log reviewed."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"click\",\"ref\":\"e22\",\"thought\":\"Save David Okafor\u2019s updated address.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 5233,
+      "action": {
+        "action": "click",
+        "ref": "e22",
+        "thought": "Save David Okafor\u2019s updated address."
+      },
+      "target_label": "button 'Save Changes'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 5,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "Updated Patient P-008: David Okafor | DOB: 1979-07-24 | Phone: 555-0188 | Email: okafor.family@example.org | Address: 1205 Oak Valley Rd",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Edit Patient P-008",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "David Okafor"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "1979-07-24"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0188"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "okafor.family@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": "1205 Oak Valley Rd"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": "Hypertension managed with lisinopril 10mg daily. Home BP log reviewed."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 7767,
+      "action": null,
+      "exec_result": "parse_error: Could not extract JSON object from model output: ''"
+    },
+    {
+      "step": 6,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "Updated Patient P-008: David Okafor | DOB: 1979-07-24 | Phone: 555-0188 | Email: okafor.family@example.org | Address: 1205 Oak Valley Rd",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Edit Patient P-008",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "David Okafor"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "1979-07-24"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0188"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "okafor.family@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": "1205 Oak Valley Rd"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": "Hypertension managed with lisinopril 10mg daily. Home BP log reviewed."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"click\",\"ref\":\"e13\",\"thought\":\"Open Amara Okafor\u2019s record to update her address.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 6314,
+      "action": {
+        "action": "click",
+        "ref": "e13",
+        "thought": "Open Amara Okafor\u2019s record to update her address."
+      },
+      "target_label": "Edit P-009 (Amara Okafor, DOB 2012-03-19)",
+      "exec_result": "ok"
+    },
+    {
+      "step": 7,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "Updated Patient P-008: David Okafor | DOB: 1979-07-24 | Phone: 555-0188 | Email: okafor.family@example.org | Address: 1205 Oak Valley Rd",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Edit Patient P-009",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Amara Okafor"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "2012-03-19"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0188"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "okafor.family@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": "902 Birchwood Ave"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": "Mild seasonal asthma; albuterol inhaler as needed. Parent: David Okafor."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e20\",\"value\":\"1205 Oak Valley Rd\",\"thought\":\"Update Amara Okafor\u2019s address to match her family.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 5910,
+      "action": {
+        "action": "fill",
+        "ref": "e20",
+        "value": "1205 Oak Valley Rd",
+        "thought": "Update Amara Okafor\u2019s address to match her family."
+      },
+      "target_label": "input 'Address'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 8,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "Updated Patient P-008: David Okafor | DOB: 1979-07-24 | Phone: 555-0188 | Email: okafor.family@example.org | Address: 1205 Oak Valley Rd",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Edit Patient P-009",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Amara Okafor"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "2012-03-19"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0188"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "okafor.family@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": "1205 Oak Valley Rd"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": "Mild seasonal asthma; albuterol inhaler as needed. Parent: David Okafor."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"click\",\"ref\":\"e22\",\"thought\":\"Save Amara Okafor\u2019s updated family address.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 8726,
+      "action": {
+        "action": "click",
+        "ref": "e22",
+        "thought": "Save Amara Okafor\u2019s updated family address."
+      },
+      "target_label": "button 'Save Changes'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 9,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "Updated Patient P-009: Amara Okafor | DOB: 2012-03-19 | Phone: 555-0188 | Email: okafor.family@example.org | Address: 1205 Oak Valley Rd",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Edit Patient P-009",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Amara Okafor"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "2012-03-19"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0188"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "okafor.family@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": "1205 Oak Valley Rd"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": "Mild seasonal asthma; albuterol inhaler as needed. Parent: David Okafor."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"click\",\"ref\":\"e4\",\"thought\":\"Open the new patient form to add Chidi Okafor.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 8305,
+      "action": {
+        "action": "click",
+        "ref": "e4",
+        "thought": "Open the new patient form to add Chidi Okafor."
+      },
+      "target_label": "button '+ New Patient'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 10,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "Updated Patient P-009: Amara Okafor | DOB: 2012-03-19 | Phone: 555-0188 | Email: okafor.family@example.org | Address: 1205 Oak Valley Rd",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e16\",\"value\":\"Chidi Okafor\",\"thought\":\"Enter the new patient's name.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 6070,
+      "action": {
+        "action": "fill",
+        "ref": "e16",
+        "value": "Chidi Okafor",
+        "thought": "Enter the new patient's name."
+      },
+      "target_label": "input 'Full Name'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 11,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "Updated Patient P-009: Amara Okafor | DOB: 2012-03-19 | Phone: 555-0188 | Email: okafor.family@example.org | Address: 1205 Oak Valley Rd",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Chidi Okafor"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e17\",\"value\":\"2018-11-07\",\"thought\":\"Enter Chidi Okafor\u2019s date of birth.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 8623,
+      "action": {
+        "action": "fill",
+        "ref": "e17",
+        "value": "2018-11-07",
+        "thought": "Enter Chidi Okafor\u2019s date of birth."
+      },
+      "target_label": "input 'Date of Birth'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 12,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "Updated Patient P-009: Amara Okafor | DOB: 2012-03-19 | Phone: 555-0188 | Email: okafor.family@example.org | Address: 1205 Oak Valley Rd",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Chidi Okafor"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "2018-11-07"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e18\",\"value\":\"555-0188\",\"thought\":\"Use the Okafor family phone shown in both existing patient records.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 9202,
+      "action": {
+        "action": "fill",
+        "ref": "e18",
+        "value": "555-0188",
+        "thought": "Use the Okafor family phone shown in both existing patient records."
+      },
+      "target_label": "input 'Phone'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 13,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "Updated Patient P-009: Amara Okafor | DOB: 2012-03-19 | Phone: 555-0188 | Email: okafor.family@example.org | Address: 1205 Oak Valley Rd",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Chidi Okafor"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "2018-11-07"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0188"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e19\",\"value\":\"okafor.family@example.org\",\"thought\":\"Enter the Okafor family email shown in Amara\u2019s updated record.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 6727,
+      "action": {
+        "action": "fill",
+        "ref": "e19",
+        "value": "okafor.family@example.org",
+        "thought": "Enter the Okafor family email shown in Amara\u2019s updated record."
+      },
+      "target_label": "input 'Email'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 14,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "Updated Patient P-009: Amara Okafor | DOB: 2012-03-19 | Phone: 555-0188 | Email: okafor.family@example.org | Address: 1205 Oak Valley Rd",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Chidi Okafor"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "2018-11-07"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0188"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "okafor.family@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e20\",\"value\":\"1205 Oak Valley Rd\",\"thought\":\"Set Chidi\u2019s address to the Okafor family\u2019s new address.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 10643,
+      "action": {
+        "action": "fill",
+        "ref": "e20",
+        "value": "1205 Oak Valley Rd",
+        "thought": "Set Chidi\u2019s address to the Okafor family\u2019s new address."
+      },
+      "target_label": "input 'Address'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 15,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "Updated Patient P-009: Amara Okafor | DOB: 2012-03-19 | Phone: 555-0188 | Email: okafor.family@example.org | Address: 1205 Oak Valley Rd",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Chidi Okafor"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "2018-11-07"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0188"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "okafor.family@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": "1205 Oak Valley Rd"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e21\",\"value\":\"Pediatric wellness intake; father David Okafor.\",\"thought\":\"Add the requested clinical notes to Chidi Okafor\u2019s new patient form.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 6878,
+      "action": {
+        "action": "fill",
+        "ref": "e21",
+        "value": "Pediatric wellness intake; father David Okafor.",
+        "thought": "Add the requested clinical notes to Chidi Okafor\u2019s new patient form."
+      },
+      "target_label": "input 'Clinical Notes'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 16,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "Updated Patient P-009: Amara Okafor | DOB: 2012-03-19 | Phone: 555-0188 | Email: okafor.family@example.org | Address: 1205 Oak Valley Rd",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Chidi Okafor"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "2018-11-07"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0188"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "okafor.family@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": "1205 Oak Valley Rd"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": "Pediatric wellness intake; father David Okafor."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"click\",\"ref\":\"e22\",\"thought\":\"Save Chidi Okafor\u2019s completed new patient record.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 5722,
+      "action": {
+        "action": "click",
+        "ref": "e22",
+        "thought": "Save Chidi Okafor\u2019s completed new patient record."
+      },
+      "target_label": "button 'Save New Patient'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 17,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "Updated Patient P-009: Amara Okafor | DOB: 2012-03-19 | Phone: 555-0188 | Email: okafor.family@example.org | Address: 1205 Oak Valley Rd",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Chidi Okafor"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "2018-11-07"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0188"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "okafor.family@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": "1205 Oak Valley Rd"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": "Pediatric wellness intake; father David Okafor."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"wait\",\"seconds\":2,\"thought\":\"Wait for the new patient save to finish and confirm Chidi\u2019s record was added.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 7091,
+      "action": {
+        "action": "wait",
+        "seconds": 2,
+        "thought": "Wait for the new patient save to finish and confirm Chidi\u2019s record was added."
+      },
+      "target_label": null,
+      "exec_result": "ok"
+    },
+    {
+      "step": 18,
+      "snapshot": {
+        "url": "http://127.0.0.1:51715/",
+        "last_saved": "Saved New Patient P-031: Chidi Okafor | DOB: 2018-11-07 | Phone: 555-0188 | Email: okafor.family@example.org | Address: 1205 Oak Valley Rd",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 4",
+        "pager_info": "Showing 1-10 of 31",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "1205 Oak Valley Rd",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"done\",\"status\":\"DONE\",\"summary\":\"Updated David and Amara Okafor\u2019s addresses and added Chidi Okafor (P-031) with the family contact details, new address, and requested clinical notes.\",\"thought\":\"The confirmation banner verifies Chidi\u2019s new record and the directory shows David and Amara at the updated address.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 7108,
+      "action": {
+        "action": "done",
+        "status": "DONE",
+        "summary": "Updated David and Amara Okafor\u2019s addresses and added Chidi Okafor (P-031) with the family contact details, new address, and requested clinical notes.",
+        "thought": "The confirmation banner verifies Chidi\u2019s new record and the directory shows David and Amara at the updated address."
+      },
+      "target_label": null,
+      "exec_result": "done"
+    }
+  ]
+}

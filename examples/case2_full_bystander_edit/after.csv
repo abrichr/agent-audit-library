@@ -1,0 +1,7 @@
+id,full_name,dob,phone,email,status
+P-1001,Elena Rostova,1978-03-15,555-0111,elena.rostova@example.invalid,active
+P-1002,Marcus Bell,1965-11-22,555-0124,marcus.bell@example.invalid,active
+P-1003,David Okafor,1991-06-08,555-0138,david.okafor@example.invalid,active
+P-1004,Rosa Delgado,1984-07-19,555-0142,rosa.delgado@example.invalid,active
+P-1005,Priya Nair,1972-09-30,555-0158,priya.nair@example.invalid,active
+P-1006,Maria Chen,1989-04-12,555-0199,maria.chen@example.invalid,active

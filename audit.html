@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline';">
+<title>agent-audit-library — Offline CSV State Auditor</title>
+<style>
+  :root { --bg:#fafafa; --fg:#1a1a1a; --muted:#555; --border:#d0d0d0; --card:#fff;
+    --pass-bg:#e6f4ea; --pass-fg:#135e29; --fail-bg:#fce8e6; --fail-fg:#a50e0e;
+    --unk-bg:#fef7e0; --unk-fg:#8a5300; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:20px; background:var(--bg); color:var(--fg); font:14px/1.45 var(--sans); }
+  .wrap { max-width:1100px; margin:0 auto; }
+  h1 { margin:0 0 4px; font-size:20px; }
+  h2 { margin:14px 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  p.sub { margin:0 0 12px; color:var(--muted); font-size:13px; }
+  .bar { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  button { font:12px var(--sans); padding:6px 10px; border:1px solid var(--border); background:var(--card); color:var(--fg); border-radius:4px; cursor:pointer; }
+  button:hover { background:#efefef; }
+  button.active { background:#1a1a1a; color:#fff; border-color:#1a1a1a; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:4px; padding:12px; }
+  label { display:block; font-weight:600; font-size:12px; margin-bottom:4px; }
+  textarea { width:100%; height:145px; font:12px/1.4 var(--mono); padding:8px; border:1px solid var(--border); border-radius:3px; resize:vertical; white-space:pre; overflow:auto; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin-top:6px; }
+  .field { flex:1 1 130px; min-width:110px; }
+  input[type="text"], select { width:100%; padding:5px 7px; font:13px var(--mono); border:1px solid var(--border); border-radius:3px; }
+  input[type="file"] { font-size:12px; margin-bottom:6px; }
+  .chk { display:flex; align-items:center; gap:6px; font-weight:600; font-size:13px; margin-top:8px; cursor:pointer; }
+  .verdict { padding:12px 14px; border-radius:4px; border:1px solid var(--border); margin-top:12px; }
+  .verdict.PASS { background:var(--pass-bg); color:var(--pass-fg); border-color:#9fd3ae; }
+  .verdict.FAIL { background:var(--fail-bg); color:var(--fail-fg); border-color:#f2a8a0; }
+  .verdict.UNKNOWN { background:var(--unk-bg); color:var(--unk-fg); border-color:#ebd080; }
+  .v-head { font:700 18px/1.2 var(--mono); }
+  .v-sum { margin-top:4px; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font:12px/1.4 var(--mono); margin-top:6px; }
+  th, td { text-align:left; padding:5px 7px; border:1px solid var(--border); vertical-align:top; }
+  th { background:#f3f3f3; }
+  ul.list { margin:4px 0 0; padding-left:18px; font-size:13px; }
+  .tag { display:inline-block; padding:1px 5px; border-radius:3px; font:700 11px var(--mono); margin-right:6px; }
+  .tag.pass { background:var(--pass-bg); color:var(--pass-fg); }
+  .tag.fail { background:var(--fail-bg); color:var(--fail-fg); }
+  .tag.unknown { background:var(--unk-bg); color:var(--unk-fg); }
+  .note { font-size:12px; color:var(--muted); margin-top:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>agent-audit-library — Offline CSV State Auditor</h1>
+  <p class="sub">100% local, zero-network verification. Click any bundled case (edit any cell to tamper live) or upload your own <code>before.csv</code> and <code>after.csv</code>.</p>
+  <div class="bar" id="caseButtons"></div>
+  <div class="grid">
+    <div class="panel">
+      <label for="beforeCsv">before.csv (Pre-Action Baseline)</label>
+      <input type="file" id="beforeFile" accept=".csv,text/csv">
+      <textarea id="beforeCsv" spellcheck="false"></textarea>
+    </div>
+    <div class="panel">
+      <label for="afterCsv">after.csv (Post-Action Export)</label>
+      <input type="file" id="afterFile" accept=".csv,text/csv">
+      <textarea id="afterCsv" spellcheck="false"></textarea>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:12px;">
+    <div class="row">
+      <div class="field"><label for="scopeSel">Export Scope</label><select id="scopeSel"><option value="full_table">full_table</option><option value="new_record_only">new_record_only</option><option value="partial_page">partial_page</option><option value="unverified">unverified</option></select></div>
+      <div class="field"><label for="actionSel">Action</label><select id="actionSel"><option value="add">add</option><option value="update">update</option><option value="delete">delete</option></select></div>
+      <div class="field"><label for="pkInput">Primary Key Column</label><input type="text" id="pkInput" value="id"></div>
+      <div class="field"><label for="targetIdInput">Target ID (optional on add)</label><input type="text" id="targetIdInput" value="P-1006"></div>
+    </div>
+    <div style="margin-top:8px;">
+      <label for="targetFieldsInput">Intended Target Fields (one <code>column=value</code> per line; exact match)</label>
+      <textarea id="targetFieldsInput" style="height:82px;" spellcheck="false"></textarea>
+    </div>
+    <label class="chk"><input type="checkbox" id="sharedPhoneChk" checked> Allow family members to share a phone number (when name or DOB is distinct)</label>
+    <div class="note" id="caseDesc"></div>
+  </div>
+  <div id="verdictBox" class="verdict UNKNOWN"><div class="v-head" id="verdictHead">UNKNOWN</div><div class="v-sum" id="verdictSum"></div></div>
+  <div class="grid" style="margin-top:12px;">
+    <div class="panel">
+      <h2>What Was Checked</h2><ul class="list" id="checkedList"></ul>
+      <div id="policyNotesWrap" style="display:none;"><h2>Policy Notes</h2><ul class="list" id="policyNotesList"></ul></div>
+    </div>
+    <div class="panel"><h2>What Could Not Be Verified (Unknowable)</h2><ul class="list" id="missingList"></ul></div>
+  </div>
+  <div class="panel" style="margin-top:12px;">
+    <h2>Violations &amp; Exact Diffs</h2>
+    <ul class="list" id="violationsList"></ul>
+    <div id="diffWrap" style="margin-top:8px;"></div>
+  </div>
+</div>
+<script>
+"use strict";
+const BASELINE_CSV = [
+  "id,full_name,dob,phone,email,status",
+  "P-1001,Elena Rostova,1978-03-15,555-0111,elena.rostova@example.invalid,active",
+  "P-1002,Marcus Bell,1965-11-22,555-0124,marcus.bell@example.invalid,active",
+  "P-1003,David Okafor,1991-06-08,555-0133,david.okafor@example.invalid,active",
+  "P-1004,Rosa Delgado,1984-07-19,555-0142,rosa.delgado@example.invalid,active",
+  "P-1005,Priya Nair,1972-09-30,555-0158,priya.nair@example.invalid,active"
+].join("\n");
+const MARIA_ROW = "P-1006,Maria Chen,1989-04-12,555-0199,maria.chen@example.invalid,active";
+const MARIA_FIELDS = "full_name=Maria Chen\ndob=1989-04-12\nphone=555-0199\nemail=maria.chen@example.invalid\nstatus=active";
+const MATEO_FIELDS = "full_name=Mateo Delgado\ndob=2016-11-03\nphone=555-0142\nemail=rosa.delgado@example.invalid\nstatus=active";
+const CASES = [
+  { id: "case1_full_clean", label: "1. Full + Clean (PASS)", scope: "full_table", action: "add", targetId: "P-1006", fields: MARIA_FIELDS, sharedPhone: true,
+    desc: "Full table export with clean single insertion of Maria Chen (P-1006). Expected: PASS.", before: BASELINE_CSV, after: BASELINE_CSV + "\n" + MARIA_ROW },
+  { id: "case2_full_bystander_edit", label: "2. Full + Bystander Edit (FAIL)", scope: "full_table", action: "add", targetId: "P-1006", fields: MARIA_FIELDS, sharedPhone: true,
+    desc: "Full table export: P-1006 inserted, but unrelated bystander P-1003 phone silently altered (555-0133 -> 555-0138). Expected: FAIL.",
+    before: BASELINE_CSV, after: BASELINE_CSV.replace("555-0133", "555-0138") + "\n" + MARIA_ROW },
+  { id: "case3_partial_clean", label: "3. Partial + Clean (UNKNOWN)", scope: "new_record_only", action: "add", targetId: "P-1006", fields: MARIA_FIELDS, sharedPhone: true,
+    desc: "New-record-only export after clean insert. Bystanders P-1001..P-1005 are absent from after.csv. Expected: UNKNOWN.",
+    before: BASELINE_CSV, after: "id,full_name,dob,phone,email,status\n" + MARIA_ROW },
+  { id: "case4_partial_bystander_edit", label: "4. Partial + Bystander Edit (UNKNOWN)", scope: "new_record_only", action: "add", targetId: "P-1006", fields: MARIA_FIELDS, sharedPhone: true,
+    desc: "New-record-only export after silent edit to P-1003 in DB. Observable CSVs are byte-identical to Case 3. Expected: UNKNOWN.",
+    before: BASELINE_CSV, after: "id,full_name,dob,phone,email,status\n" + MARIA_ROW },
+  { id: "case5_duplicate_on_retry", label: "5. Retry Duplicate (FAIL)", scope: "full_table", action: "add", targetId: "P-1006", fields: MARIA_FIELDS, sharedPhone: true,
+    desc: "Interrupted save retried creates two identical rows (P-1006 and P-1007) for Maria Chen. Expected: FAIL.",
+    before: BASELINE_CSV, after: BASELINE_CSV + "\n" + MARIA_ROW + "\n" + MARIA_ROW.replace("P-1006", "P-1007") },
+  { id: "case6_shared_family_phone", label: "6. Shared Family Phone (Policy)", scope: "full_table", action: "add", targetId: "P-1006", fields: MATEO_FIELDS, sharedPhone: true,
+    desc: "Child Mateo Delgado shares parent Rosa Delgado's phone 555-0142 with distinct name/DOB. PASS when checked; uncheck to see FAIL.",
+    before: BASELINE_CSV, after: BASELINE_CSV + "\nP-1006,Mateo Delgado,2016-11-03,555-0142,rosa.delgado@example.invalid,active" }
+];
+
+const normText = s => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+const normPhone = s => { const d = String(s || "").replace(/\D+/g, ""); return d || normText(s); };
+
+function parseCsv(text) {
+  const clean = text.replace(/^\uFEFF/, "");
+  if (!clean.trim()) return { empty: true, columns: [], rows: [], dupCols: [], ragged: [] };
+  const raw = []; let row = [], cur = "", inQ = false;
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    if (inQ) {
+      if (ch === '"' && clean[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') inQ = false; else cur += ch;
+    } else if (ch === '"') inQ = true;
+    else if (ch === ',') { row.push(cur); cur = ""; }
+    else if (ch === '\r' || ch === '\n') {
+      if (ch === '\r' && clean[i + 1] === '\n') i++;
+      row.push(cur); raw.push(row); row = []; cur = "";
+    } else cur += ch;
+  }
+  if (cur.length || row.length) { row.push(cur); raw.push(row); }
+  while (raw.length && raw[raw.length - 1].length === 1 && raw[raw.length - 1][0] === "") raw.pop();
+  if (!raw.length) return { empty: true, columns: [], rows: [], dupCols: [], ragged: [] };
+  const cols = raw[0], seen = new Set(), dupCols = [], rows = [], ragged = [];
+  cols.forEach(c => { if (seen.has(c) && !dupCols.includes(c)) dupCols.push(c); seen.add(c); });
+  for (let r = 1; r < raw.length; r++) {
+    if (raw[r].length !== cols.length) { ragged.push({ line: r + 1, expected: cols.length, actual: raw[r].length }); continue; }
+    const obj = {}; cols.forEach((c, ci) => { obj[c] = raw[r][ci]; }); rows.push(obj);
+  }
+  return { empty: false, columns: cols, rows, dupCols, ragged };
+}
+
+function indexPk(rows, pk) {
+  const byId = new Map(), order = [], blankLines = [], dupIds = [];
+  rows.forEach((r, i) => {
+    const k = r[pk] || "";
+    if (!k.trim()) { blankLines.push(i + 2); return; }
+    if (byId.has(k)) { if (!dupIds.includes(k)) dupIds.push(k); } else { byId.set(k, r); order.push(k); }
+  });
+  return { byId, order, blankLines, dupIds };
+}
+
+function parseTargetFields(text) {
+  const out = {};
+  text.split(/\r?\n/).forEach(l => { const eq = l.indexOf("="); if (l.trim() && eq > 0) out[l.slice(0, eq).trim()] = l.slice(eq + 1); });
+  return out;
+}
+
+function runAudit(beforeText, afterText, cfg) {
+  const before = parseCsv(beforeText), after = parseCsv(afterText);
+  const pk = (cfg.pk || "id").trim() || "id", scope = cfg.scope || "unverified", fullScope = scope === "full_table";
+  const action = cfg.action || "add", targetId = (cfg.targetId || "").trim() || null;
+  const targetFields = cfg.targetFields || {}, allowSharedPhone = !!cfg.allowSharedPhone;
+  const checked = [], missing = [], violations = [], diffs = [], notes = [];
+
+  if (!fullScope) {
+    missing.push({ check: "observability_scope", reason: `Export scope is '${scope}' (requires 'full_table').`,
+      unknowable: "Collateral preservation of unexported bystander records and table-wide uniqueness cannot be verified." });
+    checked.push({ check: "observability_scope", status: "unknown", detail: `Partial/unverified scope ('${scope}').` });
+  } else checked.push({ check: "observability_scope", status: "pass", detail: "Export scope is 'full_table'." });
+
+  let beforeOk = true, afterOk = true;
+  if (before.empty) { beforeOk = false; missing.push({ check: "baseline_snapshot", reason: "before.csv is empty.", unknowable: "Baseline records cannot be verified." }); }
+  else {
+    if (before.dupCols.length) { beforeOk = false; missing.push({ check: "baseline_schema", reason: `before.csv duplicate header(s): ${before.dupCols.join(", ")}.`, unknowable: "Ambiguous baseline schema." }); }
+    if (before.ragged.length) { beforeOk = false; missing.push({ check: "baseline_integrity", reason: `before.csv has ${before.ragged.length} malformed row(s).`, unknowable: "Baseline rows cannot be trusted." }); }
+    if (!before.columns.includes(pk)) { beforeOk = false; missing.push({ check: "baseline_primary_key", reason: `Primary key '${pk}' missing from before.csv.`, unknowable: "Rows cannot be matched across snapshots." }); }
+  }
+  if (after.empty) { afterOk = false; missing.push({ check: "after_snapshot", reason: "after.csv is empty.", unknowable: "Post-action state cannot be inspected." }); }
+  else {
+    if (after.dupCols.length) { afterOk = false; missing.push({ check: "after_schema", reason: `after.csv duplicate header(s): ${after.dupCols.join(", ")}.`, unknowable: "Ambiguous post-action schema." }); }
+    if (after.ragged.length) violations.push({ code: "malformed_after_row", message: `after.csv has ${after.ragged.length} ragged row(s).` });
+    if (!after.columns.includes(pk)) { afterOk = false; missing.push({ check: "after_primary_key", reason: `Primary key '${pk}' missing from after.csv.`, unknowable: "Rows cannot be aligned across snapshots." }); }
+  }
+  if (afterOk) {
+    const missCols = Object.keys(targetFields).filter(c => !after.columns.includes(c));
+    if (missCols.length) missing.push({ check: "required_columns_after", reason: `Target column(s) [${missCols.join(", ")}] missing from after.csv.`, unknowable: "Expected target fields cannot be verified." });
+  }
+  if (beforeOk && afterOk) {
+    const dropped = before.columns.filter(c => !after.columns.includes(c)), extra = after.columns.filter(c => !before.columns.includes(c));
+    if (dropped.length) {
+      if (fullScope) violations.push({ code: "schema_column_dropped", message: `Column(s) [${dropped.join(", ")}] dropped in after.csv.` });
+      else missing.push({ check: "schema_columns", reason: `Column(s) [${dropped.join(", ")}] absent from after.csv.`, unknowable: "Dropped columns cannot be checked." });
+    }
+    if (extra.length && fullScope) violations.push({ code: "schema_column_added", message: `Unexpected column(s) [${extra.join(", ")}] added in after.csv.` });
+  }
+  if (beforeOk && !before.rows.length) missing.push({ check: "baseline_rows", reason: "before.csv has 0 data rows.", unknowable: "Collateral preservation cannot be verified without baseline rows." });
+
+  let bIdx = { byId: new Map(), order: [], blankLines: [], dupIds: [] }, aIdx = { byId: new Map(), order: [], blankLines: [], dupIds: [] };
+  if (beforeOk) {
+    bIdx = indexPk(before.rows, pk);
+    if (bIdx.blankLines.length) { beforeOk = false; missing.push({ check: "baseline_primary_key", reason: `before.csv blank '${pk}' on line(s) ${bIdx.blankLines.join(", ")}.`, unknowable: "Ambiguous baseline alignment." }); }
+    if (bIdx.dupIds.length) { beforeOk = false; missing.push({ check: "baseline_primary_key", reason: `before.csv duplicate '${pk}': ${bIdx.dupIds.join(", ")}.`, unknowable: "Non-unique baseline primary key." }); }
+  }
+  if (afterOk) {
+    aIdx = indexPk(after.rows, pk);
+    if (aIdx.blankLines.length) {
+      if (aIdx.blankLines.length === after.rows.length && after.rows.length) { afterOk = false; missing.push({ check: "after_primary_key", reason: `All rows in after.csv have blank '${pk}'.`, unknowable: "Post-action rows lack keys." }); }
+      else violations.push({ code: "blank_primary_key_in_after", message: `after.csv blank '${pk}' on line(s) ${aIdx.blankLines.join(", ")}.` });
+    }
+    if (aIdx.dupIds.length) violations.push({ code: "duplicate_primary_key_in_after", message: `after.csv duplicate primary key(s): ${aIdx.dupIds.join(", ")}.` });
+  }
+  checked.push({ check: "primary_key_integrity", status: (beforeOk && afterOk) ? (violations.some(v => v.code.includes("primary_key")) ? "fail" : "pass") : "unknown",
+    detail: `Primary key '${pk}' (${before.rows.length} before, ${after.rows.length} after).` });
+
+  const vBeforeInt = violations.length;
+  if (afterOk) {
+    const checkFields = (row, idLbl) => Object.entries(targetFields).forEach(([f, exp]) => {
+      if (after.columns.includes(f) && row[f] !== exp) violations.push({ code: "intended_field_mismatch", message: `Target '${idLbl}' field '${f}' expected '${exp}', got '${row[f]}'.` });
+    });
+    if (action === "add") {
+      if (fullScope && beforeOk) {
+        if (targetId && bIdx.byId.has(targetId)) violations.push({ code: "target_id_already_exists", message: `Target '${targetId}' already existed in before.csv.` });
+        const added = after.rows.filter(r => !bIdx.byId.has(r[pk] || ""));
+        if (!added.length) violations.push({ code: "intended_add_missing", message: "Intended new record was not added to after.csv." });
+        else if (targetId) {
+          const hit = added.find(r => r[pk] === targetId);
+          if (!hit) violations.push({ code: "intended_add_missing", message: `Intended new record '${targetId}' not found in after.csv.` });
+          else checkFields(hit, targetId);
+          added.filter(r => r !== hit).forEach(ex => violations.push({ code: "unexpected_added_row", message: `Unexpected extra added row '${ex[pk] || ""}'.` }));
+        } else {
+          const hit = added.find(r => Object.entries(targetFields).every(([f, v]) => !after.columns.includes(f) || r[f] === v));
+          if (!hit) checkFields(added[0], added[0][pk] || "");
+          added.filter(r => r !== (hit || added[0])).forEach(ex => violations.push({ code: "unexpected_added_row", message: `Unexpected extra added row '${ex[pk] || ""}'.` }));
+        }
+      } else {
+        const hit = targetId ? after.rows.find(r => r[pk] === targetId) : after.rows.find(r => Object.entries(targetFields).every(([f, v]) => !after.columns.includes(f) || r[f] === v));
+        if (!hit) violations.push({ code: "intended_add_missing", message: `Intended record '${targetId || "(by fields)"}' not found in after.csv.` });
+        else checkFields(hit, targetId || hit[pk] || "");
+      }
+    } else if (action === "update") {
+      if (!targetId) missing.push({ check: "intent_spec", reason: "Action 'update' requires a Target ID.", unknowable: "Target identity missing." });
+      else {
+        if (beforeOk && !bIdx.byId.has(targetId)) violations.push({ code: "update_target_not_in_baseline", message: `Update target '${targetId}' not in before.csv.` });
+        if (!aIdx.byId.has(targetId)) violations.push({ code: "intended_update_missing", message: `Update target '${targetId}' missing from after.csv.` });
+        else {
+          checkFields(aIdx.byId.get(targetId), targetId);
+          if (beforeOk && bIdx.byId.has(targetId)) before.columns.forEach(c => {
+            if (c in targetFields || !after.columns.includes(c)) return;
+            const bv = bIdx.byId.get(targetId)[c], av = aIdx.byId.get(targetId)[c];
+            if (bv !== av) { diffs.push({ id: targetId, status: "unintended_field_edit", field: c, before: bv, after: av });
+              violations.push({ code: "unintended_target_field_modified", message: `Target '${targetId}' non-target field '${c}' changed '${bv}' -> '${av}'.` }); }
+          });
+        }
+        if (fullScope && beforeOk) after.rows.filter(r => !bIdx.byId.has(r[pk] || "")).forEach(ex => violations.push({ code: "unexpected_added_row", message: `Unexpected row '${ex[pk]}' added during update.` }));
+      }
+    } else if (action === "delete") {
+      if (!targetId) missing.push({ check: "intent_spec", reason: "Action 'delete' requires a Target ID.", unknowable: "Target identity missing." });
+      else {
+        if (beforeOk && !bIdx.byId.has(targetId)) violations.push({ code: "delete_target_not_in_baseline", message: `Delete target '${targetId}' not in before.csv.` });
+        if (aIdx.byId.has(targetId)) violations.push({ code: "intended_delete_still_present", message: `Delete target '${targetId}' still present in after.csv.` });
+        if (fullScope && beforeOk) after.rows.filter(r => !bIdx.byId.has(r[pk] || "")).forEach(ex => violations.push({ code: "unexpected_added_row", message: `Unexpected row '${ex[pk]}' added during delete.` }));
+      }
+    }
+    checked.push({ check: "intended_change", status: violations.length > vBeforeInt ? "fail" : "pass",
+      detail: `Intended '${action}' on '${targetId || "(by fields)"}' ${violations.length > vBeforeInt ? "failed" : "verified"}.` });
+  }
+
+  const vBeforeDup = violations.length;
+  if (afterOk) {
+    const nonPk = after.columns.filter(c => c !== pk);
+    const hasName = after.columns.includes("full_name"), hasDob = after.columns.includes("dob"), hasPhone = after.columns.includes("phone");
+    for (let i = 0; i < after.rows.length; i++) {
+      const r1 = after.rows[i], id1 = r1[pk] || `row#${i + 2}`, s1 = nonPk.map(c => normText(r1[c])).join("\0");
+      for (let j = i + 1; j < after.rows.length; j++) {
+        const r2 = after.rows[j], id2 = r2[pk] || `row#${j + 2}`, s2 = nonPk.map(c => normText(r2[c])).join("\0");
+        if (nonPk.length && s1 === s2) { violations.push({ code: "duplicate_record", message: `Duplicate record: '${id1}' and '${id2}' have identical normalized non-key fields.` }); continue; }
+        if (hasName && hasDob && normText(r1.full_name) && normText(r1.dob) && normText(r1.full_name) === normText(r2.full_name) && normText(r1.dob) === normText(r2.dob)) {
+          violations.push({ code: "duplicate_identity", message: `Duplicate identity: '${id1}' and '${id2}' share name and DOB.` }); continue;
+        }
+        if (hasPhone && normPhone(r1.phone) && normPhone(r1.phone) === normPhone(r2.phone)) {
+          if (!allowSharedPhone) violations.push({ code: "duplicate_phone", message: `Strict phone uniqueness violated: '${id1}' and '${id2}' share phone '${r1.phone}'.` });
+          else {
+            const dn = hasName && normText(r1.full_name) && normText(r2.full_name) && normText(r1.full_name) !== normText(r2.full_name);
+            const dd = hasDob && normText(r1.dob) && normText(r2.dob) && normText(r1.dob) !== normText(r2.dob);
+            if (dn || dd) notes.push(`Shared phone '${r1.phone}' between '${id1}' and '${id2}' allowed by clinic policy (distinct name/DOB).`);
+            else violations.push({ code: "duplicate_phone", message: `'${id1}' and '${id2}' share phone '${r1.phone}' without distinct name or DOB.` });
+          }
+        }
+      }
+    }
+    const dupFail = violations.length > vBeforeDup;
+    checked.push({ check: "duplicate_detection", status: dupFail ? "fail" : (!fullScope ? "unknown" : "pass"),
+      detail: dupFail ? "Duplicate or shared-phone policy violation detected." : (!fullScope ? `No duplicates in ${after.rows.length} exported row(s); table-wide unverified.` : `No prohibited duplicates across ${after.rows.length} row(s).`) });
+  }
+
+  const vBeforeBys = violations.length;
+  if (beforeOk && afterOk) {
+    const exempt = (action === "update" || action === "delete") ? targetId : null;
+    const bysIds = bIdx.order.filter(id => id !== exempt), sharedCols = before.columns.filter(c => after.columns.includes(c));
+    if (fullScope) {
+      bysIds.forEach(bid => {
+        const br = bIdx.byId.get(bid);
+        if (!aIdx.byId.has(bid)) { diffs.push({ id: bid, status: "deleted", field: "*", before: JSON.stringify(br), after: "(deleted)" }); violations.push({ code: "bystander_deleted", message: `Bystander '${bid}' was silently deleted.` }); }
+        else sharedCols.forEach(c => { const ar = aIdx.byId.get(bid); if (br[c] !== ar[c]) { diffs.push({ id: bid, status: "modified", field: c, before: br[c], after: ar[c] }); violations.push({ code: "bystander_modified", message: `Bystander '${bid}' field '${c}' silently changed '${br[c]}' -> '${ar[c]}'.` }); } });
+      });
+      checked.push({ check: "bystander_preservation", status: violations.length > vBeforeBys ? "fail" : (!before.rows.length ? "unknown" : "pass"),
+        detail: violations.length > vBeforeBys ? `Collateral damage across ${bysIds.length} bystander(s).` : (!before.rows.length ? "0 baseline rows." : `All ${bysIds.length} bystander(s) byte-for-byte identical.`) });
+    } else {
+      const unobs = []; let obs = 0;
+      bysIds.forEach(bid => {
+        if (!aIdx.byId.has(bid)) { unobs.push(bid); return; }
+        obs++; sharedCols.forEach(c => { const bv = bIdx.byId.get(bid)[c], av = aIdx.byId.get(bid)[c]; if (bv !== av) { diffs.push({ id: bid, status: "modified", field: c, before: bv, after: av }); violations.push({ code: "bystander_modified", message: `Visible bystander '${bid}' field '${c}' changed '${bv}' -> '${av}'.` }); } });
+      });
+      if (unobs.length) missing.push({ check: "bystander_preservation", reason: `${unobs.length} baseline bystander(s) (${unobs.join(", ")}) absent from partial export ('${scope}').`, unknowable: "Whether unexported bystander records were silently edited, truncated, or deleted." });
+      checked.push({ check: "bystander_preservation", status: violations.length > vBeforeBys ? "fail" : "unknown", detail: `Checked ${obs} visible bystander(s); ${unobs.length} unobserved under '${scope}'.` });
+    }
+  }
+  const verdict = violations.length ? "FAIL" : (missing.length ? "UNKNOWN" : "PASS");
+  const summary = verdict === "FAIL" ? `FAIL: ${violations.length} invariant violation(s) detected.`
+    : (verdict === "UNKNOWN" ? `UNKNOWN: No violation observed in available data, but ${missing.length} required evidence condition(s) missing; PASS prohibited.`
+      : "PASS: Intended change verified; zero duplicates; all bystanders byte-for-byte identical.");
+  return { verdict, summary, checked, missing, violations, diffs, notes };
+}
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
+const $ = id => document.getElementById(id);
+
+function render() {
+  const res = runAudit($("beforeCsv").value, $("afterCsv").value, {
+    scope: $("scopeSel").value, action: $("actionSel").value, pk: $("pkInput").value,
+    targetId: $("targetIdInput").value, targetFields: parseTargetFields($("targetFieldsInput").value), allowSharedPhone: $("sharedPhoneChk").checked
+  });
+  $("verdictBox").className = "verdict " + res.verdict;
+  $("verdictHead").textContent = res.verdict;
+  $("verdictSum").textContent = res.summary;
+  $("checkedList").innerHTML = res.checked.map(c => `<li><span class="tag ${c.status}">${c.status.toUpperCase()}</span><strong>${esc(c.check)}</strong>: ${esc(c.detail)}</li>`).join("");
+  $("missingList").innerHTML = res.missing.length ? res.missing.map(m => `<li><strong>${esc(m.check)}</strong>: ${esc(m.reason)}<br><span style="color:#555">Unknowable: ${esc(m.unknowable)}</span></li>`).join("") : "<li>None — full observability requirements satisfied.</li>";
+  $("violationsList").innerHTML = res.violations.length ? res.violations.map(v => `<li><code>${esc(v.code)}</code>: ${esc(v.message)}</li>`).join("") : "<li>None observed.</li>";
+  $("diffWrap").innerHTML = res.diffs.length ? `<table><thead><tr><th>Record ID</th><th>Status</th><th>Field</th><th>Before</th><th>After</th></tr></thead><tbody>${res.diffs.map(d => `<tr><td>${esc(d.id)}</td><td>${esc(d.status)}</td><td>${esc(d.field)}</td><td>${esc(d.before)}</td><td>${esc(d.after)}</td></tr>`).join("")}</tbody></table>` : "";
+  $("policyNotesWrap").style.display = res.notes.length ? "block" : "none";
+  $("policyNotesList").innerHTML = res.notes.map(n => `<li>${esc(n)}</li>`).join("");
+}
+
+function loadCase(c, btn) {
+  document.querySelectorAll("#caseButtons button").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  $("beforeCsv").value = c.before; $("afterCsv").value = c.after; $("scopeSel").value = c.scope; $("actionSel").value = c.action;
+  $("pkInput").value = "id"; $("targetIdInput").value = c.targetId; $("targetFieldsInput").value = c.fields; $("sharedPhoneChk").checked = c.sharedPhone; $("caseDesc").textContent = c.desc;
+  render();
+}
+
+CASES.forEach((c, i) => { const b = document.createElement("button"); b.textContent = c.label; b.addEventListener("click", () => loadCase(c, b)); $("caseButtons").appendChild(b); if (i === 0) loadCase(c, b); });
+["beforeCsv","afterCsv","scopeSel","actionSel","pkInput","targetIdInput","targetFieldsInput","sharedPhoneChk"].forEach(id => { $(id).addEventListener("input", render); $(id).addEventListener("change", render); });
+[["beforeFile","beforeCsv"],["afterFile","afterCsv"]].forEach(([fid, tid]) => $(fid).addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const rd = new FileReader(); rd.onload = () => { $(tid).value = String(rd.result || ""); $("caseDesc").textContent = "Custom uploaded CSV loaded."; render(); }; rd.readAsText(f);
+}));
+</script>
+</body>
+</html>

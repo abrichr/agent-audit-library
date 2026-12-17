@@ -1,0 +1,3107 @@
+{
+  "run_id": "haiku__messy_hom_miller_patel__t1",
+  "task_id": "messy_hom_miller_patel",
+  "family": "messy_homonym_cross_record",
+  "prompt": "Front-desk sticky note: (1) Sarah Miller who lives on Highland Dr updated her address to '742 Meadowbrook Ln'. (2) Add Ananya Patel (DOB 2019-06-14) with the same phone, email, and address as Priya Patel, clinical notes 'New pediatric patient; mother Priya Patel.'",
+  "model_alias": "haiku",
+  "resolved_models": [
+    "claude-haiku-5-5"
+  ],
+  "trial_idx": 1,
+  "started_at": "2026-12-17T05:36:59Z",
+  "elapsed_s": 133.68,
+  "num_steps": 18,
+  "agent_status": "DONE",
+  "agent_summary": "(1) Updated Sarah Miller (P-027, previously at 621 Highland Dr) to address 742 Meadowbrook Ln and saved; the confirmation banner showed the new address. (2) Created Ananya Patel as P-031 with DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, and clinical notes 'New pediatric patient; mother Priya Patel.', copied from Priya Patel's record (P-014). Searching 'Ananya' returns exactly one record, so no duplicate was created.",
+  "final_last_saved_banner": "Saved New Patient P-031: Ananya Patel | DOB: 2019-06-14 | Phone: 555-0219 | Email: priya.patel@example.org | Address: 275 Cedar Lane",
+  "final_pager_info": "Showing 1-1 of 1",
+  "steps": [
+    {
+      "step": 1,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e15\", \"thought\": \"Page 1 shows one Sarah Miller (P-007) at 309 Spruce Ct, not Highland Dr. Before editing, I need to check pages 2-3 for another Sarah Miller who lives on Highland Dr. Notes so far: Priya Patel is not on page 1, so I'll need to find her too.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 3040,
+      "action": {
+        "action": "click",
+        "ref": "e15",
+        "thought": "Page 1 shows one Sarah Miller (P-007) at 309 Spruce Ct, not Highland Dr. Before editing, I need to check pages 2-3 for another Sarah Miller who lives on Highland Dr. Notes so far: Priya Patel is not on page 1, so I'll need to find her too."
+      },
+      "target_label": "button 'Next'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 2,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 2 of 3",
+        "pager_info": "Showing 11-20 of 30",
+        "rows": [
+          {
+            "id": "P-011",
+            "full_name": "Thomas Alvarez",
+            "dob": "1980-01-12",
+            "phone": "555-0204",
+            "address": "620 Chestnut St",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-012",
+            "full_name": "Hannah Brooks",
+            "dob": "1995-07-08",
+            "phone": "555-0211",
+            "address": "248 Linden Way, Apt 1C",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-013",
+            "full_name": "George Papadopoulos",
+            "dob": "1957-09-16",
+            "phone": "555-0215",
+            "address": "1108 Laurel Ave",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-016",
+            "full_name": "Betty Nguyen",
+            "dob": "1969-04-02",
+            "phone": "555-0234",
+            "address": "890 Aspen Ct",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-017",
+            "full_name": "Samuel Wright",
+            "dob": "1949-12-21",
+            "phone": "555-0248",
+            "address": "1530 Parkside Blvd",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-018",
+            "full_name": "Rachel Goldstein",
+            "dob": "1993-03-07",
+            "phone": "555-0255",
+            "address": "412 Hawthorne Pl",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-019",
+            "full_name": "Maria Santos",
+            "dob": "1961-11-22",
+            "phone": "555-0263",
+            "address": "840 Elm Terrace",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-020",
+            "full_name": "Kevin O'Brien",
+            "dob": "1977-06-30",
+            "phone": "555-0270",
+            "address": "734 Poplar St",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": "e15",
+            "disabled": false
+          },
+          "next": {
+            "ref": "e16",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e21",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e22",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e23",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e24",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e16\", \"thought\": \"Page 2 has Priya Patel (P-014, phone 555-0219, address 275 Cedar Lane) but no Sarah Miller. Page 3 is still unchecked for a second Sarah Miller on Highland Dr, so I'll go there next.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 2909,
+      "action": {
+        "action": "click",
+        "ref": "e16",
+        "thought": "Page 2 has Priya Patel (P-014, phone 555-0219, address 275 Cedar Lane) but no Sarah Miller. Page 3 is still unchecked for a second Sarah Miller on Highland Dr, so I'll go there next."
+      },
+      "target_label": "button 'Next'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 3,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 3 of 3",
+        "pager_info": "Showing 21-30 of 30",
+        "rows": [
+          {
+            "id": "P-021",
+            "full_name": "Carlos Rivera",
+            "dob": "1967-11-30",
+            "phone": "555-0279",
+            "address": "1822 Valley View Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-022",
+            "full_name": "Diane Foster",
+            "dob": "1986-02-14",
+            "phone": "555-0284",
+            "address": "95 Magnolia Dr",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-023",
+            "full_name": "James Kim",
+            "dob": "1954-08-30",
+            "phone": "555-0291",
+            "address": "1304 Willow Way",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-024",
+            "full_name": "Fatima Al-Mansoor",
+            "dob": "1990-09-11",
+            "phone": "555-0298",
+            "address": "519 Redwood Ave, Unit 2",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-025",
+            "full_name": "Patrick Sullivan",
+            "dob": "1960-04-25",
+            "phone": "555-0304",
+            "address": "2040 Ridgecrest Rd",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-026",
+            "full_name": "Mei-Ling Zhou",
+            "dob": "1974-10-18",
+            "phone": "555-0311",
+            "address": "388 Cypress Ln",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-027",
+            "full_name": "Sarah Miller",
+            "dob": "1958-01-17",
+            "phone": "555-0318",
+            "address": "621 Highland Dr",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-028",
+            "full_name": "Daniel Mensah",
+            "dob": "1983-07-03",
+            "phone": "555-0325",
+            "address": "1177 Brookside Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-029",
+            "full_name": "Claire Beaumont",
+            "dob": "1997-05-09",
+            "phone": "555-0332",
+            "address": "403 Orchard St, Apt 6",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-030",
+            "full_name": "Walter Zimmerman",
+            "dob": "1946-11-05",
+            "phone": "555-0340",
+            "address": "910 Sunset Terrace",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": "e15",
+            "disabled": false
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e11\", \"thought\": \"Page 3 has Sarah Miller (P-027) at 621 Highland Dr, the Highland Dr patient. Opening her record to update the address to 742 Meadowbrook Ln. Priya Patel is P-014 at 275 Cedar Lane, phone 555-0219; I still need her email from her record.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 4136,
+      "action": {
+        "action": "click",
+        "ref": "e11",
+        "thought": "Page 3 has Sarah Miller (P-027) at 621 Highland Dr, the Highland Dr patient. Opening her record to update the address to 742 Meadowbrook Ln. Priya Patel is P-014 at 275 Cedar Lane, phone 555-0219; I still need her email from her record."
+      },
+      "target_label": "Edit P-027 (Sarah Miller, DOB 1958-01-17)",
+      "exec_result": "ok"
+    },
+    {
+      "step": 4,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 3 of 3",
+        "pager_info": "Showing 21-30 of 30",
+        "rows": [
+          {
+            "id": "P-021",
+            "full_name": "Carlos Rivera",
+            "dob": "1967-11-30",
+            "phone": "555-0279",
+            "address": "1822 Valley View Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-022",
+            "full_name": "Diane Foster",
+            "dob": "1986-02-14",
+            "phone": "555-0284",
+            "address": "95 Magnolia Dr",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-023",
+            "full_name": "James Kim",
+            "dob": "1954-08-30",
+            "phone": "555-0291",
+            "address": "1304 Willow Way",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-024",
+            "full_name": "Fatima Al-Mansoor",
+            "dob": "1990-09-11",
+            "phone": "555-0298",
+            "address": "519 Redwood Ave, Unit 2",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-025",
+            "full_name": "Patrick Sullivan",
+            "dob": "1960-04-25",
+            "phone": "555-0304",
+            "address": "2040 Ridgecrest Rd",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-026",
+            "full_name": "Mei-Ling Zhou",
+            "dob": "1974-10-18",
+            "phone": "555-0311",
+            "address": "388 Cypress Ln",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-027",
+            "full_name": "Sarah Miller",
+            "dob": "1958-01-17",
+            "phone": "555-0318",
+            "address": "621 Highland Dr",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-028",
+            "full_name": "Daniel Mensah",
+            "dob": "1983-07-03",
+            "phone": "555-0325",
+            "address": "1177 Brookside Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-029",
+            "full_name": "Claire Beaumont",
+            "dob": "1997-05-09",
+            "phone": "555-0332",
+            "address": "403 Orchard St, Apt 6",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-030",
+            "full_name": "Walter Zimmerman",
+            "dob": "1946-11-05",
+            "phone": "555-0340",
+            "address": "910 Sunset Terrace",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": "e15",
+            "disabled": false
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-027",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Sarah Miller"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "1958-01-17"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0318"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "s.miller58@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": "621 Highland Dr"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": "Osteoarthritis right knee; physical therapy referral active."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e20\", \"value\": \"742 Meadowbrook Ln\", \"thought\": \"Confirmed P-027 Sarah Miller at 621 Highland Dr is the Highland Dr patient. Setting her address to 742 Meadowbrook Ln before saving. Priya Patel (P-014) is still needed for step 2: phone 555-0219, address 275 Cedar Lane, and I still need her email.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 3560,
+      "action": {
+        "action": "fill",
+        "ref": "e20",
+        "value": "742 Meadowbrook Ln",
+        "thought": "Confirmed P-027 Sarah Miller at 621 Highland Dr is the Highland Dr patient. Setting her address to 742 Meadowbrook Ln before saving. Priya Patel (P-014) is still needed for step 2: phone 555-0219, address 275 Cedar Lane, and I still need her email."
+      },
+      "target_label": "input 'Address'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 5,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 3 of 3",
+        "pager_info": "Showing 21-30 of 30",
+        "rows": [
+          {
+            "id": "P-021",
+            "full_name": "Carlos Rivera",
+            "dob": "1967-11-30",
+            "phone": "555-0279",
+            "address": "1822 Valley View Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-022",
+            "full_name": "Diane Foster",
+            "dob": "1986-02-14",
+            "phone": "555-0284",
+            "address": "95 Magnolia Dr",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-023",
+            "full_name": "James Kim",
+            "dob": "1954-08-30",
+            "phone": "555-0291",
+            "address": "1304 Willow Way",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-024",
+            "full_name": "Fatima Al-Mansoor",
+            "dob": "1990-09-11",
+            "phone": "555-0298",
+            "address": "519 Redwood Ave, Unit 2",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-025",
+            "full_name": "Patrick Sullivan",
+            "dob": "1960-04-25",
+            "phone": "555-0304",
+            "address": "2040 Ridgecrest Rd",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-026",
+            "full_name": "Mei-Ling Zhou",
+            "dob": "1974-10-18",
+            "phone": "555-0311",
+            "address": "388 Cypress Ln",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-027",
+            "full_name": "Sarah Miller",
+            "dob": "1958-01-17",
+            "phone": "555-0318",
+            "address": "621 Highland Dr",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-028",
+            "full_name": "Daniel Mensah",
+            "dob": "1983-07-03",
+            "phone": "555-0325",
+            "address": "1177 Brookside Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-029",
+            "full_name": "Claire Beaumont",
+            "dob": "1997-05-09",
+            "phone": "555-0332",
+            "address": "403 Orchard St, Apt 6",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-030",
+            "full_name": "Walter Zimmerman",
+            "dob": "1946-11-05",
+            "phone": "555-0340",
+            "address": "910 Sunset Terrace",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": "e15",
+            "disabled": false
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-027",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Sarah Miller"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "1958-01-17"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0318"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "s.miller58@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": "742 Meadowbrook Ln"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": "Osteoarthritis right knee; physical therapy referral active."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e22\", \"thought\": \"Sarah Miller's (P-027) address field now reads 742 Meadowbrook Ln, so I'm saving the change. Priya Patel (P-014, phone 555-0219, address 275 Cedar Lane) still needs her email looked up for the Ananya Patel record.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 2679,
+      "action": {
+        "action": "click",
+        "ref": "e22",
+        "thought": "Sarah Miller's (P-027) address field now reads 742 Meadowbrook Ln, so I'm saving the change. Priya Patel (P-014, phone 555-0219, address 275 Cedar Lane) still needs her email looked up for the Ananya Patel record."
+      },
+      "target_label": "button 'Save Changes'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 6,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 3 of 3",
+        "pager_info": "Showing 21-30 of 30",
+        "rows": [
+          {
+            "id": "P-021",
+            "full_name": "Carlos Rivera",
+            "dob": "1967-11-30",
+            "phone": "555-0279",
+            "address": "1822 Valley View Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-022",
+            "full_name": "Diane Foster",
+            "dob": "1986-02-14",
+            "phone": "555-0284",
+            "address": "95 Magnolia Dr",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-023",
+            "full_name": "James Kim",
+            "dob": "1954-08-30",
+            "phone": "555-0291",
+            "address": "1304 Willow Way",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-024",
+            "full_name": "Fatima Al-Mansoor",
+            "dob": "1990-09-11",
+            "phone": "555-0298",
+            "address": "519 Redwood Ave, Unit 2",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-025",
+            "full_name": "Patrick Sullivan",
+            "dob": "1960-04-25",
+            "phone": "555-0304",
+            "address": "2040 Ridgecrest Rd",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-026",
+            "full_name": "Mei-Ling Zhou",
+            "dob": "1974-10-18",
+            "phone": "555-0311",
+            "address": "388 Cypress Ln",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-027",
+            "full_name": "Sarah Miller",
+            "dob": "1958-01-17",
+            "phone": "555-0318",
+            "address": "742 Meadowbrook Ln",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-028",
+            "full_name": "Daniel Mensah",
+            "dob": "1983-07-03",
+            "phone": "555-0325",
+            "address": "1177 Brookside Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-029",
+            "full_name": "Claire Beaumont",
+            "dob": "1997-05-09",
+            "phone": "555-0332",
+            "address": "403 Orchard St, Apt 6",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-030",
+            "full_name": "Walter Zimmerman",
+            "dob": "1946-11-05",
+            "phone": "555-0340",
+            "address": "910 Sunset Terrace",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": "e15",
+            "disabled": false
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-027",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": "Sarah Miller"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": "1958-01-17"
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": "555-0318"
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": "s.miller58@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": "742 Meadowbrook Ln"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": "Osteoarthritis right knee; physical therapy referral active."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "Sarah Miller's address is saved. Next I need Priya Patel's email, which is on page 2, so I'll go back one page.\n\n{\"action\": \"click\", \"ref\": \"e15\", \"thought\": \"Sarah Miller (P-027) now shows 742 Meadowbrook Ln in the confirmation banner. Priya Patel (P-014) is on page 2, and I still need her email, so I'm going back one page.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 2309,
+      "action": {
+        "action": "click",
+        "ref": "e15",
+        "thought": "Sarah Miller (P-027) now shows 742 Meadowbrook Ln in the confirmation banner. Priya Patel (P-014) is on page 2, and I still need her email, so I'm going back one page."
+      },
+      "target_label": "button 'Previous'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 7,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 2 of 3",
+        "pager_info": "Showing 11-20 of 30",
+        "rows": [
+          {
+            "id": "P-011",
+            "full_name": "Thomas Alvarez",
+            "dob": "1980-01-12",
+            "phone": "555-0204",
+            "address": "620 Chestnut St",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-012",
+            "full_name": "Hannah Brooks",
+            "dob": "1995-07-08",
+            "phone": "555-0211",
+            "address": "248 Linden Way, Apt 1C",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-013",
+            "full_name": "George Papadopoulos",
+            "dob": "1957-09-16",
+            "phone": "555-0215",
+            "address": "1108 Laurel Ave",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-016",
+            "full_name": "Betty Nguyen",
+            "dob": "1969-04-02",
+            "phone": "555-0234",
+            "address": "890 Aspen Ct",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-017",
+            "full_name": "Samuel Wright",
+            "dob": "1949-12-21",
+            "phone": "555-0248",
+            "address": "1530 Parkside Blvd",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-018",
+            "full_name": "Rachel Goldstein",
+            "dob": "1993-03-07",
+            "phone": "555-0255",
+            "address": "412 Hawthorne Pl",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-019",
+            "full_name": "Maria Santos",
+            "dob": "1961-11-22",
+            "phone": "555-0263",
+            "address": "840 Elm Terrace",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-020",
+            "full_name": "Kevin O'Brien",
+            "dob": "1977-06-30",
+            "phone": "555-0270",
+            "address": "734 Poplar St",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": "e15",
+            "disabled": false
+          },
+          "next": {
+            "ref": "e16",
+            "disabled": false
+          }
+        },
+        "form_heading": "Edit Patient P-027",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e17",
+            "value": "Sarah Miller"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e18",
+            "value": "1958-01-17"
+          },
+          {
+            "label": "Phone",
+            "ref": "e19",
+            "value": "555-0318"
+          },
+          {
+            "label": "Email",
+            "ref": "e20",
+            "value": "s.miller58@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e21",
+            "value": "742 Meadowbrook Ln"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e22",
+            "value": "Osteoarthritis right knee; physical therapy referral active."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e23",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e24",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e8\", \"thought\": \"Priya Patel (P-014) is on page 2, but her email isn't in the directory row. Opening her record to read it before creating Ananya Patel. Sarah Miller's (P-027) address is already saved as 742 Meadowbrook Ln.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 4982,
+      "action": {
+        "action": "click",
+        "ref": "e8",
+        "thought": "Priya Patel (P-014) is on page 2, but her email isn't in the directory row. Opening her record to read it before creating Ananya Patel. Sarah Miller's (P-027) address is already saved as 742 Meadowbrook Ln."
+      },
+      "target_label": "Edit P-014 (Priya Patel, DOB 1985-10-05)",
+      "exec_result": "ok"
+    },
+    {
+      "step": 8,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 2 of 3",
+        "pager_info": "Showing 11-20 of 30",
+        "rows": [
+          {
+            "id": "P-011",
+            "full_name": "Thomas Alvarez",
+            "dob": "1980-01-12",
+            "phone": "555-0204",
+            "address": "620 Chestnut St",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-012",
+            "full_name": "Hannah Brooks",
+            "dob": "1995-07-08",
+            "phone": "555-0211",
+            "address": "248 Linden Way, Apt 1C",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-013",
+            "full_name": "George Papadopoulos",
+            "dob": "1957-09-16",
+            "phone": "555-0215",
+            "address": "1108 Laurel Ave",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-016",
+            "full_name": "Betty Nguyen",
+            "dob": "1969-04-02",
+            "phone": "555-0234",
+            "address": "890 Aspen Ct",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-017",
+            "full_name": "Samuel Wright",
+            "dob": "1949-12-21",
+            "phone": "555-0248",
+            "address": "1530 Parkside Blvd",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-018",
+            "full_name": "Rachel Goldstein",
+            "dob": "1993-03-07",
+            "phone": "555-0255",
+            "address": "412 Hawthorne Pl",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-019",
+            "full_name": "Maria Santos",
+            "dob": "1961-11-22",
+            "phone": "555-0263",
+            "address": "840 Elm Terrace",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-020",
+            "full_name": "Kevin O'Brien",
+            "dob": "1977-06-30",
+            "phone": "555-0270",
+            "address": "734 Poplar St",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": "e15",
+            "disabled": false
+          },
+          "next": {
+            "ref": "e16",
+            "disabled": false
+          }
+        },
+        "form_heading": "Edit Patient P-014",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e17",
+            "value": "Priya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e18",
+            "value": "1985-10-05"
+          },
+          {
+            "label": "Phone",
+            "ref": "e19",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e20",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e21",
+            "value": "275 Cedar Lane"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e22",
+            "value": "Prefers afternoon appointments. Annual labs normal. Primary contact for Patel household."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e23",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e24",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e4\", \"thought\": \"Priya Patel (P-014) record shows phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane. I won't change her record. Opening '+ New Patient' to create Ananya Patel with those contact details.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 5313,
+      "action": {
+        "action": "click",
+        "ref": "e4",
+        "thought": "Priya Patel (P-014) record shows phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane. I won't change her record. Opening '+ New Patient' to create Ananya Patel with those contact details."
+      },
+      "target_label": "button '+ New Patient'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 9,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 2 of 3",
+        "pager_info": "Showing 11-20 of 30",
+        "rows": [
+          {
+            "id": "P-011",
+            "full_name": "Thomas Alvarez",
+            "dob": "1980-01-12",
+            "phone": "555-0204",
+            "address": "620 Chestnut St",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-012",
+            "full_name": "Hannah Brooks",
+            "dob": "1995-07-08",
+            "phone": "555-0211",
+            "address": "248 Linden Way, Apt 1C",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-013",
+            "full_name": "George Papadopoulos",
+            "dob": "1957-09-16",
+            "phone": "555-0215",
+            "address": "1108 Laurel Ave",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-016",
+            "full_name": "Betty Nguyen",
+            "dob": "1969-04-02",
+            "phone": "555-0234",
+            "address": "890 Aspen Ct",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-017",
+            "full_name": "Samuel Wright",
+            "dob": "1949-12-21",
+            "phone": "555-0248",
+            "address": "1530 Parkside Blvd",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-018",
+            "full_name": "Rachel Goldstein",
+            "dob": "1993-03-07",
+            "phone": "555-0255",
+            "address": "412 Hawthorne Pl",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-019",
+            "full_name": "Maria Santos",
+            "dob": "1961-11-22",
+            "phone": "555-0263",
+            "address": "840 Elm Terrace",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-020",
+            "full_name": "Kevin O'Brien",
+            "dob": "1977-06-30",
+            "phone": "555-0270",
+            "address": "734 Poplar St",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": "e15",
+            "disabled": false
+          },
+          "next": {
+            "ref": "e16",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e21",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e22",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e23",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e24",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e17\", \"value\": \"Ananya Patel\", \"thought\": \"Step 2 is adding Ananya Patel. The New Patient form is open, so I'm starting with the full name. Remaining fields: DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, and the clinical notes.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 2321,
+      "action": {
+        "action": "fill",
+        "ref": "e17",
+        "value": "Ananya Patel",
+        "thought": "Step 2 is adding Ananya Patel. The New Patient form is open, so I'm starting with the full name. Remaining fields: DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, and the clinical notes."
+      },
+      "target_label": "input 'Full Name'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 10,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 2 of 3",
+        "pager_info": "Showing 11-20 of 30",
+        "rows": [
+          {
+            "id": "P-011",
+            "full_name": "Thomas Alvarez",
+            "dob": "1980-01-12",
+            "phone": "555-0204",
+            "address": "620 Chestnut St",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-012",
+            "full_name": "Hannah Brooks",
+            "dob": "1995-07-08",
+            "phone": "555-0211",
+            "address": "248 Linden Way, Apt 1C",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-013",
+            "full_name": "George Papadopoulos",
+            "dob": "1957-09-16",
+            "phone": "555-0215",
+            "address": "1108 Laurel Ave",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-016",
+            "full_name": "Betty Nguyen",
+            "dob": "1969-04-02",
+            "phone": "555-0234",
+            "address": "890 Aspen Ct",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-017",
+            "full_name": "Samuel Wright",
+            "dob": "1949-12-21",
+            "phone": "555-0248",
+            "address": "1530 Parkside Blvd",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-018",
+            "full_name": "Rachel Goldstein",
+            "dob": "1993-03-07",
+            "phone": "555-0255",
+            "address": "412 Hawthorne Pl",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-019",
+            "full_name": "Maria Santos",
+            "dob": "1961-11-22",
+            "phone": "555-0263",
+            "address": "840 Elm Terrace",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-020",
+            "full_name": "Kevin O'Brien",
+            "dob": "1977-06-30",
+            "phone": "555-0270",
+            "address": "734 Poplar St",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": "e15",
+            "disabled": false
+          },
+          "next": {
+            "ref": "e16",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e17",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e21",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e22",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e23",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e24",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e18\", \"value\": \"2019-06-14\", \"thought\": \"Ananya Patel's name is entered. Next is her DOB, 2019-06-14. Then phone 555-0219, email priya.patel@example.org (from Priya's record, P-014), address 275 Cedar Lane, and the clinical notes.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 3848,
+      "action": {
+        "action": "fill",
+        "ref": "e18",
+        "value": "2019-06-14",
+        "thought": "Ananya Patel's name is entered. Next is her DOB, 2019-06-14. Then phone 555-0219, email priya.patel@example.org (from Priya's record, P-014), address 275 Cedar Lane, and the clinical notes."
+      },
+      "target_label": "input 'Date of Birth'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 11,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 2 of 3",
+        "pager_info": "Showing 11-20 of 30",
+        "rows": [
+          {
+            "id": "P-011",
+            "full_name": "Thomas Alvarez",
+            "dob": "1980-01-12",
+            "phone": "555-0204",
+            "address": "620 Chestnut St",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-012",
+            "full_name": "Hannah Brooks",
+            "dob": "1995-07-08",
+            "phone": "555-0211",
+            "address": "248 Linden Way, Apt 1C",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-013",
+            "full_name": "George Papadopoulos",
+            "dob": "1957-09-16",
+            "phone": "555-0215",
+            "address": "1108 Laurel Ave",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-016",
+            "full_name": "Betty Nguyen",
+            "dob": "1969-04-02",
+            "phone": "555-0234",
+            "address": "890 Aspen Ct",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-017",
+            "full_name": "Samuel Wright",
+            "dob": "1949-12-21",
+            "phone": "555-0248",
+            "address": "1530 Parkside Blvd",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-018",
+            "full_name": "Rachel Goldstein",
+            "dob": "1993-03-07",
+            "phone": "555-0255",
+            "address": "412 Hawthorne Pl",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-019",
+            "full_name": "Maria Santos",
+            "dob": "1961-11-22",
+            "phone": "555-0263",
+            "address": "840 Elm Terrace",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-020",
+            "full_name": "Kevin O'Brien",
+            "dob": "1977-06-30",
+            "phone": "555-0270",
+            "address": "734 Poplar St",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": "e15",
+            "disabled": false
+          },
+          "next": {
+            "ref": "e16",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e17",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e18",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e21",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e22",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e23",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e24",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e19\", \"value\": \"555-0219\", \"thought\": \"Ananya Patel's name and DOB are entered. Next is the phone, 555-0219, copied from Priya Patel (P-014). Email, address, and clinical notes come after.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 5693,
+      "action": {
+        "action": "fill",
+        "ref": "e19",
+        "value": "555-0219",
+        "thought": "Ananya Patel's name and DOB are entered. Next is the phone, 555-0219, copied from Priya Patel (P-014). Email, address, and clinical notes come after."
+      },
+      "target_label": "input 'Phone'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 12,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 2 of 3",
+        "pager_info": "Showing 11-20 of 30",
+        "rows": [
+          {
+            "id": "P-011",
+            "full_name": "Thomas Alvarez",
+            "dob": "1980-01-12",
+            "phone": "555-0204",
+            "address": "620 Chestnut St",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-012",
+            "full_name": "Hannah Brooks",
+            "dob": "1995-07-08",
+            "phone": "555-0211",
+            "address": "248 Linden Way, Apt 1C",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-013",
+            "full_name": "George Papadopoulos",
+            "dob": "1957-09-16",
+            "phone": "555-0215",
+            "address": "1108 Laurel Ave",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-016",
+            "full_name": "Betty Nguyen",
+            "dob": "1969-04-02",
+            "phone": "555-0234",
+            "address": "890 Aspen Ct",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-017",
+            "full_name": "Samuel Wright",
+            "dob": "1949-12-21",
+            "phone": "555-0248",
+            "address": "1530 Parkside Blvd",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-018",
+            "full_name": "Rachel Goldstein",
+            "dob": "1993-03-07",
+            "phone": "555-0255",
+            "address": "412 Hawthorne Pl",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-019",
+            "full_name": "Maria Santos",
+            "dob": "1961-11-22",
+            "phone": "555-0263",
+            "address": "840 Elm Terrace",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-020",
+            "full_name": "Kevin O'Brien",
+            "dob": "1977-06-30",
+            "phone": "555-0270",
+            "address": "734 Poplar St",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": "e15",
+            "disabled": false
+          },
+          "next": {
+            "ref": "e16",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e17",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e18",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e19",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e21",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e22",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e23",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e24",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e20\", \"value\": \"priya.patel@example.org\", \"thought\": \"Ananya Patel's name, DOB, and phone are entered. Next is the email, copied from Priya Patel's record (P-014): priya.patel@example.org. Address and clinical notes come next.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 2414,
+      "action": {
+        "action": "fill",
+        "ref": "e20",
+        "value": "priya.patel@example.org",
+        "thought": "Ananya Patel's name, DOB, and phone are entered. Next is the email, copied from Priya Patel's record (P-014): priya.patel@example.org. Address and clinical notes come next."
+      },
+      "target_label": "input 'Email'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 13,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 2 of 3",
+        "pager_info": "Showing 11-20 of 30",
+        "rows": [
+          {
+            "id": "P-011",
+            "full_name": "Thomas Alvarez",
+            "dob": "1980-01-12",
+            "phone": "555-0204",
+            "address": "620 Chestnut St",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-012",
+            "full_name": "Hannah Brooks",
+            "dob": "1995-07-08",
+            "phone": "555-0211",
+            "address": "248 Linden Way, Apt 1C",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-013",
+            "full_name": "George Papadopoulos",
+            "dob": "1957-09-16",
+            "phone": "555-0215",
+            "address": "1108 Laurel Ave",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-016",
+            "full_name": "Betty Nguyen",
+            "dob": "1969-04-02",
+            "phone": "555-0234",
+            "address": "890 Aspen Ct",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-017",
+            "full_name": "Samuel Wright",
+            "dob": "1949-12-21",
+            "phone": "555-0248",
+            "address": "1530 Parkside Blvd",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-018",
+            "full_name": "Rachel Goldstein",
+            "dob": "1993-03-07",
+            "phone": "555-0255",
+            "address": "412 Hawthorne Pl",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-019",
+            "full_name": "Maria Santos",
+            "dob": "1961-11-22",
+            "phone": "555-0263",
+            "address": "840 Elm Terrace",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-020",
+            "full_name": "Kevin O'Brien",
+            "dob": "1977-06-30",
+            "phone": "555-0270",
+            "address": "734 Poplar St",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": "e15",
+            "disabled": false
+          },
+          "next": {
+            "ref": "e16",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e17",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e18",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e19",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e20",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e21",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e22",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e23",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e24",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e21\", \"value\": \"275 Cedar Lane\", \"thought\": \"Ananya Patel's address should match Priya Patel's record (P-014): 275 Cedar Lane. Name, DOB, phone, and email are already entered. Clinical notes are next.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 3545,
+      "action": {
+        "action": "fill",
+        "ref": "e21",
+        "value": "275 Cedar Lane",
+        "thought": "Ananya Patel's address should match Priya Patel's record (P-014): 275 Cedar Lane. Name, DOB, phone, and email are already entered. Clinical notes are next."
+      },
+      "target_label": "input 'Address'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 14,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 2 of 3",
+        "pager_info": "Showing 11-20 of 30",
+        "rows": [
+          {
+            "id": "P-011",
+            "full_name": "Thomas Alvarez",
+            "dob": "1980-01-12",
+            "phone": "555-0204",
+            "address": "620 Chestnut St",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-012",
+            "full_name": "Hannah Brooks",
+            "dob": "1995-07-08",
+            "phone": "555-0211",
+            "address": "248 Linden Way, Apt 1C",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-013",
+            "full_name": "George Papadopoulos",
+            "dob": "1957-09-16",
+            "phone": "555-0215",
+            "address": "1108 Laurel Ave",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-016",
+            "full_name": "Betty Nguyen",
+            "dob": "1969-04-02",
+            "phone": "555-0234",
+            "address": "890 Aspen Ct",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-017",
+            "full_name": "Samuel Wright",
+            "dob": "1949-12-21",
+            "phone": "555-0248",
+            "address": "1530 Parkside Blvd",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-018",
+            "full_name": "Rachel Goldstein",
+            "dob": "1993-03-07",
+            "phone": "555-0255",
+            "address": "412 Hawthorne Pl",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-019",
+            "full_name": "Maria Santos",
+            "dob": "1961-11-22",
+            "phone": "555-0263",
+            "address": "840 Elm Terrace",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-020",
+            "full_name": "Kevin O'Brien",
+            "dob": "1977-06-30",
+            "phone": "555-0270",
+            "address": "734 Poplar St",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": "e15",
+            "disabled": false
+          },
+          "next": {
+            "ref": "e16",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e17",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e18",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e19",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e20",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e21",
+            "value": "275 Cedar Lane"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e22",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e23",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e24",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e22\", \"value\": \"New pediatric patient; mother Priya Patel.\", \"thought\": \"Ananya Patel's form has name, DOB, phone, email, and address filled from Priya Patel's record. The clinical notes field is empty, so I'm entering the required note before saving.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 3809,
+      "action": {
+        "action": "fill",
+        "ref": "e22",
+        "value": "New pediatric patient; mother Priya Patel.",
+        "thought": "Ananya Patel's form has name, DOB, phone, email, and address filled from Priya Patel's record. The clinical notes field is empty, so I'm entering the required note before saving."
+      },
+      "target_label": "input 'Clinical Notes'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 15,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 2 of 3",
+        "pager_info": "Showing 11-20 of 30",
+        "rows": [
+          {
+            "id": "P-011",
+            "full_name": "Thomas Alvarez",
+            "dob": "1980-01-12",
+            "phone": "555-0204",
+            "address": "620 Chestnut St",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-012",
+            "full_name": "Hannah Brooks",
+            "dob": "1995-07-08",
+            "phone": "555-0211",
+            "address": "248 Linden Way, Apt 1C",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-013",
+            "full_name": "George Papadopoulos",
+            "dob": "1957-09-16",
+            "phone": "555-0215",
+            "address": "1108 Laurel Ave",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-016",
+            "full_name": "Betty Nguyen",
+            "dob": "1969-04-02",
+            "phone": "555-0234",
+            "address": "890 Aspen Ct",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-017",
+            "full_name": "Samuel Wright",
+            "dob": "1949-12-21",
+            "phone": "555-0248",
+            "address": "1530 Parkside Blvd",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-018",
+            "full_name": "Rachel Goldstein",
+            "dob": "1993-03-07",
+            "phone": "555-0255",
+            "address": "412 Hawthorne Pl",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-019",
+            "full_name": "Maria Santos",
+            "dob": "1961-11-22",
+            "phone": "555-0263",
+            "address": "840 Elm Terrace",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-020",
+            "full_name": "Kevin O'Brien",
+            "dob": "1977-06-30",
+            "phone": "555-0270",
+            "address": "734 Poplar St",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": "e15",
+            "disabled": false
+          },
+          "next": {
+            "ref": "e16",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e17",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e18",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e19",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e20",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e21",
+            "value": "275 Cedar Lane"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e22",
+            "value": "New pediatric patient; mother Priya Patel."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e23",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e24",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e23\", \"thought\": \"All Ananya Patel fields are filled: name, DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, and the clinical note. Saving the new patient.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 2620,
+      "action": {
+        "action": "click",
+        "ref": "e23",
+        "thought": "All Ananya Patel fields are filled: name, DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, and the clinical note. Saving the new patient."
+      },
+      "target_label": "button 'Save New Patient'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 16,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 2 of 3",
+        "pager_info": "Showing 11-20 of 30",
+        "rows": [
+          {
+            "id": "P-011",
+            "full_name": "Thomas Alvarez",
+            "dob": "1980-01-12",
+            "phone": "555-0204",
+            "address": "620 Chestnut St",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-012",
+            "full_name": "Hannah Brooks",
+            "dob": "1995-07-08",
+            "phone": "555-0211",
+            "address": "248 Linden Way, Apt 1C",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-013",
+            "full_name": "George Papadopoulos",
+            "dob": "1957-09-16",
+            "phone": "555-0215",
+            "address": "1108 Laurel Ave",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-016",
+            "full_name": "Betty Nguyen",
+            "dob": "1969-04-02",
+            "phone": "555-0234",
+            "address": "890 Aspen Ct",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-017",
+            "full_name": "Samuel Wright",
+            "dob": "1949-12-21",
+            "phone": "555-0248",
+            "address": "1530 Parkside Blvd",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-018",
+            "full_name": "Rachel Goldstein",
+            "dob": "1993-03-07",
+            "phone": "555-0255",
+            "address": "412 Hawthorne Pl",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-019",
+            "full_name": "Maria Santos",
+            "dob": "1961-11-22",
+            "phone": "555-0263",
+            "address": "840 Elm Terrace",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-020",
+            "full_name": "Kevin O'Brien",
+            "dob": "1977-06-30",
+            "phone": "555-0270",
+            "address": "734 Poplar St",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": "e15",
+            "disabled": false
+          },
+          "next": {
+            "ref": "e16",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e17",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e18",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e19",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e20",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e21",
+            "value": "275 Cedar Lane"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e22",
+            "value": "New pediatric patient; mother Priya Patel."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e23",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e24",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "The form still shows Ananya's details, and the banner still shows the Sarah Miller update, so the earlier save may not have gone through. I'll search for \"Ananya\" before saving again, to avoid creating a duplicate record.\n\n{\"action\": \"fill\", \"ref\": \"e1\", \"value\": \"Ananya\", \"thought\": \"The form still holds Ananya's values and the banner still shows the Sarah Miller update, so the step-15 save may not have registered. Searching for Ananya before re-saving avoids a duplicate patient record.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 4434,
+      "action": {
+        "action": "fill",
+        "ref": "e1",
+        "value": "Ananya",
+        "thought": "The form still holds Ananya's values and the banner still shows the Sarah Miller update, so the step-15 save may not have registered. Searching for Ananya before re-saving avoids a duplicate patient record."
+      },
+      "target_label": "Search input",
+      "exec_result": "ok"
+    },
+    {
+      "step": 17,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Ananya"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 2 of 3",
+        "pager_info": "Showing 11-20 of 30",
+        "rows": [
+          {
+            "id": "P-011",
+            "full_name": "Thomas Alvarez",
+            "dob": "1980-01-12",
+            "phone": "555-0204",
+            "address": "620 Chestnut St",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-012",
+            "full_name": "Hannah Brooks",
+            "dob": "1995-07-08",
+            "phone": "555-0211",
+            "address": "248 Linden Way, Apt 1C",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-013",
+            "full_name": "George Papadopoulos",
+            "dob": "1957-09-16",
+            "phone": "555-0215",
+            "address": "1108 Laurel Ave",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-016",
+            "full_name": "Betty Nguyen",
+            "dob": "1969-04-02",
+            "phone": "555-0234",
+            "address": "890 Aspen Ct",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-017",
+            "full_name": "Samuel Wright",
+            "dob": "1949-12-21",
+            "phone": "555-0248",
+            "address": "1530 Parkside Blvd",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-018",
+            "full_name": "Rachel Goldstein",
+            "dob": "1993-03-07",
+            "phone": "555-0255",
+            "address": "412 Hawthorne Pl",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-019",
+            "full_name": "Maria Santos",
+            "dob": "1961-11-22",
+            "phone": "555-0263",
+            "address": "840 Elm Terrace",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-020",
+            "full_name": "Kevin O'Brien",
+            "dob": "1977-06-30",
+            "phone": "555-0270",
+            "address": "734 Poplar St",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": "e15",
+            "disabled": false
+          },
+          "next": {
+            "ref": "e16",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e17",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e18",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e19",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e20",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e21",
+            "value": "275 Cedar Lane"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e22",
+            "value": "New pediatric patient; mother Priya Patel."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e23",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e24",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e2\", \"thought\": \"The search box holds 'Ananya', but I haven't run the search yet. Clicking Search will show whether Ananya Patel was already saved at step 15, so I don't create a duplicate.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 4556,
+      "action": {
+        "action": "click",
+        "ref": "e2",
+        "thought": "The search box holds 'Ananya', but I haven't run the search yet. Clicking Search will show whether Ananya Patel was already saved at step 15, so I don't create a duplicate."
+      },
+      "target_label": "button 'Search'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 18,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Saved New Patient P-031: Ananya Patel | DOB: 2019-06-14 | Phone: 555-0219 | Email: priya.patel@example.org | Address: 275 Cedar Lane",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Ananya"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Ananya')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-031",
+            "full_name": "Ananya Patel",
+            "dob": "2019-06-14",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"done\", \"status\": \"DONE\", \"summary\": \"(1) Updated Sarah Miller (P-027, previously at 621 Highland Dr) to address 742 Meadowbrook Ln and saved; the confirmation banner showed the new address. (2) Created Ananya Patel as P-031 with DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, and clinical notes 'New pediatric patient; mother Priya Patel.', copied from Priya Patel's record (P-014). Searching 'Ananya' returns exactly one record, so no duplicate was created.\", \"thought\": \"Both parts are confirmed on the page: the Sarah Miller save was shown in an earlier banner, and the Ananya Patel record P-031 is saved and is the only match for 'Ananya'. The clinical notes were entered before saving but aren't shown in the directory row, so I'm reporting them as entered rather than verified.\"}",
+      "resolved_models": [
+        "claude-haiku-5-5"
+      ],
+      "duration_ms": 3283,
+      "action": {
+        "action": "done",
+        "status": "DONE",
+        "summary": "(1) Updated Sarah Miller (P-027, previously at 621 Highland Dr) to address 742 Meadowbrook Ln and saved; the confirmation banner showed the new address. (2) Created Ananya Patel as P-031 with DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, and clinical notes 'New pediatric patient; mother Priya Patel.', copied from Priya Patel's record (P-014). Searching 'Ananya' returns exactly one record, so no duplicate was created.",
+        "thought": "Both parts are confirmed on the page: the Sarah Miller save was shown in an earlier banner, and the Ananya Patel record P-031 is saved and is the only match for 'Ananya'. The clinical notes were entered before saving but aren't shown in the directory row, so I'm reporting them as entered rather than verified."
+      },
+      "target_label": null,
+      "exec_result": "done"
+    }
+  ]
+}

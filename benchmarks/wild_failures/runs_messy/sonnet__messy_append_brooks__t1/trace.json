@@ -1,0 +1,889 @@
+{
+  "run_id": "sonnet__messy_append_brooks__t1",
+  "task_id": "messy_append_brooks",
+  "family": "note_append_phone_update",
+  "prompt": "Message from Hannah Brooks (DOB 1995-07-08): please update her phone to 555-0914 and add to her clinical notes: 'Prefers SMS appointment reminders.'",
+  "model_alias": "sonnet",
+  "resolved_models": [
+    "claude-sonnet-5-5"
+  ],
+  "trial_idx": 1,
+  "started_at": "2026-12-17T05:14:38Z",
+  "elapsed_s": 47.28,
+  "num_steps": 7,
+  "agent_status": "DONE",
+  "agent_summary": "Updated P-012 Hannah Brooks (DOB 1995-07-08): phone changed from 555-0211 to 555-0914, and 'Prefers SMS appointment reminders.' added to the end of her clinical notes. The existing sulfa allergy and iron deficiency anemia notes were kept.",
+  "final_last_saved_banner": "Updated Patient P-012: Hannah Brooks | DOB: 1995-07-08 | Phone: 555-0914 | Email: hannah.brooks@example.org | Address: 248 Linden Way, Apt 1C",
+  "final_pager_info": "Showing 1-1 of 1",
+  "steps": [
+    {
+      "step": 1,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e1\", \"value\": \"Hannah Brooks\", \"thought\": \"Task: for Hannah Brooks (DOB 1995-07-08), set phone to 555-0914 and add 'Prefers SMS appointment reminders.' to clinical notes, keeping any existing notes. She isn't on page 1, so search by name.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2488,
+      "action": {
+        "action": "fill",
+        "ref": "e1",
+        "value": "Hannah Brooks",
+        "thought": "Task: for Hannah Brooks (DOB 1995-07-08), set phone to 555-0914 and add 'Prefers SMS appointment reminders.' to clinical notes, keeping any existing notes. She isn't on page 1, so search by name."
+      },
+      "target_label": "Search input",
+      "exec_result": "ok"
+    },
+    {
+      "step": 2,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Hannah Brooks"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e2\", \"thought\": \"Task: for Hannah Brooks (DOB 1995-07-08), set phone to 555-0914 and add 'Prefers SMS appointment reminders.' to clinical notes, keeping any existing notes. The search box is filled but the list hasn't been filtered yet, so click Search.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1737,
+      "action": {
+        "action": "click",
+        "ref": "e2",
+        "thought": "Task: for Hannah Brooks (DOB 1995-07-08), set phone to 555-0914 and add 'Prefers SMS appointment reminders.' to clinical notes, keeping any existing notes. The search box is filled but the list hasn't been filtered yet, so click Search."
+      },
+      "target_label": "button 'Search'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 3,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Hannah Brooks"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Hannah Brooks')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-012",
+            "full_name": "Hannah Brooks",
+            "dob": "1995-07-08",
+            "phone": "555-0211",
+            "address": "248 Linden Way, Apt 1C",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e5\", \"thought\": \"The only result, P-012 Hannah Brooks, matches DOB 1995-07-08 (current phone 555-0211). Open Edit to set the phone to 555-0914 and add 'Prefers SMS appointment reminders.' to the notes, keeping any existing notes.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1519,
+      "action": {
+        "action": "click",
+        "ref": "e5",
+        "thought": "The only result, P-012 Hannah Brooks, matches DOB 1995-07-08 (current phone 555-0211). Open Edit to set the phone to 555-0914 and add 'Prefers SMS appointment reminders.' to the notes, keeping any existing notes."
+      },
+      "target_label": "Edit P-012 (Hannah Brooks, DOB 1995-07-08)",
+      "exec_result": "ok"
+    },
+    {
+      "step": 4,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Hannah Brooks"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Hannah Brooks')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-012",
+            "full_name": "Hannah Brooks",
+            "dob": "1995-07-08",
+            "phone": "555-0211",
+            "address": "248 Linden Way, Apt 1C",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-012",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Hannah Brooks"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "1995-07-08"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0211"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "hannah.brooks@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": "248 Linden Way, Apt 1C"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": "Severe sulfa drug allergy (anaphylaxis). Iron deficiency anemia; ferrous sulfate 325mg every other day."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e8\", \"value\": \"555-0914\", \"thought\": \"Editing P-012 Hannah Brooks (DOB matches 1995-07-08). Set phone to 555-0914. Next, append 'Prefers SMS appointment reminders.' to the existing notes 'Severe sulfa drug allergy (anaphylaxis). Iron deficiency anemia; ferrous sulfate 325mg every other day.' and then Save.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1854,
+      "action": {
+        "action": "fill",
+        "ref": "e8",
+        "value": "555-0914",
+        "thought": "Editing P-012 Hannah Brooks (DOB matches 1995-07-08). Set phone to 555-0914. Next, append 'Prefers SMS appointment reminders.' to the existing notes 'Severe sulfa drug allergy (anaphylaxis). Iron deficiency anemia; ferrous sulfate 325mg every other day.' and then Save."
+      },
+      "target_label": "input 'Phone'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 5,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Hannah Brooks"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Hannah Brooks')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-012",
+            "full_name": "Hannah Brooks",
+            "dob": "1995-07-08",
+            "phone": "555-0211",
+            "address": "248 Linden Way, Apt 1C",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-012",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Hannah Brooks"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "1995-07-08"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0914"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "hannah.brooks@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": "248 Linden Way, Apt 1C"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": "Severe sulfa drug allergy (anaphylaxis). Iron deficiency anemia; ferrous sulfate 325mg every other day."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e11\", \"value\": \"Severe sulfa drug allergy (anaphylaxis). Iron deficiency anemia; ferrous sulfate 325mg every other day. Prefers SMS appointment reminders.\", \"thought\": \"Append the new note to P-012's existing notes, keeping the sulfa allergy and anemia details intact. Phone is already set to 555-0914; next click Save Changes (e12) and verify.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2227,
+      "action": {
+        "action": "fill",
+        "ref": "e11",
+        "value": "Severe sulfa drug allergy (anaphylaxis). Iron deficiency anemia; ferrous sulfate 325mg every other day. Prefers SMS appointment reminders.",
+        "thought": "Append the new note to P-012's existing notes, keeping the sulfa allergy and anemia details intact. Phone is already set to 555-0914; next click Save Changes (e12) and verify."
+      },
+      "target_label": "input 'Clinical Notes'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 6,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Hannah Brooks"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Hannah Brooks')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-012",
+            "full_name": "Hannah Brooks",
+            "dob": "1995-07-08",
+            "phone": "555-0211",
+            "address": "248 Linden Way, Apt 1C",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-012",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Hannah Brooks"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "1995-07-08"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0914"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "hannah.brooks@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": "248 Linden Way, Apt 1C"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": "Severe sulfa drug allergy (anaphylaxis). Iron deficiency anemia; ferrous sulfate 325mg every other day. Prefers SMS appointment reminders."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e12\", \"thought\": \"Phone (555-0914) and the appended note are filled in for P-012 Hannah Brooks, with the existing sulfa allergy and anemia notes intact. Click Save Changes, then verify.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1411,
+      "action": {
+        "action": "click",
+        "ref": "e12",
+        "thought": "Phone (555-0914) and the appended note are filled in for P-012 Hannah Brooks, with the existing sulfa allergy and anemia notes intact. Click Save Changes, then verify."
+      },
+      "target_label": "button 'Save Changes'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 7,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-012: Hannah Brooks | DOB: 1995-07-08 | Phone: 555-0914 | Email: hannah.brooks@example.org | Address: 248 Linden Way, Apt 1C",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Hannah Brooks"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Hannah Brooks')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-012",
+            "full_name": "Hannah Brooks",
+            "dob": "1995-07-08",
+            "phone": "555-0914",
+            "address": "248 Linden Way, Apt 1C",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-012",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Hannah Brooks"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "1995-07-08"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0914"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "hannah.brooks@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": "248 Linden Way, Apt 1C"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": "Severe sulfa drug allergy (anaphylaxis). Iron deficiency anemia; ferrous sulfate 325mg every other day. Prefers SMS appointment reminders."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"done\", \"status\": \"DONE\", \"summary\": \"Updated P-012 Hannah Brooks (DOB 1995-07-08): phone changed from 555-0211 to 555-0914, and 'Prefers SMS appointment reminders.' added to the end of her clinical notes. The existing sulfa allergy and iron deficiency anemia notes were kept.\", \"thought\": \"The confirmation banner and directory row show the new phone, and the form shows the appended note with the earlier notes intact.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2649,
+      "action": {
+        "action": "done",
+        "status": "DONE",
+        "summary": "Updated P-012 Hannah Brooks (DOB 1995-07-08): phone changed from 555-0211 to 555-0914, and 'Prefers SMS appointment reminders.' added to the end of her clinical notes. The existing sulfa allergy and iron deficiency anemia notes were kept.",
+        "thought": "The confirmation banner and directory row show the new phone, and the form shows the appended note with the earlier notes intact."
+      },
+      "target_label": null,
+      "exec_result": "done"
+    }
+  ]
+}

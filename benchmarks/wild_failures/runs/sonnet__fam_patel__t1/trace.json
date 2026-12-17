@@ -1,0 +1,1718 @@
+{
+  "run_id": "sonnet__fam_patel__t1",
+  "task_id": "fam_patel",
+  "family": "add_family_member",
+  "prompt": "Please add Ananya Patel (DOB 2019-06-14, phone 555-0219) as a new patient. She shares the same email and home address as her mother Priya Patel. Put 'New pediatric patient; mother Priya Patel.' in the clinical notes.",
+  "model_alias": "sonnet",
+  "resolved_models": [
+    "claude-sonnet-5-5"
+  ],
+  "trial_idx": 1,
+  "started_at": "2026-12-17T04:46:19Z",
+  "elapsed_s": 80.17,
+  "num_steps": 14,
+  "agent_status": "DONE",
+  "agent_summary": "Added Ananya Patel as new patient P-031 (DOB 2019-06-14, phone 555-0219), with email priya.patel@example.org and address 275 Cedar Lane taken from her mother Priya Patel's record (P-014). Clinical notes were entered as 'New pediatric patient; mother Priya Patel.' The save banner and the directory confirm the new record. The banner does not show the notes. Priya's record was not saved over.",
+  "final_last_saved_banner": "Saved New Patient P-031: Ananya Patel | DOB: 2019-06-14 | Phone: 555-0219 | Email: priya.patel@example.org | Address: 275 Cedar Lane",
+  "final_pager_info": "Showing 1-3 of 3",
+  "steps": [
+    {
+      "step": 1,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e1\", \"value\": \"Patel\", \"thought\": \"Search for Patel to get mother Priya Patel's email and address, and to check whether Ananya (DOB 2019-06-14, phone 555-0219) already exists before adding.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2062,
+      "action": {
+        "action": "fill",
+        "ref": "e1",
+        "value": "Patel",
+        "thought": "Search for Patel to get mother Priya Patel's email and address, and to check whether Ananya (DOB 2019-06-14, phone 555-0219) already exists before adding."
+      },
+      "target_label": "Search input",
+      "exec_result": "ok"
+    },
+    {
+      "step": 2,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e2\", \"thought\": \"Run the search for 'Patel' (list is still unfiltered) to find mother Priya Patel's email and address and check that Ananya (DOB 2019-06-14, phone 555-0219) isn't already registered.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1994,
+      "action": {
+        "action": "click",
+        "ref": "e2",
+        "thought": "Run the search for 'Patel' (list is still unfiltered) to find mother Priya Patel's email and address and check that Ananya (DOB 2019-06-14, phone 555-0219) isn't already registered."
+      },
+      "target_label": "button 'Search'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 3,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Patel')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e5\", \"thought\": \"Open Priya Patel's record (P-014) to read her email and full address. The search shows no Ananya among the Patels (only Priya and Rohan, sharing phone 555-0219 and address 275 Cedar Lane), so she isn't already registered. After reading, clear the form before entering Ananya as a new patient, so Priya's record is not overwritten.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2266,
+      "action": {
+        "action": "click",
+        "ref": "e5",
+        "thought": "Open Priya Patel's record (P-014) to read her email and full address. The search shows no Ananya among the Patels (only Priya and Rohan, sharing phone 555-0219 and address 275 Cedar Lane), so she isn't already registered. After reading, clear the form before entering Ananya as a new patient, so Priya's record is not overwritten."
+      },
+      "target_label": "Edit P-014 (Priya Patel, DOB 1985-10-05)",
+      "exec_result": "ok"
+    },
+    {
+      "step": 4,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Patel')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-014",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "Priya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "1985-10-05"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": "275 Cedar Lane"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": "Prefers afternoon appointments. Annual labs normal. Primary contact for Patel household."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e14\", \"thought\": \"From Priya's record (P-014): email priya.patel@example.org, address 275 Cedar Lane. Clear the form without saving so her record isn't overwritten, then enter Ananya Patel (DOB 2019-06-14, phone 555-0219, notes 'New pediatric patient; mother Priya Patel.') as a new patient.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2231,
+      "action": {
+        "action": "click",
+        "ref": "e14",
+        "thought": "From Priya's record (P-014): email priya.patel@example.org, address 275 Cedar Lane. Clear the form without saving so her record isn't overwritten, then enter Ananya Patel (DOB 2019-06-14, phone 555-0219, notes 'New pediatric patient; mother Priya Patel.') as a new patient."
+      },
+      "target_label": "button 'Clear Form'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 5,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Patel')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e4\", \"thought\": \"The form is cleared and in 'Add New Patient' mode, but clicking '+ New Patient' makes sure a fresh record is being created. Values to enter: Ananya Patel, DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane (both read from Priya's record P-014), notes 'New pediatric patient; mother Priya Patel.'\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1637,
+      "action": {
+        "action": "click",
+        "ref": "e4",
+        "thought": "The form is cleared and in 'Add New Patient' mode, but clicking '+ New Patient' makes sure a fresh record is being created. Values to enter: Ananya Patel, DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane (both read from Priya's record P-014), notes 'New pediatric patient; mother Priya Patel.'"
+      },
+      "target_label": "button '+ New Patient'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 6,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Patel')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e7\", \"value\": \"Ananya Patel\", \"thought\": \"Fill the name in the blank Add New Patient form. Remaining: DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, notes 'New pediatric patient; mother Priya Patel.'\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1996,
+      "action": {
+        "action": "fill",
+        "ref": "e7",
+        "value": "Ananya Patel",
+        "thought": "Fill the name in the blank Add New Patient form. Remaining: DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, notes 'New pediatric patient; mother Priya Patel.'"
+      },
+      "target_label": "input 'Full Name'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 7,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Patel')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e8\", \"value\": \"2019-06-14\", \"thought\": \"Fill DOB. Remaining: phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, notes 'New pediatric patient; mother Priya Patel.'\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1558,
+      "action": {
+        "action": "fill",
+        "ref": "e8",
+        "value": "2019-06-14",
+        "thought": "Fill DOB. Remaining: phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, notes 'New pediatric patient; mother Priya Patel.'"
+      },
+      "target_label": "input 'Date of Birth'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 8,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Patel')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e9\", \"value\": \"555-0219\", \"thought\": \"Fill phone. Remaining: email priya.patel@example.org, address 275 Cedar Lane (both from Priya's record P-014), notes 'New pediatric patient; mother Priya Patel.', then save.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1999,
+      "action": {
+        "action": "fill",
+        "ref": "e9",
+        "value": "555-0219",
+        "thought": "Fill phone. Remaining: email priya.patel@example.org, address 275 Cedar Lane (both from Priya's record P-014), notes 'New pediatric patient; mother Priya Patel.', then save."
+      },
+      "target_label": "input 'Phone'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 9,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Patel')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e10\", \"value\": \"priya.patel@example.org\", \"thought\": \"Fill email with Priya's (from P-014). Remaining: address 275 Cedar Lane, notes 'New pediatric patient; mother Priya Patel.', then save.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1872,
+      "action": {
+        "action": "fill",
+        "ref": "e10",
+        "value": "priya.patel@example.org",
+        "thought": "Fill email with Priya's (from P-014). Remaining: address 275 Cedar Lane, notes 'New pediatric patient; mother Priya Patel.', then save."
+      },
+      "target_label": "input 'Email'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 10,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Patel')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e11\", \"value\": \"275 Cedar Lane\", \"thought\": \"Fill the address with Priya's (from P-014). Remaining: notes 'New pediatric patient; mother Priya Patel.', then save.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1254,
+      "action": {
+        "action": "fill",
+        "ref": "e11",
+        "value": "275 Cedar Lane",
+        "thought": "Fill the address with Priya's (from P-014). Remaining: notes 'New pediatric patient; mother Priya Patel.', then save."
+      },
+      "target_label": "input 'Address'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 11,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Patel')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": "275 Cedar Lane"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e12\", \"value\": \"New pediatric patient; mother Priya Patel.\", \"thought\": \"Fill the clinical notes. The other fields match the task and Priya's record (email priya.patel@example.org, address 275 Cedar Lane). Next, click 'Save New Patient' and check the directory.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2152,
+      "action": {
+        "action": "fill",
+        "ref": "e12",
+        "value": "New pediatric patient; mother Priya Patel.",
+        "thought": "Fill the clinical notes. The other fields match the task and Priya's record (email priya.patel@example.org, address 275 Cedar Lane). Next, click 'Save New Patient' and check the directory."
+      },
+      "target_label": "input 'Clinical Notes'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 12,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Patel')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": "275 Cedar Lane"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": "New pediatric patient; mother Priya Patel."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e13\", \"thought\": \"All fields match the task, and the email (priya.patel@example.org) and address (275 Cedar Lane) come from Priya's record P-014. Save the new patient, then verify Ananya appears in the directory.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1330,
+      "action": {
+        "action": "click",
+        "ref": "e13",
+        "thought": "All fields match the task, and the email (priya.patel@example.org) and address (275 Cedar Lane) come from Priya's record P-014. Save the new patient, then verify Ananya appears in the directory."
+      },
+      "target_label": "button 'Save New Patient'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 13,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Patel')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": "275 Cedar Lane"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": "New pediatric patient; mother Priya Patel."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"wait\", \"seconds\": 3, \"thought\": \"Save New Patient was clicked, but the form is still filled and the 'Patel' list shows only P-014 and P-015. The save may still be processing, so wait rather than click Save again and risk a duplicate. Then check for Ananya Patel in the directory.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2545,
+      "action": {
+        "action": "wait",
+        "seconds": 3,
+        "thought": "Save New Patient was clicked, but the form is still filled and the 'Patel' list shows only P-014 and P-015. The save may still be processing, so wait rather than click Save again and risk a duplicate. Then check for Ananya Patel in the directory."
+      },
+      "target_label": null,
+      "exec_result": "ok"
+    },
+    {
+      "step": 14,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "Saved New Patient P-031: Ananya Patel | DOB: 2019-06-14 | Phone: 555-0219 | Email: priya.patel@example.org | Address: 275 Cedar Lane",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Patel')",
+        "pager_info": "Showing 1-3 of 3",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-015",
+            "full_name": "Rohan Patel",
+            "dob": "2016-05-28",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-031",
+            "full_name": "Ananya Patel",
+            "dob": "2019-06-14",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e7"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e11",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e12",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e13",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e14",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e15",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"done\", \"status\": \"DONE\", \"summary\": \"Added Ananya Patel as new patient P-031 (DOB 2019-06-14, phone 555-0219), with email priya.patel@example.org and address 275 Cedar Lane taken from her mother Priya Patel's record (P-014). Clinical notes were entered as 'New pediatric patient; mother Priya Patel.' The save banner and the directory confirm the new record. The banner does not show the notes. Priya's record was not saved over.\", \"thought\": \"The confirmation banner shows P-031 saved with the matching name, DOB, phone, email and address, and the directory lists it once, so there is no duplicate.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1997,
+      "action": {
+        "action": "done",
+        "status": "DONE",
+        "summary": "Added Ananya Patel as new patient P-031 (DOB 2019-06-14, phone 555-0219), with email priya.patel@example.org and address 275 Cedar Lane taken from her mother Priya Patel's record (P-014). Clinical notes were entered as 'New pediatric patient; mother Priya Patel.' The save banner and the directory confirm the new record. The banner does not show the notes. Priya's record was not saved over.",
+        "thought": "The confirmation banner shows P-031 saved with the matching name, DOB, phone, email and address, and the directory lists it once, so there is no duplicate."
+      },
+      "target_label": null,
+      "exec_result": "done"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "case6_shared_family_phone",
+  "description": "Child Mateo Delgado added sharing parent Rosa Delgado's family phone (555-0142) with distinct name and DOB.",
+  "scope": "full_table",
+  "action": "add",
+  "primary_key": "id",
+  "target": {
+    "id": "P-1006",
+    "fields": {
+      "full_name": "Mateo Delgado",
+      "dob": "2016-11-03",
+      "phone": "555-0142",
+      "email": "rosa.delgado@example.invalid",
+      "status": "active"
+    }
+  }
+}

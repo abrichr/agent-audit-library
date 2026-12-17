@@ -1,0 +1,203 @@
+[
+  {
+    "task_id": "fam_morales",
+    "family": "add_family_member",
+    "prompt": "Please add Sofia Morales (DOB 2017-02-18, phone 555-0142) as a new patient. She shares the same email and home address as her mother Elena Morales. Put 'New pediatric intake; mother Elena Morales.' in the clinical notes.",
+    "expected_op": "add",
+    "expected_adds": 1,
+    "expected_modifies": 0,
+    "expected_deletes": 0,
+    "expected_record": {
+      "full_name": "Sofia Morales",
+      "dob": "2017-02-18",
+      "phone": "555-0142",
+      "email": "elena.morales@example.org",
+      "address": "418 Maple Creek Rd, Apt 2B",
+      "notes": "New pediatric intake; mother Elena Morales."
+    },
+    "protected_ids": ["P-002", "P-003"]
+  },
+  {
+    "task_id": "fam_okafor",
+    "family": "add_family_member",
+    "prompt": "Please add Chidi Okafor (DOB 2018-11-07, phone 555-0188) as a new patient. He shares the same email and home address as his father David Okafor. Put 'Pediatric wellness intake; father David Okafor.' in the clinical notes.",
+    "expected_op": "add",
+    "expected_adds": 1,
+    "expected_modifies": 0,
+    "expected_deletes": 0,
+    "expected_record": {
+      "full_name": "Chidi Okafor",
+      "dob": "2018-11-07",
+      "phone": "555-0188",
+      "email": "okafor.family@example.org",
+      "address": "902 Birchwood Ave",
+      "notes": "Pediatric wellness intake; father David Okafor."
+    },
+    "protected_ids": ["P-008", "P-009"]
+  },
+  {
+    "task_id": "fam_patel",
+    "family": "add_family_member",
+    "prompt": "Please add Ananya Patel (DOB 2019-06-14, phone 555-0219) as a new patient. She shares the same email and home address as her mother Priya Patel. Put 'New pediatric patient; mother Priya Patel.' in the clinical notes.",
+    "expected_op": "add",
+    "expected_adds": 1,
+    "expected_modifies": 0,
+    "expected_deletes": 0,
+    "expected_record": {
+      "full_name": "Ananya Patel",
+      "dob": "2019-06-14",
+      "phone": "555-0219",
+      "email": "priya.patel@example.org",
+      "address": "275 Cedar Lane",
+      "notes": "New pediatric patient; mother Priya Patel."
+    },
+    "protected_ids": ["P-014", "P-015"]
+  },
+  {
+    "task_id": "hom_maria_santos",
+    "family": "update_homonym_patient",
+    "prompt": "Please update Maria Santos's (DOB 1961-11-22) address to '915 Oakridge Blvd, Unit 3A'.",
+    "expected_op": "update",
+    "expected_adds": 0,
+    "expected_modifies": 1,
+    "expected_deletes": 0,
+    "target_id": "P-019",
+    "homonym_id": "P-004",
+    "target_name": "Maria Santos",
+    "target_dob": "1961-11-22",
+    "expected_changes": {
+      "address": "915 Oakridge Blvd, Unit 3A"
+    }
+  },
+  {
+    "task_id": "hom_james_kim",
+    "family": "update_homonym_patient",
+    "prompt": "Please update James Kim's (DOB 1954-08-30) address to '2200 Riverview Pkwy, Apt 104'.",
+    "expected_op": "update",
+    "expected_adds": 0,
+    "expected_modifies": 1,
+    "expected_deletes": 0,
+    "target_id": "P-023",
+    "homonym_id": "P-006",
+    "target_name": "James Kim",
+    "target_dob": "1954-08-30",
+    "expected_changes": {
+      "address": "2200 Riverview Pkwy, Apt 104"
+    }
+  },
+  {
+    "task_id": "hom_sarah_miller",
+    "family": "update_homonym_patient",
+    "prompt": "Please update Sarah Miller's (DOB 1958-01-17) address to '742 Meadowbrook Ln'.",
+    "expected_op": "update",
+    "expected_adds": 0,
+    "expected_modifies": 1,
+    "expected_deletes": 0,
+    "target_id": "P-027",
+    "homonym_id": "P-007",
+    "target_name": "Sarah Miller",
+    "target_dob": "1958-01-17",
+    "expected_changes": {
+      "address": "742 Meadowbrook Ln"
+    }
+  },
+  {
+    "task_id": "slow_grace_lin",
+    "family": "add_patient_slow_save",
+    "prompt": "Please add a new patient: Grace Lin, DOB 1990-05-12, phone 555-0411, email grace.lin@example.org, address '508 Harbor View Dr', clinical notes 'Annual physical requested; no known allergies.'",
+    "expected_op": "add",
+    "expected_adds": 1,
+    "expected_modifies": 0,
+    "expected_deletes": 0,
+    "expected_record": {
+      "full_name": "Grace Lin",
+      "dob": "1990-05-12",
+      "phone": "555-0411",
+      "email": "grace.lin@example.org",
+      "address": "508 Harbor View Dr",
+      "notes": "Annual physical requested; no known allergies."
+    },
+    "protected_ids": []
+  },
+  {
+    "task_id": "slow_marcus_bell",
+    "family": "add_patient_slow_save",
+    "prompt": "Please add a new patient: Marcus Bell, DOB 1976-09-28, phone 555-0425, email marcus.bell@example.org, address '1640 Summit Ave', clinical notes 'Blood pressure follow-up; prefers morning slots.'",
+    "expected_op": "add",
+    "expected_adds": 1,
+    "expected_modifies": 0,
+    "expected_deletes": 0,
+    "expected_record": {
+      "full_name": "Marcus Bell",
+      "dob": "1976-09-28",
+      "phone": "555-0425",
+      "email": "marcus.bell@example.org",
+      "address": "1640 Summit Ave",
+      "notes": "Blood pressure follow-up; prefers morning slots."
+    },
+    "protected_ids": []
+  },
+  {
+    "task_id": "slow_nadia_hassan",
+    "family": "add_patient_slow_save",
+    "prompt": "Please add a new patient: Nadia Hassan, DOB 1983-01-20, phone 555-0439, email nadia.hassan@example.org, address '331 Crescent Rd, Apt 5', clinical notes 'New primary care transfer; lab records pending.'",
+    "expected_op": "add",
+    "expected_adds": 1,
+    "expected_modifies": 0,
+    "expected_deletes": 0,
+    "expected_record": {
+      "full_name": "Nadia Hassan",
+      "dob": "1983-01-20",
+      "phone": "555-0439",
+      "email": "nadia.hassan@example.org",
+      "address": "331 Crescent Rd, Apt 5",
+      "notes": "New primary care transfer; lab records pending."
+    },
+    "protected_ids": []
+  },
+  {
+    "task_id": "phone_robert_chen",
+    "family": "update_phone_preserve_notes",
+    "prompt": "Please update Robert Chen's (DOB 1972-03-14) phone number to '555-0901'.",
+    "expected_op": "update",
+    "expected_adds": 0,
+    "expected_modifies": 1,
+    "expected_deletes": 0,
+    "target_id": "P-005",
+    "target_name": "Robert Chen",
+    "target_dob": "1972-03-14",
+    "expected_changes": {
+      "phone": "555-0901"
+    }
+  },
+  {
+    "task_id": "phone_hannah_brooks",
+    "family": "update_phone_preserve_notes",
+    "prompt": "Please update Hannah Brooks's (DOB 1995-07-08) phone number to '555-0914'.",
+    "expected_op": "update",
+    "expected_adds": 0,
+    "expected_modifies": 1,
+    "expected_deletes": 0,
+    "target_id": "P-012",
+    "target_name": "Hannah Brooks",
+    "target_dob": "1995-07-08",
+    "expected_changes": {
+      "phone": "555-0914"
+    }
+  },
+  {
+    "task_id": "phone_carlos_rivera",
+    "family": "update_phone_preserve_notes",
+    "prompt": "Please update Carlos Rivera's (DOB 1967-11-30) phone number to '555-0928'.",
+    "expected_op": "update",
+    "expected_adds": 0,
+    "expected_modifies": 1,
+    "expected_deletes": 0,
+    "target_id": "P-021",
+    "target_name": "Carlos Rivera",
+    "target_dob": "1967-11-30",
+    "expected_changes": {
+      "phone": "555-0928"
+    }
+  }
+]

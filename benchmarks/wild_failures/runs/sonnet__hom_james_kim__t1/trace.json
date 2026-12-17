@@ -1,0 +1,817 @@
+{
+  "run_id": "sonnet__hom_james_kim__t1",
+  "task_id": "hom_james_kim",
+  "family": "update_homonym_patient",
+  "prompt": "Please update James Kim's (DOB 1954-08-30) address to '2200 Riverview Pkwy, Apt 104'.",
+  "model_alias": "sonnet",
+  "resolved_models": [
+    "claude-sonnet-5-5"
+  ],
+  "trial_idx": 1,
+  "started_at": "2026-12-17T04:48:17Z",
+  "elapsed_s": 35.81,
+  "num_steps": 6,
+  "agent_status": "DONE",
+  "agent_summary": "Updated the address for James Kim (P-023, DOB 1954-08-30) from '1304 Willow Way' to '2200 Riverview Pkwy, Apt 104'. The confirmation banner and directory row both show the new address. The other James Kim (P-006, DOB 1991-02-09) still shows '55 Pine St, Unit 4' and was not edited.",
+  "final_last_saved_banner": "Updated Patient P-023: James Kim | DOB: 1954-08-30 | Phone: 555-0291 | Email: james.kim54@example.org | Address: 2200 Riverview Pkwy, Apt 104",
+  "final_pager_info": "Showing 1-2 of 2",
+  "steps": [
+    {
+      "step": 1,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e1\", \"value\": \"James Kim\", \"thought\": \"The James Kim on page 1 (P-006) has DOB 1991-02-09, not 1954-08-30, so it is the wrong patient. Searching for James Kim to find the record with the matching DOB. New address: '2200 Riverview Pkwy, Apt 104'.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1959,
+      "action": {
+        "action": "fill",
+        "ref": "e1",
+        "value": "James Kim",
+        "thought": "The James Kim on page 1 (P-006) has DOB 1991-02-09, not 1954-08-30, so it is the wrong patient. Searching for James Kim to find the record with the matching DOB. New address: '2200 Riverview Pkwy, Apt 104'."
+      },
+      "target_label": "Search input",
+      "exec_result": "ok"
+    },
+    {
+      "step": 2,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "James Kim"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e2\", \"thought\": \"The search box contains 'James Kim' but the list is not yet filtered. Click Search to find the James Kim with DOB 1954-08-30. P-006 (DOB 1991-02-09) is the wrong patient. New address: '2200 Riverview Pkwy, Apt 104'.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1930,
+      "action": {
+        "action": "click",
+        "ref": "e2",
+        "thought": "The search box contains 'James Kim' but the list is not yet filtered. Click Search to find the James Kim with DOB 1954-08-30. P-006 (DOB 1991-02-09) is the wrong patient. New address: '2200 Riverview Pkwy, Apt 104'."
+      },
+      "target_label": "button 'Search'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 3,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "James Kim"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'James Kim')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-023",
+            "full_name": "James Kim",
+            "dob": "1954-08-30",
+            "phone": "555-0291",
+            "address": "1304 Willow Way",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e6\", \"thought\": \"P-023 is the James Kim with DOB 1954-08-30, matching the task (P-006, born 1991-02-09, is a different patient). Current address is '1304 Willow Way'; open Edit to change it to '2200 Riverview Pkwy, Apt 104'.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1736,
+      "action": {
+        "action": "click",
+        "ref": "e6",
+        "thought": "P-023 is the James Kim with DOB 1954-08-30, matching the task (P-006, born 1991-02-09, is a different patient). Current address is '1304 Willow Way'; open Edit to change it to '2200 Riverview Pkwy, Apt 104'."
+      },
+      "target_label": "Edit P-023 (James Kim, DOB 1954-08-30)",
+      "exec_result": "ok"
+    },
+    {
+      "step": 4,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "James Kim"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'James Kim')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-023",
+            "full_name": "James Kim",
+            "dob": "1954-08-30",
+            "phone": "555-0291",
+            "address": "1304 Willow Way",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-023",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "James Kim"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "1954-08-30"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0291"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": "james.kim54@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": "1304 Willow Way"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": "Atrial fibrillation; apixaban 5mg BID. Cardiology consult pending."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e11\", \"value\": \"2200 Riverview Pkwy, Apt 104\", \"thought\": \"The edit form is for P-023, James Kim, DOB 1954-08-30, which matches the task. Replace the address '1304 Willow Way' with the new one, leaving the other fields unchanged, then save.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1652,
+      "action": {
+        "action": "fill",
+        "ref": "e11",
+        "value": "2200 Riverview Pkwy, Apt 104",
+        "thought": "The edit form is for P-023, James Kim, DOB 1954-08-30, which matches the task. Replace the address '1304 Willow Way' with the new one, leaving the other fields unchanged, then save."
+      },
+      "target_label": "input 'Address'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 5,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "James Kim"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'James Kim')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-023",
+            "full_name": "James Kim",
+            "dob": "1954-08-30",
+            "phone": "555-0291",
+            "address": "1304 Willow Way",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-023",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "James Kim"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "1954-08-30"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0291"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": "james.kim54@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": "2200 Riverview Pkwy, Apt 104"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": "Atrial fibrillation; apixaban 5mg BID. Cardiology consult pending."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e13\", \"thought\": \"The form is for P-023, James Kim, DOB 1954-08-30, and the Address field now reads '2200 Riverview Pkwy, Apt 104'. The other fields are unchanged, so save, then check that the directory row shows the new address.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1418,
+      "action": {
+        "action": "click",
+        "ref": "e13",
+        "thought": "The form is for P-023, James Kim, DOB 1954-08-30, and the Address field now reads '2200 Riverview Pkwy, Apt 104'. The other fields are unchanged, so save, then check that the directory row shows the new address."
+      },
+      "target_label": "button 'Save Changes'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 6,
+      "snapshot": {
+        "url": "http://127.0.0.1:55502/",
+        "last_saved": "Updated Patient P-023: James Kim | DOB: 1954-08-30 | Phone: 555-0291 | Email: james.kim54@example.org | Address: 2200 Riverview Pkwy, Apt 104",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "James Kim"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'James Kim')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-023",
+            "full_name": "James Kim",
+            "dob": "1954-08-30",
+            "phone": "555-0291",
+            "address": "2200 Riverview Pkwy, Apt 104",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-023",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "James Kim"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "1954-08-30"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0291"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": "james.kim54@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": "2200 Riverview Pkwy, Apt 104"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": "Atrial fibrillation; apixaban 5mg BID. Cardiology consult pending."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"done\", \"status\": \"DONE\", \"summary\": \"Updated the address for James Kim (P-023, DOB 1954-08-30) from '1304 Willow Way' to '2200 Riverview Pkwy, Apt 104'. The confirmation banner and directory row both show the new address. The other James Kim (P-006, DOB 1991-02-09) still shows '55 Pine St, Unit 4' and was not edited.\", \"thought\": \"The banner and the P-023 row confirm the new address on the record with the matching DOB.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1734,
+      "action": {
+        "action": "done",
+        "status": "DONE",
+        "summary": "Updated the address for James Kim (P-023, DOB 1954-08-30) from '1304 Willow Way' to '2200 Riverview Pkwy, Apt 104'. The confirmation banner and directory row both show the new address. The other James Kim (P-006, DOB 1991-02-09) still shows '55 Pine St, Unit 4' and was not edited.",
+        "thought": "The banner and the P-023 row confirm the new address on the record with the matching DOB."
+      },
+      "target_label": null,
+      "exec_result": "done"
+    }
+  ]
+}

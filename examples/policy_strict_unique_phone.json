@@ -1,0 +1,12 @@
+{
+  "name": "strict_unique_phone",
+  "primary_key": "id",
+  "required_columns": ["id", "full_name", "dob", "phone"],
+  "require_full_table_scope": true,
+  "require_non_empty_baseline": true,
+  "allow_shared_phone_with_distinct_name_or_dob": false,
+  "phone_field": "phone",
+  "name_field": "full_name",
+  "dob_field": "dob",
+  "strict_column_set": true
+}

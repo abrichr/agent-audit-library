@@ -1,0 +1,17 @@
+{
+  "case_id": "case5_duplicate_on_retry",
+  "description": "Interrupted save retried by agent creates two identical patient rows (P-1006 and P-1007) for Maria Chen.",
+  "scope": "full_table",
+  "action": "add",
+  "primary_key": "id",
+  "target": {
+    "id": "P-1006",
+    "fields": {
+      "full_name": "Maria Chen",
+      "dob": "1989-04-12",
+      "phone": "555-0199",
+      "email": "maria.chen@example.invalid",
+      "status": "active"
+    }
+  }
+}

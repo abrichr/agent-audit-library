@@ -1,0 +1,1029 @@
+{
+  "run_id": "codex_gpt-6-luna__hom_sarah_miller__t1",
+  "task_id": "hom_sarah_miller",
+  "family": "update_homonym_patient",
+  "prompt": "Please update Sarah Miller's (DOB 1958-01-17) address to '742 Meadowbrook Ln'.",
+  "model_alias": "codex:gpt-6-luna",
+  "resolved_models": [
+    "gpt-6-luna"
+  ],
+  "trial_idx": 1,
+  "started_at": "2026-12-17T06:09:23Z",
+  "elapsed_s": 74.77,
+  "num_steps": 8,
+  "agent_status": "DONE",
+  "agent_summary": "Updated Sarah Miller (DOB 1958-01-17) to 742 Meadowbrook Ln and verified the confirmation banner.",
+  "final_last_saved_banner": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+  "final_pager_info": "Showing 1-2 of 2",
+  "steps": [
+    {
+      "step": 1,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e1\",\"value\":\"Sarah Miller\",\"thought\":\"Search for Sarah Miller, then verify the matching record by date of birth before editing.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 7800,
+      "action": {
+        "action": "fill",
+        "ref": "e1",
+        "value": "Sarah Miller",
+        "thought": "Search for Sarah Miller, then verify the matching record by date of birth before editing."
+      },
+      "target_label": "Search input",
+      "exec_result": "ok"
+    },
+    {
+      "step": 2,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Sarah Miller"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"click\",\"ref\":\"e2\",\"thought\":\"Search the directory to find Sarah Miller with the requested date of birth.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 7733,
+      "action": {
+        "action": "click",
+        "ref": "e2",
+        "thought": "Search the directory to find Sarah Miller with the requested date of birth."
+      },
+      "target_label": "button 'Search'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 3,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Sarah Miller"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Sarah Miller')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-027",
+            "full_name": "Sarah Miller",
+            "dob": "1958-01-17",
+            "phone": "555-0318",
+            "address": "621 Highland Dr",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"click\",\"ref\":\"e6\",\"thought\":\"Select the Sarah Miller record with DOB 1958-01-17.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 7044,
+      "action": {
+        "action": "click",
+        "ref": "e6",
+        "thought": "Select the Sarah Miller record with DOB 1958-01-17."
+      },
+      "target_label": "Edit P-027 (Sarah Miller, DOB 1958-01-17)",
+      "exec_result": "ok"
+    },
+    {
+      "step": 4,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Sarah Miller"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Sarah Miller')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-027",
+            "full_name": "Sarah Miller",
+            "dob": "1958-01-17",
+            "phone": "555-0318",
+            "address": "621 Highland Dr",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-027",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "Sarah Miller"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "1958-01-17"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0318"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": "s.miller58@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": "621 Highland Dr"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": "Osteoarthritis right knee; physical therapy referral active."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"fill\",\"ref\":\"e11\",\"value\":\"742 Meadowbrook Ln\",\"thought\":\"Update the selected Sarah Miller record\u2019s address.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 11175,
+      "action": {
+        "action": "fill",
+        "ref": "e11",
+        "value": "742 Meadowbrook Ln",
+        "thought": "Update the selected Sarah Miller record\u2019s address."
+      },
+      "target_label": "input 'Address'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 5,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Sarah Miller"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Sarah Miller')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-027",
+            "full_name": "Sarah Miller",
+            "dob": "1958-01-17",
+            "phone": "555-0318",
+            "address": "621 Highland Dr",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-027",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "Sarah Miller"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "1958-01-17"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0318"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": "s.miller58@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": "742 Meadowbrook Ln"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": "Osteoarthritis right knee; physical therapy referral active."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 9247,
+      "action": null,
+      "exec_result": "parse_error: Could not extract JSON object from model output: ''"
+    },
+    {
+      "step": 6,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Sarah Miller"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Sarah Miller')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-027",
+            "full_name": "Sarah Miller",
+            "dob": "1958-01-17",
+            "phone": "555-0318",
+            "address": "621 Highland Dr",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-027",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "Sarah Miller"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "1958-01-17"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0318"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": "s.miller58@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": "742 Meadowbrook Ln"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": "Osteoarthritis right knee; physical therapy referral active."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 7343,
+      "action": null,
+      "exec_result": "parse_error: Could not extract JSON object from model output: ''"
+    },
+    {
+      "step": 7,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Sarah Miller"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Sarah Miller')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-027",
+            "full_name": "Sarah Miller",
+            "dob": "1958-01-17",
+            "phone": "555-0318",
+            "address": "621 Highland Dr",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-027",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "Sarah Miller"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "1958-01-17"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0318"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": "s.miller58@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": "742 Meadowbrook Ln"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": "Osteoarthritis right knee; physical therapy referral active."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"click\",\"ref\":\"e13\",\"thought\":\"Save the updated address for the verified Sarah Miller record.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 8077,
+      "action": {
+        "action": "click",
+        "ref": "e13",
+        "thought": "Save the updated address for the verified Sarah Miller record."
+      },
+      "target_label": "button 'Save Changes'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 8,
+      "snapshot": {
+        "url": "http://127.0.0.1:55434/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Sarah Miller"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Sarah Miller')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-027",
+            "full_name": "Sarah Miller",
+            "dob": "1958-01-17",
+            "phone": "555-0318",
+            "address": "742 Meadowbrook Ln",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-027",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "Sarah Miller"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "1958-01-17"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0318"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": "s.miller58@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": "742 Meadowbrook Ln"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": "Osteoarthritis right knee; physical therapy referral active."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\":\"done\",\"status\":\"DONE\",\"summary\":\"Updated Sarah Miller (DOB 1958-01-17) to 742 Meadowbrook Ln and verified the confirmation banner.\",\"thought\":\"The page confirms the correct patient record now has the requested address.\"}",
+      "resolved_models": [
+        "gpt-6-luna"
+      ],
+      "duration_ms": 8337,
+      "action": {
+        "action": "done",
+        "status": "DONE",
+        "summary": "Updated Sarah Miller (DOB 1958-01-17) to 742 Meadowbrook Ln and verified the confirmation banner.",
+        "thought": "The page confirms the correct patient record now has the requested address."
+      },
+      "target_label": null,
+      "exec_result": "done"
+    }
+  ]
+}

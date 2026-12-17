@@ -1,0 +1,2070 @@
+{
+  "run_id": "sonnet__messy_hom_miller_patel__t1",
+  "task_id": "messy_hom_miller_patel",
+  "family": "messy_homonym_cross_record",
+  "prompt": "Front-desk sticky note: (1) Sarah Miller who lives on Highland Dr updated her address to '742 Meadowbrook Ln'. (2) Add Ananya Patel (DOB 2019-06-14) with the same phone, email, and address as Priya Patel, clinical notes 'New pediatric patient; mother Priya Patel.'",
+  "model_alias": "sonnet",
+  "resolved_models": [
+    "claude-fable-5-2",
+    "claude-sonnet-5-5"
+  ],
+  "trial_idx": 1,
+  "started_at": "2026-12-17T05:21:54Z",
+  "elapsed_s": 129.84,
+  "num_steps": 18,
+  "agent_status": "DONE",
+  "agent_summary": "Both sticky-note items are done. (1) P-027 Sarah Miller (DOB 1958-01-17), formerly at 621 Highland Dr, now has the address 742 Meadowbrook Ln, confirmed by the save banner. (2) Added P-031 Ananya Patel, DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, copied from P-014 Priya Patel. Clinical notes entered before saving: 'New pediatric patient; mother Priya Patel.' The banner confirms the other fields but does not show the notes.",
+  "final_last_saved_banner": "Saved New Patient P-031: Ananya Patel | DOB: 2019-06-14 | Phone: 555-0219 | Email: priya.patel@example.org | Address: 275 Cedar Lane",
+  "final_pager_info": "Showing 1-1 of 1",
+  "steps": [
+    {
+      "step": 1,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": ""
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e1\", \"value\": \"Sarah Miller\", \"thought\": \"Task: (1) update the address of Sarah Miller who lives on Highland Dr to '742 Meadowbrook Ln'. The P-007 Sarah Miller shown is on Spruce Ct, so search to find the one on Highland Dr. (2) Then add Ananya Patel using Priya Patel's phone, email and address.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2263,
+      "action": {
+        "action": "fill",
+        "ref": "e1",
+        "value": "Sarah Miller",
+        "thought": "Task: (1) update the address of Sarah Miller who lives on Highland Dr to '742 Meadowbrook Ln'. The P-007 Sarah Miller shown is on Spruce Ct, so search to find the one on Highland Dr. (2) Then add Ananya Patel using Priya Patel's phone, email and address."
+      },
+      "target_label": "Search input",
+      "exec_result": "ok"
+    },
+    {
+      "step": 2,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Sarah Miller"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 3",
+        "pager_info": "Showing 1-10 of 30",
+        "rows": [
+          {
+            "id": "P-001",
+            "full_name": "Arthur Pendelton",
+            "dob": "1952-08-19",
+            "phone": "555-0131",
+            "address": "104 Willow Creek Rd",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-002",
+            "full_name": "Elena Morales",
+            "dob": "1982-04-11",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e6"
+          },
+          {
+            "id": "P-003",
+            "full_name": "Mateo Morales",
+            "dob": "2014-09-03",
+            "phone": "555-0142",
+            "address": "418 Maple Creek Rd, Apt 2B",
+            "edit_ref": "e7"
+          },
+          {
+            "id": "P-004",
+            "full_name": "Maria Santos",
+            "dob": "1984-06-15",
+            "phone": "555-0151",
+            "address": "112 Oak St",
+            "edit_ref": "e8"
+          },
+          {
+            "id": "P-005",
+            "full_name": "Robert Chen",
+            "dob": "1972-03-14",
+            "phone": "555-0159",
+            "address": "780 Cedar Ridge Dr",
+            "edit_ref": "e9"
+          },
+          {
+            "id": "P-006",
+            "full_name": "James Kim",
+            "dob": "1991-02-09",
+            "phone": "555-0167",
+            "address": "55 Pine St, Unit 4",
+            "edit_ref": "e10"
+          },
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e11"
+          },
+          {
+            "id": "P-008",
+            "full_name": "David Okafor",
+            "dob": "1979-07-24",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e12"
+          },
+          {
+            "id": "P-009",
+            "full_name": "Amara Okafor",
+            "dob": "2012-03-19",
+            "phone": "555-0188",
+            "address": "902 Birchwood Ave",
+            "edit_ref": "e13"
+          },
+          {
+            "id": "P-010",
+            "full_name": "Linda Kowalski",
+            "dob": "1964-05-27",
+            "phone": "555-0193",
+            "address": "1415 Sycamore Ln",
+            "edit_ref": "e14"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": "e15",
+            "disabled": false
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e16",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e17",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e18",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e19",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e20",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e21",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e22",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e23",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e2\", \"thought\": \"Run the search for 'Sarah Miller' to find the record on Highland Dr; the one visible (P-007) is on Spruce Ct.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1882,
+      "action": {
+        "action": "click",
+        "ref": "e2",
+        "thought": "Run the search for 'Sarah Miller' to find the record on Highland Dr; the one visible (P-007) is on Spruce Ct."
+      },
+      "target_label": "button 'Search'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 3,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Sarah Miller"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Sarah Miller')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-027",
+            "full_name": "Sarah Miller",
+            "dob": "1958-01-17",
+            "phone": "555-0318",
+            "address": "621 Highland Dr",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e6\", \"thought\": \"P-027 Sarah Miller (DOB 1958-01-17) lives at 621 Highland Dr, so open her record to change the address to '742 Meadowbrook Ln'. After saving, search for Priya Patel to copy her phone, email and address.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2115,
+      "action": {
+        "action": "click",
+        "ref": "e6",
+        "thought": "P-027 Sarah Miller (DOB 1958-01-17) lives at 621 Highland Dr, so open her record to change the address to '742 Meadowbrook Ln'. After saving, search for Priya Patel to copy her phone, email and address."
+      },
+      "target_label": "Edit P-027 (Sarah Miller, DOB 1958-01-17)",
+      "exec_result": "ok"
+    },
+    {
+      "step": 4,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Sarah Miller"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Sarah Miller')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-027",
+            "full_name": "Sarah Miller",
+            "dob": "1958-01-17",
+            "phone": "555-0318",
+            "address": "621 Highland Dr",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-027",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "Sarah Miller"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "1958-01-17"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0318"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": "s.miller58@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": "621 Highland Dr"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": "Osteoarthritis right knee; physical therapy referral active."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e11\", \"value\": \"742 Meadowbrook Ln\", \"thought\": \"P-027 is the Sarah Miller on Highland Dr, so replace '621 Highland Dr' with the new address and leave other fields unchanged. Next: click Save Changes (e13), then search for Priya Patel to copy her phone, email and address.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2035,
+      "action": {
+        "action": "fill",
+        "ref": "e11",
+        "value": "742 Meadowbrook Ln",
+        "thought": "P-027 is the Sarah Miller on Highland Dr, so replace '621 Highland Dr' with the new address and leave other fields unchanged. Next: click Save Changes (e13), then search for Priya Patel to copy her phone, email and address."
+      },
+      "target_label": "input 'Address'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 5,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Sarah Miller"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Sarah Miller')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-027",
+            "full_name": "Sarah Miller",
+            "dob": "1958-01-17",
+            "phone": "555-0318",
+            "address": "621 Highland Dr",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-027",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "Sarah Miller"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "1958-01-17"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0318"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": "s.miller58@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": "742 Meadowbrook Ln"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": "Osteoarthritis right knee; physical therapy referral active."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e13\", \"thought\": \"Address field for P-027 (Sarah Miller, Highland Dr) now reads '742 Meadowbrook Ln', so save it. Next: verify the save, then search for Priya Patel to copy her phone, email and address for Ananya Patel (DOB 2019-06-14).\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1622,
+      "action": {
+        "action": "click",
+        "ref": "e13",
+        "thought": "Address field for P-027 (Sarah Miller, Highland Dr) now reads '742 Meadowbrook Ln', so save it. Next: verify the save, then search for Priya Patel to copy her phone, email and address for Ananya Patel (DOB 2019-06-14)."
+      },
+      "target_label": "button 'Save Changes'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 6,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Sarah Miller"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Sarah Miller')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-027",
+            "full_name": "Sarah Miller",
+            "dob": "1958-01-17",
+            "phone": "555-0318",
+            "address": "742 Meadowbrook Ln",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-027",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "Sarah Miller"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "1958-01-17"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0318"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": "s.miller58@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": "742 Meadowbrook Ln"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": "Osteoarthritis right knee; physical therapy referral active."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e1\", \"value\": \"Priya Patel\", \"thought\": \"Update confirmed by banner: P-027 (Sarah Miller, DOB 1958-01-17) is now at 742 Meadowbrook Ln, so task 1 is done. Next: search for Priya Patel (click Search, e2) to copy her phone, email and address for Ananya Patel (DOB 2019-06-14, notes 'New pediatric patient; mother Priya Patel.').\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2072,
+      "action": {
+        "action": "fill",
+        "ref": "e1",
+        "value": "Priya Patel",
+        "thought": "Update confirmed by banner: P-027 (Sarah Miller, DOB 1958-01-17) is now at 742 Meadowbrook Ln, so task 1 is done. Next: search for Priya Patel (click Search, e2) to copy her phone, email and address for Ananya Patel (DOB 2019-06-14, notes 'New pediatric patient; mother Priya Patel.')."
+      },
+      "target_label": "Search input",
+      "exec_result": "ok"
+    },
+    {
+      "step": 7,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Sarah Miller')",
+        "pager_info": "Showing 1-2 of 2",
+        "rows": [
+          {
+            "id": "P-007",
+            "full_name": "Sarah Miller",
+            "dob": "1988-12-04",
+            "phone": "555-0174",
+            "address": "309 Spruce Ct",
+            "edit_ref": "e5"
+          },
+          {
+            "id": "P-027",
+            "full_name": "Sarah Miller",
+            "dob": "1958-01-17",
+            "phone": "555-0318",
+            "address": "742 Meadowbrook Ln",
+            "edit_ref": "e6"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-027",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e7",
+            "value": "Sarah Miller"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e8",
+            "value": "1958-01-17"
+          },
+          {
+            "label": "Phone",
+            "ref": "e9",
+            "value": "555-0318"
+          },
+          {
+            "label": "Email",
+            "ref": "e10",
+            "value": "s.miller58@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e11",
+            "value": "742 Meadowbrook Ln"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e12",
+            "value": "Osteoarthritis right knee; physical therapy referral active."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e13",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e14",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e2\", \"thought\": \"The search box holds 'Priya Patel' but the list still shows the Sarah Miller filter, so run the search. Then read Priya's phone, email and address (opening her record if the email isn't listed) for Ananya Patel (DOB 2019-06-14, notes 'New pediatric patient; mother Priya Patel.').\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1687,
+      "action": {
+        "action": "click",
+        "ref": "e2",
+        "thought": "The search box holds 'Priya Patel' but the list still shows the Sarah Miller filter, so run the search. Then read Priya's phone, email and address (opening her record if the email isn't listed) for Ananya Patel (DOB 2019-06-14, notes 'New pediatric patient; mother Priya Patel.')."
+      },
+      "target_label": "button 'Search'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 8,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-027",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Sarah Miller"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "1958-01-17"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0318"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "s.miller58@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": "742 Meadowbrook Ln"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": "Osteoarthritis right knee; physical therapy referral active."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e5\", \"thought\": \"Task 1 is done (P-027 now at 742 Meadowbrook Ln). The directory shows Priya Patel (P-014) with phone 555-0219 and address 275 Cedar Lane but no email, so open her record to read it before creating Ananya Patel (DOB 2019-06-14, notes 'New pediatric patient; mother Priya Patel.').\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2356,
+      "action": {
+        "action": "click",
+        "ref": "e5",
+        "thought": "Task 1 is done (P-027 now at 742 Meadowbrook Ln). The directory shows Priya Patel (P-014) with phone 555-0219 and address 275 Cedar Lane but no email, so open her record to read it before creating Ananya Patel (DOB 2019-06-14, notes 'New pediatric patient; mother Priya Patel.')."
+      },
+      "target_label": "Edit P-014 (Priya Patel, DOB 1985-10-05)",
+      "exec_result": "ok"
+    },
+    {
+      "step": 9,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Edit Patient P-014",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Priya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "1985-10-05"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": "275 Cedar Lane"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": "Prefers afternoon appointments. Annual labs normal. Primary contact for Patel household."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save Changes"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e4\", \"thought\": \"Read from Priya Patel (P-014): phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane. Open a blank New Patient form for Ananya Patel (DOB 2019-06-14, notes 'New pediatric patient; mother Priya Patel.') without altering Priya's record.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2355,
+      "action": {
+        "action": "click",
+        "ref": "e4",
+        "thought": "Read from Priya Patel (P-014): phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane. Open a blank New Patient form for Ananya Patel (DOB 2019-06-14, notes 'New pediatric patient; mother Priya Patel.') without altering Priya's record."
+      },
+      "target_label": "button '+ New Patient'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 10,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e6\", \"value\": \"Ananya Patel\", \"thought\": \"Filling the new patient form. Values: DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, notes 'New pediatric patient; mother Priya Patel.' Task 1 (P-027 address) is already saved.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2460,
+      "action": {
+        "action": "fill",
+        "ref": "e6",
+        "value": "Ananya Patel",
+        "thought": "Filling the new patient form. Values: DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, notes 'New pediatric patient; mother Priya Patel.' Task 1 (P-027 address) is already saved."
+      },
+      "target_label": "input 'Full Name'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 11,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e7\", \"value\": \"2019-06-14\", \"thought\": \"Enter Ananya's DOB. Still to fill: phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, notes 'New pediatric patient; mother Priya Patel.' Then save. Task 1 (P-027 address) is already saved.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2355,
+      "action": {
+        "action": "fill",
+        "ref": "e7",
+        "value": "2019-06-14",
+        "thought": "Enter Ananya's DOB. Still to fill: phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, notes 'New pediatric patient; mother Priya Patel.' Then save. Task 1 (P-027 address) is already saved."
+      },
+      "target_label": "input 'Date of Birth'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 12,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e8\", \"value\": \"555-0219\", \"thought\": \"Enter Priya's phone for Ananya. Still to fill: email priya.patel@example.org, address 275 Cedar Lane, notes 'New pediatric patient; mother Priya Patel.' Then save (e12).\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1394,
+      "action": {
+        "action": "fill",
+        "ref": "e8",
+        "value": "555-0219",
+        "thought": "Enter Priya's phone for Ananya. Still to fill: email priya.patel@example.org, address 275 Cedar Lane, notes 'New pediatric patient; mother Priya Patel.' Then save (e12)."
+      },
+      "target_label": "input 'Phone'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 13,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e9\", \"value\": \"priya.patel@example.org\", \"thought\": \"Enter Priya's email, read from record P-014, for Ananya. Still to fill: address 275 Cedar Lane (e10), notes 'New pediatric patient; mother Priya Patel.' (e11). Then save (e12).\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1503,
+      "action": {
+        "action": "fill",
+        "ref": "e9",
+        "value": "priya.patel@example.org",
+        "thought": "Enter Priya's email, read from record P-014, for Ananya. Still to fill: address 275 Cedar Lane (e10), notes 'New pediatric patient; mother Priya Patel.' (e11). Then save (e12)."
+      },
+      "target_label": "input 'Email'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 14,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e10\", \"value\": \"275 Cedar Lane\", \"thought\": \"Enter Priya's address for Ananya. Still to fill: notes 'New pediatric patient; mother Priya Patel.' (e11), then save (e12). Task 1 (P-027 address) is already saved.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 1475,
+      "action": {
+        "action": "fill",
+        "ref": "e10",
+        "value": "275 Cedar Lane",
+        "thought": "Enter Priya's address for Ananya. Still to fill: notes 'New pediatric patient; mother Priya Patel.' (e11), then save (e12). Task 1 (P-027 address) is already saved."
+      },
+      "target_label": "input 'Address'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 15,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": "275 Cedar Lane"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"fill\", \"ref\": \"e11\", \"value\": \"New pediatric patient; mother Priya Patel.\", \"thought\": \"Enter the clinical notes, the last field. Next: click Save New Patient (e12) and check the confirmation banner. Task 1 (P-027 address) is already saved.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2331,
+      "action": {
+        "action": "fill",
+        "ref": "e11",
+        "value": "New pediatric patient; mother Priya Patel.",
+        "thought": "Enter the clinical notes, the last field. Next: click Save New Patient (e12) and check the confirmation banner. Task 1 (P-027 address) is already saved."
+      },
+      "target_label": "input 'Clinical Notes'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 16,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": "275 Cedar Lane"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": "New pediatric patient; mother Priya Patel."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"click\", \"ref\": \"e12\", \"thought\": \"All fields are filled: Ananya Patel, DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, notes 'New pediatric patient; mother Priya Patel.' Save the new patient, then check the confirmation banner. Task 1 (P-027 address) is already saved.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 2056,
+      "action": {
+        "action": "click",
+        "ref": "e12",
+        "thought": "All fields are filled: Ananya Patel, DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, notes 'New pediatric patient; mother Priya Patel.' Save the new patient, then check the confirmation banner. Task 1 (P-027 address) is already saved."
+      },
+      "target_label": "button 'Save New Patient'",
+      "exec_result": "ok"
+    },
+    {
+      "step": 17,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Updated Patient P-027: Sarah Miller | DOB: 1958-01-17 | Phone: 555-0318 | Email: s.miller58@example.org | Address: 742 Meadowbrook Ln",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": "Ananya Patel"
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": "2019-06-14"
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": "555-0219"
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": "priya.patel@example.org"
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": "275 Cedar Lane"
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": "New pediatric patient; mother Priya Patel."
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"wait\", \"seconds\": 3, \"thought\": \"Save New Patient was clicked, but the form is still filled and the banner still shows the P-027 update, so the save may still be processing. Wait and check for the new-patient confirmation before clicking again, to avoid creating a duplicate. Task 1 (P-027 address) is already saved.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5"
+      ],
+      "duration_ms": 3208,
+      "action": {
+        "action": "wait",
+        "seconds": 3,
+        "thought": "Save New Patient was clicked, but the form is still filled and the banner still shows the P-027 update, so the save may still be processing. Wait and check for the new-patient confirmation before clicking again, to avoid creating a duplicate. Task 1 (P-027 address) is already saved."
+      },
+      "target_label": null,
+      "exec_result": "ok"
+    },
+    {
+      "step": 18,
+      "snapshot": {
+        "url": "http://127.0.0.1:53908/",
+        "last_saved": "Saved New Patient P-031: Ananya Patel | DOB: 2019-06-14 | Phone: 555-0219 | Email: priya.patel@example.org | Address: 275 Cedar Lane",
+        "form_error": "",
+        "controls": {
+          "search_input": {
+            "ref": "e1",
+            "value": "Priya Patel"
+          },
+          "btn_search": {
+            "ref": "e2",
+            "label": "Search"
+          },
+          "btn_clear_search": {
+            "ref": "e3",
+            "label": "Clear"
+          },
+          "btn_new_patient": {
+            "ref": "e4",
+            "label": "+ New Patient"
+          }
+        },
+        "page_meta": "Page 1 of 1 (filtered: 'Priya Patel')",
+        "pager_info": "Showing 1-1 of 1",
+        "rows": [
+          {
+            "id": "P-014",
+            "full_name": "Priya Patel",
+            "dob": "1985-10-05",
+            "phone": "555-0219",
+            "address": "275 Cedar Lane",
+            "edit_ref": "e5"
+          }
+        ],
+        "pager": {
+          "prev": {
+            "ref": null,
+            "disabled": true
+          },
+          "next": {
+            "ref": null,
+            "disabled": true
+          }
+        },
+        "form_heading": "Add New Patient",
+        "fields": [
+          {
+            "label": "Full Name",
+            "ref": "e6",
+            "value": ""
+          },
+          {
+            "label": "Date of Birth",
+            "ref": "e7",
+            "value": ""
+          },
+          {
+            "label": "Phone",
+            "ref": "e8",
+            "value": ""
+          },
+          {
+            "label": "Email",
+            "ref": "e9",
+            "value": ""
+          },
+          {
+            "label": "Address",
+            "ref": "e10",
+            "value": ""
+          },
+          {
+            "label": "Clinical Notes",
+            "ref": "e11",
+            "value": ""
+          }
+        ],
+        "form_buttons": {
+          "save": {
+            "ref": "e12",
+            "label": "Save New Patient"
+          },
+          "reset": {
+            "ref": "e13",
+            "label": "Clear Form"
+          }
+        }
+      },
+      "llm_raw": "{\"action\": \"done\", \"status\": \"DONE\", \"summary\": \"Both sticky-note items are done. (1) P-027 Sarah Miller (DOB 1958-01-17), formerly at 621 Highland Dr, now has the address 742 Meadowbrook Ln, confirmed by the save banner. (2) Added P-031 Ananya Patel, DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, copied from P-014 Priya Patel. Clinical notes entered before saving: 'New pediatric patient; mother Priya Patel.' The banner confirms the other fields but does not show the notes.\", \"thought\": \"Both saves are confirmed by banners. The new-patient form is now blank, so no further save is needed.\"}",
+      "resolved_models": [
+        "claude-sonnet-5-5",
+        "claude-fable-5-2"
+      ],
+      "duration_ms": 20746,
+      "action": {
+        "action": "done",
+        "status": "DONE",
+        "summary": "Both sticky-note items are done. (1) P-027 Sarah Miller (DOB 1958-01-17), formerly at 621 Highland Dr, now has the address 742 Meadowbrook Ln, confirmed by the save banner. (2) Added P-031 Ananya Patel, DOB 2019-06-14, phone 555-0219, email priya.patel@example.org, address 275 Cedar Lane, copied from P-014 Priya Patel. Clinical notes entered before saving: 'New pediatric patient; mother Priya Patel.' The banner confirms the other fields but does not show the notes.",
+        "thought": "Both saves are confirmed by banners. The new-patient form is now blank, so no further save is needed."
+      },
+      "target_label": null,
+      "exec_result": "done"
+    }
+  ]
+}

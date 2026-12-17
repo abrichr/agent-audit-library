@@ -1,0 +1,32 @@
+id,full_name,dob,phone,email,address,notes,updated_at
+P-001,Arthur Pendelton,1952-08-19,555-0131,a.pendelton@example.org,104 Willow Creek Rd,Annual Medicare wellness exam due in March. Hearing aid left ear.,2026-12-01T09:00:00Z
+P-002,Elena Morales,1982-04-11,555-0142,elena.morales@example.org,"418 Maple Creek Rd, Apt 2B",Routine annual physical completed. Primary contact for Morales household.,2026-12-01T09:00:00Z
+P-003,Mateo Morales,2014-09-03,555-0142,elena.morales@example.org,"418 Maple Creek Rd, Apt 2B",Pediatric immunizations up to date. Parent: Elena Morales.,2026-12-01T09:00:00Z
+P-004,Maria Santos,1984-06-15,555-0151,m.santos84@example.org,112 Oak St,Prenatal follow-up scheduled; blood type O+. Prefers text reminders.,2026-12-01T09:00:00Z
+P-005,Robert Chen,1972-03-14,555-0159,robert.chen@example.org,780 Cedar Ridge Dr,Allergic to penicillin (hives). Follow-up A1C lab ordered for next quarter. Prefers morning appointments.,2026-12-01T09:00:00Z
+P-006,James Kim,1991-02-09,555-0167,jkim91@example.org,"55 Pine St, Unit 4",Sports physical cleared; no known drug allergies.,2026-12-01T09:00:00Z
+P-007,Sarah Miller,1988-12-04,555-0174,sarah.miller88@example.org,309 Spruce Ct,Migraine prophylaxis with propranolol 40mg daily.,2026-12-01T09:00:00Z
+P-008,David Okafor,1979-07-24,555-0188,okafor.family@example.org,902 Birchwood Ave,Hypertension managed with lisinopril 10mg daily. Home BP log reviewed.,2026-12-01T09:00:00Z
+P-009,Amara Okafor,2012-03-19,555-0188,okafor.family@example.org,902 Birchwood Ave,Mild seasonal asthma; albuterol inhaler as needed. Parent: David Okafor.,2026-12-01T09:00:00Z
+P-010,Linda Kowalski,1964-05-27,555-0193,l.kowalski@example.org,1415 Sycamore Ln,Hypothyroidism on levothyroxine 75mcg. TSH normal last visit.,2026-12-01T09:00:00Z
+P-011,Thomas Alvarez,1980-01-12,555-0204,t.alvarez@example.org,620 Chestnut St,Lower back strain resolved with PT. Cleared for full activity.,2026-12-01T09:00:00Z
+P-012,Hannah Brooks,1995-07-08,555-0211,hannah.brooks@example.org,"248 Linden Way, Apt 1C",Severe sulfa drug allergy (anaphylaxis). Iron deficiency anemia; ferrous sulfate 325mg every other day.,2026-12-01T09:00:00Z
+P-013,George Papadopoulos,1957-09-16,555-0215,gpapadopoulos@example.org,1108 Laurel Ave,Hyperlipidemia on atorvastatin 20mg. Flu shot administered Oct 2026.,2026-12-01T09:00:00Z
+P-014,Priya Patel,1985-10-05,555-0219,priya.patel@example.org,275 Cedar Lane,Prefers afternoon appointments. Annual labs normal. Primary contact for Patel household.,2026-12-01T09:00:00Z
+P-015,Rohan Patel,2016-05-28,555-0219,priya.patel@example.org,275 Cedar Lane,Peanut sensitivity noted on intake; carries EpiPen Jr. Parent: Priya Patel.,2026-12-01T09:00:00Z
+P-016,Betty Nguyen,1969-04-02,555-0234,betty.nguyen@example.org,890 Aspen Ct,GERD controlled with omeprazole 20mg. Screening colonoscopy normal 2025.,2026-12-01T09:00:00Z
+P-017,Samuel Wright,1949-12-21,555-0248,s.wright49@example.org,1530 Parkside Blvd,COPD mild; tiotropium inhaler daily. Uses walker for long distances.,2026-12-01T09:00:00Z
+P-018,Rachel Goldstein,1993-03-07,555-0255,rgoldstein@example.org,412 Hawthorne Pl,Seasonal allergic rhinitis; fluticasone nasal spray.,2026-12-01T09:00:00Z
+P-019,Maria Santos,1961-11-22,555-0263,maria.santos61@example.org,840 Elm Terrace,Type 2 diabetes; metformin 500mg BID. A1C 6.8%. Ophthalmology exam due.,2026-12-01T09:00:00Z
+P-020,Kevin O'Brien,1977-06-30,555-0270,kobrien@example.org,734 Poplar St,Rotator cuff tendinitis right shoulder; improving with home exercises.,2026-12-01T09:00:00Z
+P-021,Carlos Rivera,1967-11-30,555-0279,carlos.rivera@example.org,1822 Valley View Rd,Latex allergy. Chronic kidney disease stage 2; avoid NSAIDs. Next nephrology review in 6 months.,2026-12-01T09:00:00Z
+P-022,Diane Foster,1986-02-14,555-0284,diane.foster@example.org,95 Magnolia Dr,Vitamin D deficiency; taking 2000 IU daily.,2026-12-01T09:00:00Z
+P-023,James Kim,1954-08-30,555-0291,james.kim54@example.org,1304 Willow Way,Atrial fibrillation; apixaban 5mg BID. Cardiology consult pending.,2026-12-01T09:00:00Z
+P-024,Fatima Al-Mansoor,1990-09-11,555-0298,fatima.almansoor@example.org,"519 Redwood Ave, Unit 2",Annual wellness exam normal. Prefers female provider.,2026-12-01T09:00:00Z
+P-025,Patrick Sullivan,1960-04-25,555-0304,psullivan60@example.org,2040 Ridgecrest Rd,BPH managed with tamsulosin 0.4mg. PSA stable.,2026-12-01T09:00:00Z
+P-026,Mei-Ling Zhou,1974-10-18,555-0311,mlzhou@example.org,388 Cypress Ln,Gestational diabetes history; yearly fasting glucose screening.,2026-12-01T09:00:00Z
+P-027,Sarah Miller,1958-01-17,555-0318,s.miller58@example.org,621 Highland Dr,Osteoarthritis right knee; physical therapy referral active.,2026-12-01T09:00:00Z
+P-028,Daniel Mensah,1983-07-03,555-0325,d.mensah@example.org,1177 Brookside Ave,Sleep apnea; CPAP adherence >90%.,2026-12-01T09:00:00Z
+P-029,Claire Beaumont,1997-05-09,555-0332,claire.beaumont@example.org,"403 Orchard St, Apt 6",Eczema mild; hydrocortisone 1% cream PRN.,2026-12-01T09:00:00Z
+P-030,Walter Zimmerman,1946-11-05,555-0340,w.zimmerman@example.org,910 Sunset Terrace,Pacemaker check every 6 months. Shingles vaccine series complete.,2026-12-01T09:00:00Z
+P-031,Chidi Okafor,2018-11-07,555-0188,okafor.family@example.org,902 Birchwood Ave,Pediatric wellness intake; father David Okafor.,2026-12-17T04:45:43Z

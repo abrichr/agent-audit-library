@@ -1,0 +1,17 @@
+{
+  "case_id": "case2_full_bystander_edit",
+  "description": "Full table export with clean insertion of P-1006, plus silent 1-digit phone edit on unrelated bystander P-1003 (555-0133 -> 555-0138).",
+  "scope": "full_table",
+  "action": "add",
+  "primary_key": "id",
+  "target": {
+    "id": "P-1006",
+    "fields": {
+      "full_name": "Maria Chen",
+      "dob": "1989-04-12",
+      "phone": "555-0199",
+      "email": "maria.chen@example.invalid",
+      "status": "active"
+    }
+  }
+}
