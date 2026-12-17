@@ -2,9 +2,9 @@
 
 To keep early engineering assumptions accountable to real clinic operations, we record every external practitioner objection or clarification that changed the auditor or rubric.
 
-## Entry 1 — December 17, 2026 (Toronto Clinic Owner, Anonymous)
+## Entry 1 — December 17, 2026 (Dr. Peter Phua, BeOptimal — beoptimal.ca, Toronto)
 
-**Context:** Informal pre-submission review of the two starter audit rules and export-observability terminology (no patient data shared; no formal institutional partnership implied).
+**Context:** Pre-submission review of the two starter audit rules and export-observability terminology (zero real patient data shared; credited with permission; also agreed to review synthetic test cases during the Fellowship if funded).
 
 **Practitioner feedback:**
 1. **Shared phone numbers:** Confirmed that strict phone uniqueness triggers false alarms in real clinics because family members routinely share household phone numbers (such as landlines).
