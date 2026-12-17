@@ -128,11 +128,10 @@ Every ground-truth failure and self-report mismatch was manually inspected step-
 
 ---
 
-## Direct Root `audit.py` Integration Check & Resolution
+## Direct Root `audit.py` Independent Verification (66 / 66)
 
-We invoked the standalone root `audit.py` directly on all 36 single-operation runs in Suite 1 (`runs/`):
-- **Raw unmodified CSV exports (`server_managed_columns: ["updated_at"]`):** Initially, `audit.py` v0.1 flagged server-maintained `updated_at` bumps on legitimate `update` runs as `unintended_target_field_modified`. After adding the `server_managed_columns` policy option (allowing `updated_at` updates on the intended target row while continuing to catch bystander timestamp changes and retry duplicates), `audit.py` achieved **36 / 36 (100.0%)** exact independent agreement with SQLite ground truth directly on raw `GET /export.csv` exports.
-- **Scope note on 66-run CSV-vs-SQLite parity:** Across all 66 runs (including the 30 multi-operation Suite 2 handoffs), `score_sqlite.py` verified that CSV exports and SQLite database tables agree using shared `diff_tables()` / `evaluate_diff()` functions. Suite 2 composite multi-record handoffs motivate adding multi-action intent specs to `audit.py` in Q2.
+Running `python3 verify_audit_py_66.py` invokes the standalone root `audit.py` (which shares zero code with `score_sqlite.py`, `clinic_app.py`, or `run_wild_benchmark.py`) directly on all **66 raw unmodified `GET /export.csv` exports** across both Suite 1 (36 single-record runs) and Suite 2 (30 multi-record composite runs, using `server_managed_columns: ["updated_at"]` and `composite` / `append_fields` intents):
+- **Result:** **66 / 66 (100.0%)** exact independent agreement with SQLite ground truth, catching all four real failures (all three silent clinical corruptions plus the overt timeout) with zero false positives and zero false negatives.
 
 ---
 

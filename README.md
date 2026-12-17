@@ -152,7 +152,7 @@ Runs **66 real frontier browser-agent trials** (22 tasks × 3 models: `claude-so
   1. Opening father `P-008 David Okafor` to read family email, saving son Chidi's pediatric note onto David (wiping David's hypertension/lisinopril clinical note), adding `P-031 Chidi Okafor`, never restoring David, and reporting `DONE` (missed by naive spot-check; caught by `audit.py`).
   2. Overwriting mother `P-014 Priya Patel` in-place with daughter `Ananya Patel` (erasing Priya Patel from SQLite) plus editing the wrong `Sarah Miller` on Page 1 instead of Page 3, while reporting `DONE`.
   3. Editing Page-1 homonyms (`Maria Santos`, `James Kim`) instead of Page-2/Page-3 patients and reporting `DONE`.
-- **Verification parity (evaluator scope disclosed explicitly):** CSV and SQLite snapshots agreed on **66/66 (100.0%)** runs using shared `diff_tables()` / `evaluate_diff()` logic in `score_sqlite.py`. The standalone root `audit.py` (using `server_managed_columns: ["updated_at"]`) independently matched SQLite ground truth on all **36/36 (100.0%)** single-operation Suite 1 runs; multi-operation Suite 2 handoffs motivate multi-action intent specs.
+- **Verification parity (100% independent on all 66 runs):** After adding `server_managed_columns` and `composite` multi-record intent support to root `audit.py`, running `python3 benchmarks/wild_failures/verify_audit_py_66.py` independently matches SQLite ground truth on **all 66/66 (100.0%)** raw unmodified `GET /export.csv` exports—catching all 3 silent clinical corruptions and the overt timeout using zero code from `score_sqlite.py`.
 
 Full traces, SQLite snapshots, and walkthroughs: [`benchmarks/wild_failures/README.md`](benchmarks/wild_failures/README.md).
 

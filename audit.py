@@ -42,7 +42,7 @@ DEFAULT_POLICY: dict[str, Any] = {
     "server_managed_columns": [],
 }
 
-VALID_ACTIONS = {"add", "update", "delete"}
+VALID_ACTIONS = {"add", "update", "delete", "composite"}
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -236,6 +236,8 @@ def audit_tables(
     target: dict[str, Any] = {}
     target_id: str | None = None
     target_fields: dict[str, str] = {}
+    composite_ops: list[dict[str, Any]] = []
+    all_intent_field_names: list[str] = []
     intent_valid = False
 
     if intent_error or not isinstance(intent, dict):
@@ -263,40 +265,121 @@ def audit_tables(
                 scope = str(raw_scope) if raw_scope is not None else None
             if intent.get("primary_key"):
                 pk = str(intent["primary_key"])
-            raw_target = intent.get("target")
-            if not isinstance(raw_target, dict):
-                evidence_missing.append(
-                    {
-                        "check": "intent_spec",
-                        "reason": "Intent is missing 'target' object.",
-                        "unknowable": "Target record and expected fields cannot be verified.",
-                    }
-                )
-            else:
-                target = raw_target
-                raw_tid = target.get("id")
-                target_id = str(raw_tid) if raw_tid is not None and str(raw_tid) != "" else None
-                raw_fields = target.get("fields", {})
-                if not isinstance(raw_fields, dict):
+            if action == "composite":
+                raw_ops = intent.get("operations")
+                if not isinstance(raw_ops, list) or not raw_ops:
                     evidence_missing.append(
                         {
                             "check": "intent_spec",
-                            "reason": "Intent 'target.fields' must be a JSON object.",
-                            "unknowable": "Expected target field values cannot be verified.",
+                            "reason": "Composite intent requires a non-empty 'operations' list.",
+                            "unknowable": "Intended multi-record transitions cannot be verified.",
                         }
                     )
                 else:
-                    target_fields = {str(k): str(v) for k, v in raw_fields.items()}
-                    if action in {"update", "delete"} and target_id is None:
+                    ops_ok = True
+                    for idx_op, raw_op in enumerate(raw_ops):
+                        if not isinstance(raw_op, dict) or raw_op.get("action") not in {"add", "update", "delete"}:
+                            ops_ok = False
+                            evidence_missing.append(
+                                {
+                                    "check": "intent_spec",
+                                    "reason": f"Composite operation #{idx_op} has invalid action.",
+                                    "unknowable": "Intended multi-record transitions cannot be verified.",
+                                }
+                            )
+                            break
+                        op_action = str(raw_op["action"])
+                        op_target = raw_op.get("target")
+                        if not isinstance(op_target, dict):
+                            ops_ok = False
+                            evidence_missing.append(
+                                {
+                                    "check": "intent_spec",
+                                    "reason": f"Composite operation #{idx_op} missing 'target' object.",
+                                    "unknowable": "Intended multi-record transitions cannot be verified.",
+                                }
+                            )
+                            break
+                        raw_tid = op_target.get("id")
+                        op_tid = str(raw_tid) if raw_tid is not None and str(raw_tid) != "" else None
+                        raw_f = op_target.get("fields", {})
+                        raw_af = op_target.get("append_fields", {})
+                        if not isinstance(raw_f, dict) or not isinstance(raw_af, dict):
+                            ops_ok = False
+                            evidence_missing.append(
+                                {
+                                    "check": "intent_spec",
+                                    "reason": f"Composite operation #{idx_op} has invalid 'fields' or 'append_fields'.",
+                                    "unknowable": "Intended multi-record transitions cannot be verified.",
+                                }
+                            )
+                            break
+                        if op_action in {"update", "delete"} and op_tid is None:
+                            ops_ok = False
+                            evidence_missing.append(
+                                {
+                                    "check": "intent_spec",
+                                    "reason": f"Composite operation #{idx_op} ({op_action}) requires 'target.id'.",
+                                    "unknowable": "Target record identity cannot be verified.",
+                                }
+                            )
+                            break
+                        op_fields = {str(k): str(v) for k, v in raw_f.items()}
+                        op_append: dict[str, dict[str, list[str]]] = {}
+                        for af_col, af_spec in raw_af.items():
+                            if isinstance(af_spec, dict):
+                                op_append[str(af_col)] = {
+                                    "must_preserve": [str(x) for x in af_spec.get("must_preserve", [])],
+                                    "must_add": [str(x) for x in af_spec.get("must_add", [])],
+                                }
+                        all_intent_field_names.extend(op_fields.keys())
+                        all_intent_field_names.extend(op_append.keys())
+                        composite_ops.append(
+                            {
+                                "action": op_action,
+                                "id": op_tid,
+                                "fields": op_fields,
+                                "append_fields": op_append,
+                            }
+                        )
+                    if ops_ok:
+                        intent_valid = True
+            else:
+                raw_target = intent.get("target")
+                if not isinstance(raw_target, dict):
+                    evidence_missing.append(
+                        {
+                            "check": "intent_spec",
+                            "reason": "Intent is missing 'target' object.",
+                            "unknowable": "Target record and expected fields cannot be verified.",
+                        }
+                    )
+                else:
+                    target = raw_target
+                    raw_tid = target.get("id")
+                    target_id = str(raw_tid) if raw_tid is not None and str(raw_tid) != "" else None
+                    raw_fields = target.get("fields", {})
+                    if not isinstance(raw_fields, dict):
                         evidence_missing.append(
                             {
                                 "check": "intent_spec",
-                                "reason": f"Action {action!r} requires a non-empty 'target.id'.",
-                                "unknowable": "Target record identity cannot be verified.",
+                                "reason": "Intent 'target.fields' must be a JSON object.",
+                                "unknowable": "Expected target field values cannot be verified.",
                             }
                         )
                     else:
-                        intent_valid = True
+                        target_fields = {str(k): str(v) for k, v in raw_fields.items()}
+                        all_intent_field_names.extend(target_fields.keys())
+                        if action in {"update", "delete"} and target_id is None:
+                            evidence_missing.append(
+                                {
+                                    "check": "intent_spec",
+                                    "reason": f"Action {action!r} requires a non-empty 'target.id'.",
+                                    "unknowable": "Target record identity cannot be verified.",
+                                }
+                            )
+                        else:
+                            intent_valid = True
 
     # --- 2. Observability & Evidence Completeness Check FIRST ---
     full_scope = scope == "full_table"
@@ -465,7 +548,7 @@ def audit_tables(
 
     # Check required columns (from policy + intent target fields)
     policy_req_cols = [str(c) for c in policy.get("required_columns", [])]
-    all_req_after_cols = list(dict.fromkeys([pk, *policy_req_cols, *target_fields.keys()]))
+    all_req_after_cols = list(dict.fromkeys([pk, *policy_req_cols, *all_intent_field_names]))
     if after_usable:
         missing_after_cols = [c for c in all_req_after_cols if c not in after_info["columns"]]
         if missing_after_cols:
@@ -908,6 +991,190 @@ def audit_tables(
                         }
                     )
 
+        elif action == "composite":
+            add_ops = [op for op in composite_ops if op["action"] == "add"]
+            update_ops = [op for op in composite_ops if op["action"] == "update"]
+            delete_ops = [op for op in composite_ops if op["action"] == "delete"]
+
+            # 1) Verify all add operations 1-to-1 against newly added rows
+            candidate_added = (
+                [r for r in after_info["rows"] if r.get(pk, "") not in before_by_id]
+                if (full_scope and before_usable)
+                else list(after_info["rows"])
+            )
+            used_added_indices: set[int] = set()
+            for op in add_ops:
+                op_tid = op["id"]
+                op_fields = op["fields"]
+                if op_tid is not None and full_scope and before_usable and op_tid in before_by_id:
+                    violations.append(
+                        {
+                            "code": "target_id_already_exists",
+                            "id": op_tid,
+                            "message": f"Intended add target {op_tid!r} already existed in before.csv.",
+                        }
+                    )
+                matched_idx: int | None = None
+                for idx_r, row in enumerate(candidate_added):
+                    if idx_r in used_added_indices:
+                        continue
+                    if op_tid is not None and row.get(pk) != op_tid:
+                        continue
+                    if all(
+                        row.get(f) == v
+                        for f, v in op_fields.items()
+                        if f in after_info["columns"]
+                    ):
+                        matched_idx = idx_r
+                        break
+                if matched_idx is not None:
+                    used_added_indices.add(matched_idx)
+                else:
+                    violations.append(
+                        {
+                            "code": "intended_add_missing",
+                            "id": op_tid,
+                            "message": f"Intended composite add ({op_fields}) not found in after.csv.",
+                        }
+                    )
+            if full_scope and before_usable:
+                for idx_r, extra in enumerate(candidate_added):
+                    if idx_r not in used_added_indices:
+                        violations.append(
+                            {
+                                "code": "unexpected_added_row",
+                                "id": extra.get(pk, ""),
+                                "message": f"Unexpected row {extra.get(pk, '')!r} was added during composite task.",
+                            }
+                        )
+
+            # 2) Verify all update operations (exact fields + non-destructive append fields)
+            for op in update_ops:
+                op_tid = op["id"]
+                assert op_tid is not None
+                op_fields = op["fields"]
+                op_append = op["append_fields"]
+                if before_usable and op_tid not in before_by_id:
+                    violations.append(
+                        {
+                            "code": "update_target_not_in_baseline",
+                            "id": op_tid,
+                            "message": f"Update target {op_tid!r} did not exist in before.csv.",
+                        }
+                    )
+                if op_tid not in after_by_id:
+                    violations.append(
+                        {
+                            "code": "intended_update_missing",
+                            "id": op_tid,
+                            "message": f"Update target {op_tid!r} is missing from after.csv.",
+                        }
+                    )
+                    continue
+                after_row = after_by_id[op_tid]
+                for field, expected_val in op_fields.items():
+                    if field not in after_info["columns"]:
+                        continue
+                    actual_val = after_row.get(field)
+                    if actual_val != expected_val:
+                        violations.append(
+                            {
+                                "code": "intended_field_mismatch",
+                                "id": op_tid,
+                                "field": field,
+                                "expected": expected_val,
+                                "actual": actual_val,
+                                "message": (
+                                    f"Updated record {op_tid!r} field {field!r} "
+                                    f"expected {expected_val!r}, got {actual_val!r}."
+                                ),
+                            }
+                        )
+                for field, spec in op_append.items():
+                    if field not in after_info["columns"]:
+                        continue
+                    actual_norm = norm_text(after_row.get(field, ""))
+                    for phrase in spec.get("must_preserve", []):
+                        if norm_text(phrase) not in actual_norm:
+                            violations.append(
+                                {
+                                    "code": "append_erased_existing_content",
+                                    "id": op_tid,
+                                    "field": field,
+                                    "expected": phrase,
+                                    "actual": after_row.get(field, ""),
+                                    "message": (
+                                        f"Updated record {op_tid!r} field {field!r} erased required "
+                                        f"existing content {phrase!r}."
+                                    ),
+                                }
+                            )
+                    for phrase in spec.get("must_add", []):
+                        if norm_text(phrase) not in actual_norm:
+                            violations.append(
+                                {
+                                    "code": "append_missing_new_content",
+                                    "id": op_tid,
+                                    "field": field,
+                                    "expected": phrase,
+                                    "actual": after_row.get(field, ""),
+                                    "message": (
+                                        f"Updated record {op_tid!r} field {field!r} is missing "
+                                        f"appended content {phrase!r}."
+                                    ),
+                                }
+                            )
+                if before_usable and op_tid in before_by_id:
+                    before_row = before_by_id[op_tid]
+                    allowed_mod = set(op_fields.keys()) | set(op_append.keys()) | server_managed_cols
+                    for col in before_info["columns"]:
+                        if col in allowed_mod or col not in after_info["columns"]:
+                            continue
+                        if before_row.get(col) != after_row.get(col):
+                            bystander_diffs.append(
+                                {
+                                    "id": op_tid,
+                                    "status": "unintended_field_edit",
+                                    "field": col,
+                                    "before": before_row.get(col),
+                                    "after": after_row.get(col),
+                                }
+                            )
+                            violations.append(
+                                {
+                                    "code": "unintended_target_field_modified",
+                                    "id": op_tid,
+                                    "field": col,
+                                    "before": before_row.get(col),
+                                    "after": after_row.get(col),
+                                    "message": (
+                                        f"Target record {op_tid!r} non-target field {col!r} "
+                                        f"silently changed from {before_row.get(col)!r} to {after_row.get(col)!r}."
+                                    ),
+                                }
+                            )
+
+            # 3) Verify all delete operations
+            for op in delete_ops:
+                op_tid = op["id"]
+                assert op_tid is not None
+                if before_usable and op_tid not in before_by_id:
+                    violations.append(
+                        {
+                            "code": "delete_target_not_in_baseline",
+                            "id": op_tid,
+                            "message": f"Delete target {op_tid!r} did not exist in before.csv.",
+                        }
+                    )
+                if op_tid in after_by_id:
+                    violations.append(
+                        {
+                            "code": "intended_delete_still_present",
+                            "id": op_tid,
+                            "message": f"Delete target {op_tid!r} is still present in after.csv.",
+                        }
+                    )
+
         intended_failed = len(violations) > intended_violations_before
         evidence_checked.append(
             {
@@ -1060,8 +1327,13 @@ def audit_tables(
     # --- 5. No-Bystander-Corruption Check (Byte-for-Byte Exact Equality) ---
     bystander_violations_before = len(violations)
     if before_usable and after_usable and intent_valid:
-        exempt_id = target_id if action in {"update", "delete"} else None
-        bystander_ids = [bid for bid in before_order if bid != exempt_id]
+        if action == "composite":
+            exempt_ids = {
+                op["id"] for op in composite_ops if op["action"] in {"update", "delete"} and op["id"] is not None
+            }
+        else:
+            exempt_ids = {target_id} if (action in {"update", "delete"} and target_id is not None) else set()
+        bystander_ids = [bid for bid in before_order if bid not in exempt_ids]
         shared_cols = [c for c in before_info["columns"] if c in after_info["columns"]]
 
         if full_scope:

@@ -556,5 +556,52 @@ class TestActiveRecordsOnlyScope(unittest.TestCase):
         self.assertIn("bystander_removed_from_active_list", codes)
 
 
+class TestCompositeAndAppendIntents(unittest.TestCase):
+    def test_composite_add_update_append_passes_and_catches_erased_allergy(self) -> None:
+        before_csv = (
+            "id,full_name,dob,phone,notes,updated_at\n"
+            "P-1,Alice Lin,1980-01-01,555-0101,Penicillin allergy,2026-12-17T00:00:00Z\n"
+            "P-2,Bob Chen,1975-05-05,555-0102,No allergies,2026-12-17T00:00:00Z\n"
+        ).encode("utf-8")
+        after_ok = (
+            "id,full_name,dob,phone,notes,updated_at\n"
+            "P-1,Alice Lin,1980-01-01,555-0199,Penicillin allergy. Prefers SMS.,2026-12-17T00:01:00Z\n"
+            "P-2,Bob Chen,1975-05-05,555-0102,No allergies,2026-12-17T00:00:00Z\n"
+            "P-3,Sam Lin,2016-04-04,555-0199,Child intake,2026-12-17T00:01:00Z\n"
+        ).encode("utf-8")
+        after_erased = (
+            "id,full_name,dob,phone,notes,updated_at\n"
+            "P-1,Alice Lin,1980-01-01,555-0199,Prefers SMS.,2026-12-17T00:01:00Z\n"
+            "P-2,Bob Chen,1975-05-05,555-0102,No allergies,2026-12-17T00:00:00Z\n"
+            "P-3,Sam Lin,2016-04-04,555-0199,Child intake,2026-12-17T00:01:00Z\n"
+        ).encode("utf-8")
+        intent = {
+            "action": "composite",
+            "scope": "full_table",
+            "operations": [
+                {
+                    "action": "update",
+                    "target": {
+                        "id": "P-1",
+                        "fields": {"phone": "555-0199"},
+                        "append_fields": {
+                            "notes": {"must_preserve": ["Penicillin allergy"], "must_add": ["Prefers SMS"]}
+                        },
+                    },
+                },
+                {
+                    "action": "add",
+                    "target": {"fields": {"full_name": "Sam Lin", "dob": "2016-04-04", "phone": "555-0199"}},
+                },
+            ],
+        }
+        policy = {"server_managed_columns": ["updated_at"]}
+        r_ok = audit.audit_tables(audit.parse_csv_bytes(before_csv), audit.parse_csv_bytes(after_ok), intent, policy)
+        self.assertEqual(r_ok["verdict"], "PASS")
+        r_bad = audit.audit_tables(audit.parse_csv_bytes(before_csv), audit.parse_csv_bytes(after_erased), intent, policy)
+        self.assertEqual(r_bad["verdict"], "FAIL")
+        self.assertIn("append_erased_existing_content", {v["code"] for v in r_bad["violations"]})
+
+
 if __name__ == "__main__":
     unittest.main()
