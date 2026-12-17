@@ -510,5 +510,51 @@ class TestServerManagedColumnsPolicy(unittest.TestCase):
         self.assertEqual(r_bystander["verdict"], "FAIL")
 
 
+class TestActiveRecordsOnlyScope(unittest.TestCase):
+    """Regression tests from pre-submission clinic owner feedback on deletion vs archiving."""
+
+    def test_active_only_clean_returns_unknown_not_pass(self) -> None:
+        before_csv = (
+            "id,full_name,dob,phone\n"
+            "P-1,Alice Lin,1980-01-01,555-0101\n"
+            "P-2,Bob Chen,1975-05-05,555-0102\n"
+        ).encode("utf-8")
+        after_csv = (
+            "id,full_name,dob,phone\n"
+            "P-1,Alice Lin,1980-01-01,555-0101\n"
+            "P-2,Bob Chen,1975-05-05,555-0102\n"
+            "P-3,Cara Patel,1992-03-14,555-0103\n"
+        ).encode("utf-8")
+        intent = {
+            "action": "add",
+            "scope": "active_records_only",
+            "target": {"id": "P-3", "fields": {"full_name": "Cara Patel", "phone": "555-0103"}},
+        }
+        res = audit.audit_tables(audit.parse_csv_bytes(before_csv), audit.parse_csv_bytes(after_csv), intent)
+        self.assertEqual(res["verdict"], "UNKNOWN")
+        self.assertTrue(any("archived/inactive" in m["unknowable"] for m in res["evidence_missing"]))
+
+    def test_active_only_disappeared_bystander_fails_with_ambiguity_note(self) -> None:
+        before_csv = (
+            "id,full_name,dob,phone\n"
+            "P-1,Alice Lin,1980-01-01,555-0101\n"
+            "P-2,Bob Chen,1975-05-05,555-0102\n"
+        ).encode("utf-8")
+        after_csv = (
+            "id,full_name,dob,phone\n"
+            "P-1,Alice Lin,1980-01-01,555-0101\n"
+            "P-3,Cara Patel,1992-03-14,555-0103\n"
+        ).encode("utf-8")
+        intent = {
+            "action": "add",
+            "scope": "active_records_only",
+            "target": {"id": "P-3", "fields": {"full_name": "Cara Patel", "phone": "555-0103"}},
+        }
+        res = audit.audit_tables(audit.parse_csv_bytes(before_csv), audit.parse_csv_bytes(after_csv), intent)
+        self.assertEqual(res["verdict"], "FAIL")
+        codes = {v["code"] for v in res["violations"]}
+        self.assertIn("bystander_removed_from_active_list", codes)
+
+
 if __name__ == "__main__":
     unittest.main()

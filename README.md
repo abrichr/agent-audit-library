@@ -121,9 +121,11 @@ Open `audit.html` directly from disk (`file:///.../audit.html`) in any modern br
 python3 -m unittest discover -s tests -v
 ```
 
-## Governance (`DRAFT_CHARTER.md`)
+## Governance (`DRAFT_CHARTER.md`) & Practitioner Feedback
 
 Rule acceptance, rejection, and release-maintainer appointments are governed by a draft charter (`DRAFT_CHARTER.md`, labeled `DRAFT — FOR PANEL REVISION AND REPLACEMENT`). It establishes a 5-seat paid panel (2 intake staff, 2 affected clients/patients, 1 university cybersecurity clinic practitioner; zero votes for the founder or any vendor), mandatory publication of contested rules and dissents, a conflict-of-interest firewall auditing MLDSAI Inc. / OpenAdapt first with no suppression rights, and open MIT / CC BY 4.0 archival fallback.
+
+Pre-submission rule challenges and resulting code changes are logged in [`PRACTITIONER_FEEDBACK.md`](PRACTITIONER_FEEDBACK.md) (starting with an anonymized Toronto clinic owner's review that confirmed shared family landline false alarms and prompted explicit `active_records_only` handling distinguishing archiving, chart merges, and sub-record deletions from hard deletion).
 
 ## Benchmarks
 

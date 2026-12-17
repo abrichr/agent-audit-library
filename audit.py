@@ -300,24 +300,40 @@ def audit_tables(
 
     # --- 2. Observability & Evidence Completeness Check FIRST ---
     full_scope = scope == "full_table"
+    active_only_scope = scope == "active_records_only"
     require_full_scope = bool(policy.get("require_full_table_scope", True))
 
     if require_full_scope and not full_scope:
+        if active_only_scope:
+            unknowable_msg = (
+                "Active-records-only exports do not include archived/inactive patients "
+                "or sub-record chart deletions (notes, appointments, billing entries); "
+                "changes to inactive records or sub-records remain unobservable."
+            )
+            checked_detail = (
+                "Export scope is 'active_records_only'; active bystanders are checked for "
+                "edits or disappearance, but inactive/archived records and chart sub-records are unobservable."
+            )
+        else:
+            unknowable_msg = (
+                "Collateral preservation of unexported bystander records and "
+                "table-wide duplicate absence cannot be verified."
+            )
+            checked_detail = (
+                f"Partial or unverified export scope ({scope!r}); full-table invariants are unobservable."
+            )
         evidence_missing.append(
             {
                 "check": "observability_scope",
                 "reason": f"Export scope is {scope!r} (requires 'full_table').",
-                "unknowable": (
-                    "Collateral preservation of unexported bystander records and "
-                    "table-wide duplicate absence cannot be verified."
-                ),
+                "unknowable": unknowable_msg,
             }
         )
         evidence_checked.append(
             {
                 "check": "observability_scope",
                 "status": "unknown",
-                "detail": f"Partial or unverified export scope ({scope!r}); full-table invariants are unobservable.",
+                "detail": checked_detail,
             }
         )
     else:
@@ -1125,6 +1141,78 @@ def audit_tables(
                         ),
                     }
                 )
+        elif active_only_scope:
+            # Active-records-only export (common clinic EHR default):
+            # Disappearance of an active bystander is a provable violation (FAIL),
+            # but we cannot distinguish hard deletion from archiving, deactivation,
+            # or chart merge without an audit log. Inactive/archived patients and
+            # sub-record chart deletions remain unobserved (UNKNOWN if no violation).
+            for bid in bystander_ids:
+                before_row = before_by_id[bid]
+                if bid not in after_by_id:
+                    bystander_diffs.append(
+                        {
+                            "id": bid,
+                            "status": "removed_from_active_list",
+                            "field": "*",
+                            "before": before_row,
+                            "after": None,
+                        }
+                    )
+                    violations.append(
+                        {
+                            "code": "bystander_removed_from_active_list",
+                            "id": bid,
+                            "message": (
+                                f"Active bystander record {bid!r} disappeared from active-records export "
+                                f"(cannot distinguish hard deletion from archiving, deactivation, or chart "
+                                f"merge without an audit log)."
+                            ),
+                        }
+                    )
+                else:
+                    after_row = after_by_id[bid]
+                    for col in shared_cols:
+                        bval = before_row[col]
+                        aval = after_row[col]
+                        if bval != aval:
+                            bystander_diffs.append(
+                                {
+                                    "id": bid,
+                                    "status": "modified",
+                                    "field": col,
+                                    "before": bval,
+                                    "after": aval,
+                                }
+                            )
+                            violations.append(
+                                {
+                                    "code": "bystander_modified",
+                                    "id": bid,
+                                    "field": col,
+                                    "before": bval,
+                                    "after": aval,
+                                    "message": (
+                                        f"Active bystander record {bid!r} field {col!r} silently changed "
+                                        f"from {bval!r} to {aval!r}."
+                                    ),
+                                }
+                            )
+            bystander_failed = len(violations) > bystander_violations_before
+            evidence_checked.append(
+                {
+                    "check": "bystander_preservation",
+                    "status": "fail" if bystander_failed else "unknown",
+                    "detail": (
+                        f"Collateral damage detected among {len(bystander_ids)} active bystander record(s)."
+                        if bystander_failed
+                        else (
+                            f"All {len(bystander_ids)} active bystander record(s) remained unchanged, "
+                            f"but archived/inactive records and sub-record chart deletions were unobserved."
+                        )
+                    ),
+                }
+            )
         else:
             # Partial export: check any visible bystanders for corruption, mark absent ones unobserved
             unobserved_ids: list[str] = []
