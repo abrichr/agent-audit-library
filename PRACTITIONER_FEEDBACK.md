@@ -2,7 +2,7 @@
 
 To keep early engineering assumptions accountable to real clinic operations, we record every external practitioner objection or clarification that changed the auditor or rubric.
 
-## Entry 1 — December 17, 2026 (Dr. Peter Phua, BeOptimal — beoptimal.ca, Toronto)
+## Entry 1 — December 17, 2026 (Dr. Peter Phua, Optimal Health Clinic — beoptimal.ca, Barrie, Ontario)
 
 **Context:** Pre-submission review of the two starter audit rules and export-observability terminology (zero real patient data shared; credited with permission; also agreed to review synthetic test cases during the Fellowship if funded).
 
